@@ -369,7 +369,7 @@
      tombol Start logo Windows, ikon aplikasi berjalan, tray, dan
      JAM + TANGGAL LIVE (Asia/Jakarta). Semua kontrol berfungsi;
      tidak ada tombol pajangan. */
-  var FOLDER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="foldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd968"/><stop offset=".55" stop-color="#f7bd45"/><stop offset="1" stop-color="#eda92c"/></linearGradient></defs><path d="M2.5 6.8A1.8 1.8 0 0 1 4.3 5h4.9l2.1 2.3h8.4a1.8 1.8 0 0 1 1.8 1.8V17a1.8 1.8 0 0 1-1.8 1.8H4.3A1.8 1.8 0 0 1 2.5 17z" fill="url(#foldG)" stroke="#cf9413" stroke-width=".7"/></svg>';
+  var FOLDER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.8A1.8 1.8 0 0 1 4.3 5h4.9l2.1 2.3h8.4a1.8 1.8 0 0 1 1.8 1.8V17a1.8 1.8 0 0 1-1.8 1.8H4.3A1.8 1.8 0 0 1 2.5 17z" fill="#f5c04a" stroke="#cf9413" stroke-width=".7"/></svg>';
   var WINLOGO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="8.4" height="8.4" fill="#4cc2ff"/><rect x="12.4" y="3.2" width="8.4" height="8.4" fill="#4cc2ff"/><rect x="3.2" y="12.4" width="8.4" height="8.4" fill="#4cc2ff"/><rect x="12.4" y="12.4" width="8.4" height="8.4" fill="#4cc2ff"/></svg>';
   var TRAY_SVG = '<svg viewBox="0 0 24 24" class="tb-ic" aria-hidden="true"><path d="M4 10.5a12 12 0 0 1 16 0M6.8 13.8a8 8 0 0 1 10.4 0M9.6 17a4 4 0 0 1 4.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor"/></svg>'
     + '<svg viewBox="0 0 24 24" class="tb-ic" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
@@ -706,11 +706,11 @@
      none: zona pencet tetap yang menerima ketukan. Panggung .zoomed
      (dive / grup terbuka) -> .rest memudar; kamera pulang -> muncul
      lagi. Label mengikuti bahasa aktif (refreshRest di applyLang). */
-  var REST_W = 600;   /* v8.42 (P2): supersample x2 dari 480 — isi ditulis tetap di ruang 480 lewat .rest-in */
+  var REST_W = 480;
   var restEls = {};
   function restHTML(g){
     var tabList = (LANG === "en" && TAB_EN[g]) ? TAB_EN[g] : GROUPS[g].tabs;
-    var h = '<div class="rest-in"><div class="rest-icons">';
+    var h = '<div class="rest-icons">';
     for(var i = 0; i < tabList.length; i++){
       h += '<div class="rest-ic">' + FOLDER_SVG + '<span>' + esc(tabList[i]) + '</span></div>';
     }
@@ -718,7 +718,7 @@
        seluruh taskbar bawaan foto, termasuk widget pojoknya). */
     /* v8.30 — lapisan kaca (kilau + bayangan tepi) paling atas di
        dalam .rest: ikut warp kaca, di atas ikon + taskbar. */
-    return h + '</div>' + restTaskbarHTML() + '<div class="rest-fx" aria-hidden="true"></div></div>';
+    return h + '</div>' + restTaskbarHTML() + '<div class="rest-fx" aria-hidden="true"></div>';
   }
   function buildRest(){
     ["brand", "web", "video"].forEach(function(g){
@@ -738,7 +738,7 @@
       var Hw = q.w * (1 - 2 * HUB_INSET) / 100 * frame.w;
       var Hh = q.h * (1 - 2 * HUB_INSET) / 100 * frame.h;
       var RH = Math.round(REST_W * Hh / Hw);
-      RH = Math.max(300, Math.min(500, RH));
+      RH = Math.max(240, Math.min(400, RH));
       el.style.left = "0px";
       el.style.top = "0px";
       el.style.width = REST_W + "px";
@@ -752,15 +752,13 @@
       });
       if(g === "web"){ var liftB = 0.0025 * frame.h; dst[2][1] -= liftB; dst[3][1] -= liftB; }
       el.style.transform = homography(REST_W, RH, dst);
-      var rin = el.querySelector(".rest-in");
-      if(rin){ var SS2 = REST_W / 480; rin.style.height = (RH / SS2).toFixed(1) + "px"; rin.style.transform = "scale(" + SS2 + ")"; }
       /* v8.16 — skala salinan taskbar .rest: tingginya 12,5% dari
          tinggi lapisan (menutup strip foto), lebar batinnya
          menyesuaikan supaya proporsi ikon plek hub. */
       var tin = el.querySelector(".rest-tb-in");
       if(tin){
-        var k = (0.125 * RH / (REST_W / 480)) / 26;
-        tin.style.width = (480 / k).toFixed(1) + "px";
+        var k = (0.125 * RH) / 26;
+        tin.style.width = (REST_W / k).toFixed(1) + "px";
         tin.style.transform = "scale(" + k.toFixed(4) + ")";
       }
     }
@@ -1121,7 +1119,6 @@
        monitor target (tetap tajam), kelas .diving menyalakan blur
        gerak + tarikan fokus + sapuan kilau kaca. */
     stage.setAttribute("data-dive", key);
-    hub.setAttribute("data-g", key);   /* v8.42 (P3): cast cahaya ruangan di kaca hub mengikuti grup */
     stage.classList.add("diving");
     diveTransform(key);
     renderHub();
