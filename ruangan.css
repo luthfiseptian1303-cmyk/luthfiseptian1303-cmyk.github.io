@@ -163,6 +163,18 @@ body.awake .glow{opacity:1}
 .rest[data-g="brand"] .rest-icons{left:1.53%}
 .rest[data-g="web"] .rest-icons{left:6%}
 .rest[data-g="video"] .rest-icons{left:2.07%}
+/* v8.34 (bedah zoom, perintah user 28 Nov 19:58 "samakan jarak-jaraknya"):
+   ukur viewport HP 360x806 — pitch tampak web 11,23px vs video 10,86px
+   (skala vertikal warp beda per monitor) -> gap kolom web 5,3px supaya
+   pitch proyeksinya sama persis. Celah kiri tampak (jangkar jahitan foto):
+   brand 3,0 vs web 4,1 / video 4,3px -> brand digeser ke 2,6%.
+   Keduanya KHUSUS POTRET (media query di bawah); lanskap tidak berubah.
+   Celah atas sudah sama (2,5–3,0px). Hasil ukur ulang: celah kiri
+   4,17/4,07/4,28px, pitch web 10,86 = video 10,85/10,86px. */
+@media (orientation:portrait){
+    .rest[data-g="web"] .rest-icons{gap:5.3px}
+    .rest[data-g="brand"] .rest-icons{left:2.6%}
+}
 /* v8.16 — strip bawah .rest = salinan taskbar hub yang sama persis
    (menutup SELURUH taskbar bawaan foto): tampilan belum dipencet
    disamakan ke tampilan sudah dipencet. Tinggi 12,5% lapisan;
