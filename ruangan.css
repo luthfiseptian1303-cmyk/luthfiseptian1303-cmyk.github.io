@@ -796,6 +796,11 @@ body.live-open nav{opacity:0;pointer-events:none}
   body.ready .breath{animation:none}
   .grain{display:none}
   .taskbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0f1321}
-  nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav{backdrop-filter:none;-webkit-backdrop-filter:none}   
   .backchip{backdrop-filter:none;-webkit-backdrop-filter:none}
+    /* v8.36 (audit 28 Nov 20:31): FPS dive terukur 22,3 di CPU throttle 6x —
+       biang lag di HP adalah animasi filter blur (mblur + defocus) pada
+       lapisan layar-penuh selama dive. Di sentuh: dive = transform murni. */
+    .stage.diving .cam,.stage.returning .cam{animation:none}
+    .stage.diving .breath img,.stage.diving .rest{animation:none}
 }
