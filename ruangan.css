@@ -172,8 +172,18 @@ body.awake .glow{opacity:1}
    Celah atas sudah sama (2,5–3,0px). Hasil ukur ulang: celah kiri
    4,17/4,07/4,28px, pitch web 10,86 = video 10,85/10,86px. */
 @media (orientation:portrait){
-    .rest[data-g="web"] .rest-icons{gap:5.3px}
+    .rest[data-g="web"] .rest-icons{left:5.5%;gap:9.8px}
     .rest[data-g="brand"] .rest-icons{left:2.6%}
+  /* v8.35 (perintah user 28 Nov 20:16 "yang tengah kegedean"): ikon tengah
+     proyeksinya 7,32px vs kanan 6,49px -> ikon+label web diskala 0,887
+     khusus potret (glif 31,9px, label 11,1px); gap kolom 9,8px menjaga
+     pitch tetap sama. Tambahan 20:18 "geser ke kiri dikit banget aja":
+     kolom web 6% -> 5,5% (potret). Sekalian anti-lag (perintah 20:15
+     "ngeleg banget"): blok sentuh di akhir file mematikan zoom lambat
+     Ken Burns, grain, dan blur backdrop di HP — penyebab repaint
+     terus-menerus; tampilan diamnya sama, desktop tidak berubah. */
+  .rest[data-g="web"] .rest-ic svg{width:31.9px;height:25.7px}
+  .rest[data-g="web"] .rest-ic span{font-size:11.1px}
 }
 /* v8.16 — strip bawah .rest = salinan taskbar hub yang sama persis
    (menutup SELURUH taskbar bawaan foto): tampilan belum dipencet
@@ -777,4 +787,15 @@ body.live-open nav{opacity:0;pointer-events:none}
   .stage.diving .cam,.stage.returning .cam,
   .stage.diving .breath img,.stage.diving .rest{animation:none}
   .rest-fx{transition:none}
+}
+/* v8.35 anti-lag (blok ini SENGAJA di akhir file agar menang atas aturan
+   dasar .taskbar/.backchip/.grain): di perangkat sentuh / layar kecil,
+   matikan sumber repaint terus-menerus — zoom Ken Burns, grain blend,
+   dan blur backdrop. Tampilan diam sama; desktop tidak berubah. */
+@media (hover:none), (max-width:640px){
+  body.ready .breath{animation:none}
+  .grain{display:none}
+  .taskbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0f1321}
+  nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .backchip{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
