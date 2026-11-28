@@ -803,4 +803,13 @@ body.live-open nav{opacity:0;pointer-events:none}
        lapisan layar-penuh selama dive. Di sentuh: dive = transform murni. */
     .stage.diving .cam,.stage.returning .cam{animation:none}
     .stage.diving .breath img,.stage.diving .rest{animation:none}
+    /* v8.37 (bedah rekaman HP user 28 Nov 20:55): dive di HP-nya jalan
+       loncat-loncat — lapisan pendar blend-screen + TIGA lapisan warp
+       ikut digambar ulang di tiap frame dive. Di sentuh selama dive:
+       pendar mati + lapisan monitor BUKAN target disembunyikan; yang
+       bergerak tinggal foto + satu lapisan target. */
+    .stage.diving .spill,.stage.returning .spill{display:none}
+    .stage[data-dive="brand"] .rest:not([data-g="brand"]),
+    .stage[data-dive="web"] .rest:not([data-g="web"]),
+    .stage[data-dive="video"] .rest:not([data-g="video"]){display:none}
 }
