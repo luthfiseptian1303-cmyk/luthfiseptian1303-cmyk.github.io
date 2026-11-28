@@ -215,7 +215,15 @@
     { id:"momirel", tv:"2", sets:[{t:"Set Lengkap",ten:"Full Set",imgs:["brand-media/momirel-lockup.jpeg","brand-media/momirel-seal.jpeg","brand-media/momirel-sticker.jpeg"],caps:["Logo Utama","Segel Bundar","Versi Stiker"]}], set:"momirel-set.html", setpath:"momirel-set", g:"kuliner", nm:"MomiRel", rl:"Homemade Dessert — hangat dan rumahan",
       en:{ rl:"Homemade Dessert — warm and homemade", ds:"CarlLab's first real client logo — a homemade dessert brand from BSD. A mother and daughter baking together, hand-drawn with thick lines so it stays legible printed on a spunbond bag, with a black brush-script wordmark. Approved by the client on 14 Nov 2026 and published with her permission.", pal:["Burgundy","Cream","Script Black"] },
       ds:"Logo klien asli pertama CarlLab — brand dessert rumahan dari BSD. Ilustrasi ibu dan anak memanggang bersama, digambar tangan dengan garis tebal supaya tetap terbaca saat dicetak di tas spunbond, wordmark brush script hitam. Disetujui klien 14 Nov 2026 dan dipublikasikan atas izinnya.",
-      pal:[["Burgundy","#6E1423"],["Krem","#F5E9DA"],["Hitam Script","#14100E"]], bg:"#FAF6EE" },     { id:"vesper", sets:[{t:"Set Lengkap",ten:"Full Set",imgs:["brand-media/vesper-primary.jpg","brand-media/vesper-seal.jpg","brand-media/vesper-stacked.jpg","brand-media/vesper-bottle.jpg","brand-media/vesper-packaging.jpg","brand-media/vesper-storefront.jpg","brand-media/vesper-flatlay.jpg","brand-media/vesper-card.jpg"],caps:["Logo Utama","Mark & Segel","Logo Tumpuk","Botol & Label","Kemasan","Etalase Butik","Foto Kampanye","Kartu Nama"]}], g:"identitas", nm:"VESPER", rl:"Rumah Parfum fiktif — demo set identitas",       en:{ rl:"Fictional perfume house — identity demo set", ds:"A fictional brand created by CarlLab as a demo — not a client. Identity set for a perfume house 'for the dusk hour': an evening-star mark inside a ring, a circular monogram seal, a Playfair Display serif, and a four-colour palette. The same amber bottle appears across all of its product photos.", pal:["Dusk Gold","Night Black","Ivory","Smoked Plum"] },       ds:"Brand fiktif ciptaan CarlLab sebagai demo — bukan klien. Set identitas rumah parfum 'untuk jam senja': mark bintang petang di dalam cincin, segel monogram melingkar, serif Playfair Display, dan palet empat warna. Botol amber yang sama tampil di semua foto produknya.",       pal:[["Emas Senja","#C2A059"],["Hitam Malam","#0C0A09"],["Gading","#EFE7D8"],["Plum Asap","#4A3A34"]], bg:"#0C0A09" },     { id:"halden", sets:[{t:"Set Lengkap",ten:"Full Set",imgs:["brand-media/halden-primary.jpg","brand-media/halden-seal.jpg","brand-media/halden-watch.jpg","brand-media/halden-box.jpg","brand-media/halden-storefront.jpg","brand-media/halden-flatlay.jpg","brand-media/halden-card.jpg"],caps:["Logo Utama","Mark & Segel","Jam & Dial","Kotak Presentasi","Etalase Atelier","Foto Kampanye","Kartu Nama"]}], g:"identitas", nm:"HALDEN", rl:"Atelier Jam Tangan fiktif — demo set identitas",       en:{ rl:"Fictional watch atelier — identity demo set", ds:"A fictional brand created by CarlLab as a demo — not a client. Identity set for a watch atelier, 'time, measured slowly': the mark is the watch dial itself with its hands at 10:10, plus a circular seal carrying the atelier's name. A palette of racing green, brass, and bone.", pal:["Racing Green","Brass","Bone","Ink"] },       ds:"Brand fiktif ciptaan CarlLab sebagai demo — bukan klien. Set identitas atelier jam tangan 'waktu, diukur perlahan': mark-nya adalah dial jam itu sendiri, jarum di 10:10, dengan segel melingkar bertuliskan nama atelier. Palet hijau balap, kuningan, dan tulang.",       pal:[["Hijau Balap","#1E3A2F"],["Kuningan","#B08D57"],["Tulang","#EDE6DA"],["Tinta","#0C0F0C"]], bg:"#0C0F0C" }
+      pal:[["Burgundy","#6E1423"],["Krem","#F5E9DA"],["Hitam Script","#14100E"]], bg:"#FAF6EE" },
+    { id:"vesper", sets:[{t:"Set Lengkap",ten:"Full Set",imgs:["brand-media/vesper-primary.jpg","brand-media/vesper-seal.jpg","brand-media/vesper-stacked.jpg","brand-media/vesper-bottle.jpg","brand-media/vesper-packaging.jpg","brand-media/vesper-storefront.jpg","brand-media/vesper-flatlay.jpg","brand-media/vesper-card.jpg"],caps:["Logo Utama","Mark & Segel","Logo Tumpuk","Botol & Label","Kemasan","Etalase Butik","Foto Kampanye","Kartu Nama"]}], g:"identitas", nm:"VESPER", rl:"Rumah Parfum fiktif — demo set identitas",
+      en:{ rl:"Fictional perfume house — identity demo set", ds:"A fictional brand created by CarlLab as a demo — not a client. An evening-star mark inside a ring, a circular monogram seal, a Playfair Display wordmark, and the same amber bottle across every product photo.", pal:["Dusk Gold","Night Black","Ivory","Smoked Plum"] },
+      ds:"Brand fiktif ciptaan CarlLab sebagai demo — bukan klien. Mark bintang petang di dalam cincin, segel monogram melingkar, wordmark Playfair Display, dan botol amber yang sama di semua foto produk.",
+      pal:[["Emas Senja","#C2A059"],["Hitam Malam","#0C0A09"],["Gading","#EFE7D8"],["Plum Asap","#4A3A34"]], bg:"#0C0A09" },
+    { id:"halden", sets:[{t:"Set Lengkap",ten:"Full Set",imgs:["brand-media/halden-primary.jpg","brand-media/halden-seal.jpg","brand-media/halden-watch.jpg","brand-media/halden-box.jpg","brand-media/halden-storefront.jpg","brand-media/halden-flatlay.jpg","brand-media/halden-card.jpg"],caps:["Logo Utama","Mark & Segel","Jam & Dial","Kotak Presentasi","Etalase Atelier","Foto Kampanye","Kartu Nama"]}], g:"identitas", nm:"HALDEN", rl:"Atelier Jam Tangan fiktif — demo set identitas",
+      en:{ rl:"Fictional watch atelier — identity demo set", ds:"A fictional brand created by CarlLab as a demo — not a client. The watch dial itself as the mark, hands resting at 10:10, a circular atelier seal, in racing green and brass.", pal:["Racing Green","Brass","Bone","Ink"] },
+      ds:"Brand fiktif ciptaan CarlLab sebagai demo — bukan klien. Dial jam sebagai mark, jarum berhenti di 10:10, segel melingkar nama atelier, hijau balap dan kuningan.",
+      pal:[["Hijau Balap","#1E3A2F"],["Kuningan","#B08D57"],["Tulang","#EDE6DA"],["Tinta","#0C0F0C"]], bg:"#0C0F0C" },
   ];
   function logoById(id){ for(var i = 0; i < LOGOS.length; i++) if(LOGOS[i].id === id) return LOGOS[i]; return null; }
   /* Websites per folder (indeks tab): 0 = Toko Online (LUMÉRA,
@@ -304,7 +312,6 @@
     video: [[56.8,53.9],[77.6,54.0],[77.6,65.4],[56.8,64.0]]
   };
   function corners(key){ return (portrait() ? CORNERS_P : CORNERS_L)[key]; }
-
   /* Homografi: petakan persegi sumber (0,0),(w,0),(w,h),(0,h) ke
      empat titik tujuan (px bingkai foto). Selesaikan sistem 8x8
      (eliminasi Gauss) untuk koefisien a..h dengan penyebut
@@ -362,7 +369,7 @@
      tombol Start logo Windows, ikon aplikasi berjalan, tray, dan
      JAM + TANGGAL LIVE (Asia/Jakarta). Semua kontrol berfungsi;
      tidak ada tombol pajangan. */
-  var FOLDER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.8A1.8 1.8 0 0 1 4.3 5h4.9l2.1 2.3h8.4a1.8 1.8 0 0 1 1.8 1.8V17a1.8 1.8 0 0 1-1.8 1.8H4.3A1.8 1.8 0 0 1 2.5 17z" fill="#f5c04a" stroke="#cf9413" stroke-width=".7"/></svg>';
+  var FOLDER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="foldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd968"/><stop offset=".55" stop-color="#f7bd45"/><stop offset="1" stop-color="#eda92c"/></linearGradient></defs><path d="M2.5 6.8A1.8 1.8 0 0 1 4.3 5h4.9l2.1 2.3h8.4a1.8 1.8 0 0 1 1.8 1.8V17a1.8 1.8 0 0 1-1.8 1.8H4.3A1.8 1.8 0 0 1 2.5 17z" fill="url(#foldG)" stroke="#cf9413" stroke-width=".7"/></svg>';
   var WINLOGO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="8.4" height="8.4" fill="#4cc2ff"/><rect x="12.4" y="3.2" width="8.4" height="8.4" fill="#4cc2ff"/><rect x="3.2" y="12.4" width="8.4" height="8.4" fill="#4cc2ff"/><rect x="12.4" y="12.4" width="8.4" height="8.4" fill="#4cc2ff"/></svg>';
   var TRAY_SVG = '<svg viewBox="0 0 24 24" class="tb-ic" aria-hidden="true"><path d="M4 10.5a12 12 0 0 1 16 0M6.8 13.8a8 8 0 0 1 10.4 0M9.6 17a4 4 0 0 1 4.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor"/></svg>'
     + '<svg viewBox="0 0 24 24" class="tb-ic" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
@@ -383,7 +390,6 @@
     });
     return h + '</div>';
   }
-
   /* v8.12 — ikon bawah DISAMAKAN dengan taskbar di foto monitornya
      (perintah user 27 Nov 23:47 dari screenshot desktop hub: 'Icon
      icon di bawahnya juga samain buy'). Taskbar foto = widget kecil
@@ -424,7 +430,6 @@
       + '<span class="tb-clock"><span class="tb-time"></span><span class="tb-date"></span></span>'
       + '</div></div>';
   }
-
   /* v8.16 — salinan STATIS taskbar untuk lapisan .rest (perintah
      user 28 Nov 03:03 dari screenshot HP-nya: "tampilan belum di
      kliknya samakan juga tampilan sudah di klik"). Strip foto
@@ -558,7 +563,6 @@
     diveT = { x:r.width/2 - px, y:r.height/2 - py };
     applyCam();
   }
-
   /* KOREKSI COVER BERBASIS UKURAN NYATA (v3v; menggantikan koreksi
      fit v3m yang MENYUSUTKAN display ke dalam [8, W-8]x[6, H-6]).
      Setelah dive mendarat: (1) rect HUB diukur lalu digelembungkan
@@ -599,7 +603,6 @@
     cam.style.transition = "none"; applyCam(); void cam.offsetWidth; cam.style.transition = "";
     placeHub();   /* skala kanvas .screen bergantung pada s — hitung ulang */
   }
-
   /* Hub v3i = teks display di DALAM bingkai foto (anak .breath).
      Akar masalah v3h: hub adalah elemen stage-level ber-background yang
      ukurannya = bounding box sumbu-lurus dari quad, lalu pose trapesiumnya
@@ -670,7 +673,6 @@
       hub.style.transform = "";
     }
     hub.classList.toggle("tilt", q.rotY !== 0);
-
     /* v7.1 — KOTAK MENYESUAIKAN MONITOR (perintah user 26 Nov 14:30:
        "Kotaknya sesuaikan monitornya buy"). Kanvas tidak lagi ukuran
        tetap 340x280 yang mengambang di tengah layar: lebar kanvas
@@ -704,11 +706,11 @@
      none: zona pencet tetap yang menerima ketukan. Panggung .zoomed
      (dive / grup terbuka) -> .rest memudar; kamera pulang -> muncul
      lagi. Label mengikuti bahasa aktif (refreshRest di applyLang). */
-  var REST_W = 480;
+  var REST_W = 600;   /* v8.42 (P2): supersample x2 dari 480 — isi ditulis tetap di ruang 480 lewat .rest-in */
   var restEls = {};
   function restHTML(g){
     var tabList = (LANG === "en" && TAB_EN[g]) ? TAB_EN[g] : GROUPS[g].tabs;
-    var h = '<div class="rest-icons">';
+    var h = '<div class="rest-in"><div class="rest-icons">';
     for(var i = 0; i < tabList.length; i++){
       h += '<div class="rest-ic">' + FOLDER_SVG + '<span>' + esc(tabList[i]) + '</span></div>';
     }
@@ -716,7 +718,7 @@
        seluruh taskbar bawaan foto, termasuk widget pojoknya). */
     /* v8.30 — lapisan kaca (kilau + bayangan tepi) paling atas di
        dalam .rest: ikut warp kaca, di atas ikon + taskbar. */
-    return h + '</div>' + restTaskbarHTML() + '<div class="rest-fx" aria-hidden="true"></div>';
+    return h + '</div>' + restTaskbarHTML() + '<div class="rest-fx" aria-hidden="true"></div></div>';
   }
   function buildRest(){
     ["brand", "web", "video"].forEach(function(g){
@@ -736,7 +738,7 @@
       var Hw = q.w * (1 - 2 * HUB_INSET) / 100 * frame.w;
       var Hh = q.h * (1 - 2 * HUB_INSET) / 100 * frame.h;
       var RH = Math.round(REST_W * Hh / Hw);
-      RH = Math.max(240, Math.min(400, RH));
+      RH = Math.max(300, Math.min(500, RH));
       el.style.left = "0px";
       el.style.top = "0px";
       el.style.width = REST_W + "px";
@@ -750,13 +752,15 @@
       });
       if(g === "web"){ var liftB = 0.0025 * frame.h; dst[2][1] -= liftB; dst[3][1] -= liftB; }
       el.style.transform = homography(REST_W, RH, dst);
+      var rin = el.querySelector(".rest-in");
+      if(rin){ var SS2 = REST_W / 480; rin.style.height = (RH / SS2).toFixed(1) + "px"; rin.style.transform = "scale(" + SS2 + ")"; }
       /* v8.16 — skala salinan taskbar .rest: tingginya 12,5% dari
          tinggi lapisan (menutup strip foto), lebar batinnya
          menyesuaikan supaya proporsi ikon plek hub. */
       var tin = el.querySelector(".rest-tb-in");
       if(tin){
-        var k = (0.125 * RH) / 26;
-        tin.style.width = (REST_W / k).toFixed(1) + "px";
+        var k = (0.125 * RH / (REST_W / 480)) / 26;
+        tin.style.width = (480 / k).toFixed(1) + "px";
         tin.style.transform = "scale(" + k.toFixed(4) + ")";
       }
     }
@@ -843,7 +847,6 @@
     if(l.sets) h += '<button class="lbtn" type="button" data-setview>' + T("Lihat set lengkapnya", "See the full set") + "</button>";   /* v8.23: set tampil NATIV di dalam jendela monitor (view lset), bukan takeover/iframe — perintah user 28 Nov 05:57 (screenshot HP: takeover kebuka tapi isi tak turun di koneksi 1,44 K/s) */   /* v8.22: full set tampil DI DALAM ruangan (takeover bermesin sama dengan situs live), bukan tab baru — perintah user 28 Nov 05:38 dari screenshot HP-nya */
     return h;
   }
-
   /* Pemutar video di dalam jendela (v8.7): MP4 live dari halaman
      Video Editing CarlLab sendiri; Drive hanya cadangan. */
   function logoSetHTML(){
@@ -876,9 +879,8 @@
       + metaHTML(LANG === "en" ? LUMERA_EN.meta : LUMERA.meta)
       + '<p class="dds" style="margin-top:7px">' + esc(LANG === "en" ? LUMERA_EN.ds : LUMERA.ds) + "</p>"
       + '<button class="pbtn" type="button" data-play>' + T("Lihat di HP ini", "View on this phone") + '</button>'
-      + '<a class="lbtn" href="' + LUMERA.url + '" target="_blank" rel="noopener">' + T("Buka situs aslinya ↗", "Open the original site ↗") + '</a>';
+      + '<a class="lbtn" href="' + LUMERA.url + '" target="_blank" rel="noopener">' + T("Buka situs aslinya \u2197", "Open the original site \u2197") + '</a>';
   }
-
   /* Showcase LOKAL: kepala LUMÉRA + The Night Collection, hero wide,
      lalu 5 produk sebagai daftar ala HP (gambar + nama + garis
      keluarga). Semua gambar berkas lokal / data URI — nol jaringan.
@@ -893,16 +895,16 @@
   function showHTML(){
     /* v3u: bar (‹ Detail + nama) dihoist jadi viewbar tetap oleh
        renderScreen — di sini tinggal isi scroll-nya. */
-    var h = '<p class="note">' + T("The Night Collection · 5 wewangian", "The Night Collection · 5 fragrances") + '</p>'
+    var h = '<p class="note">' + T("The Night Collection \u00b7 5 wewangian", "The Night Collection \u00b7 5 fragrances") + '</p>'
       + '<div class="hero"><img alt="" src="' + LUMERA.wide + '"><b>The Night Collection</b>' + heroZonesHTML() + '</div>'
       + '<div class="rows">';
     LUMERA_PRODUCTS.forEach(function(p, i){
       h += '<button class="row" type="button" data-prod="' + i + '"><img class="timg" alt="" src="' + p.img + '">'
         + '<span class="rtx"><span class="rnm">' + esc(p.nm) + '</span><span class="rsb">' + esc(LANG === "en" ? PROD_EN[i].notes[1][1] : p.notes[1][1]) + "</span></span>"
-        + '<span class="arw">›</span></button>';
+        + '<span class="arw">\u203a</span></button>';
     });
     return h + "</div>"
-      + '<a class="lbtn" href="' + LUMERA.url + '" target="_blank" rel="noopener">' + T("Buka situs aslinya ↗", "Open the original site ↗") + '</a>';
+      + '<a class="lbtn" href="' + LUMERA.url + '" target="_blank" rel="noopener">' + T("Buka situs aslinya \u2197", "Open the original site \u2197") + '</a>';
   }
   /* Tampilan produk (v3u): bar atas (‹ Koleksi + posisi n / 5 + ✕)
      adalah .scr-top kanvas — tetap, di luar scroll (lihat
@@ -947,7 +949,6 @@
     if(liveItem && !liveItem.lumera){ view = "list"; renderScreen(); return; }
     view = "show"; renderScreen();
   }
-
   /* TAKEOVER (v3w): tampilkan/sembunyikan lapisan layar penuh.
      showTakeover merender iframe + chip "‹ Kembali" ke .takeover;
      hideTakeover mengosongkannya lagi (iframe dibuang = muatannya
@@ -955,7 +956,7 @@
      liveSeq++ — pola yang sama seperti liveSeq++ di closeGroup. */
   function showTakeover(){
     takeover.innerHTML = liveHTML()
-      + '<button class="backchip" type="button" data-backlive aria-label="' + T("Kembali ke folder", "Back to the folder") + '">‹ ' + T("Kembali", "Back") + '</button>';
+      + '<button class="backchip" type="button" data-backlive aria-label="' + T("Kembali ke folder", "Back to the folder") + '">\u2039 ' + T("Kembali", "Back") + '</button>';
     takeover.hidden = false;
     document.body.classList.add("live-open");   /* pil nav disembunyikan selama takeover (lihat CSS) */
   }
@@ -991,7 +992,7 @@
         var d = f.contentWindow.document;
         var path = liveItem ? liveItem.path : "lumera.html";
         ok = !!d && (d.URL || "").indexOf(path) !== -1 && !!d.body
-             && (liveItem && !liveItem.lumera ? (d.body.innerText || "").length > 20 : /LUMÉRA/.test(d.body.innerText || ""));
+             && (liveItem && !liveItem.lumera ? (d.body.innerText || "").length > 20 : /LUM\u00c9RA/.test(d.body.innerText || ""));
       } catch(e){ ok = false; }
       if(ok){ done = true; clearLiveTimer(); return; }
       /* dokumen termuat tapi terbukti BUKAN LUMÉRA (mis. halaman 404):
@@ -1008,7 +1009,6 @@
     var it = liveItem || LUMERA_LIVE;
     return '<iframe class="liveframe" src="' + it.url + '" title="' + T("Situs live ", "Live site ") + esc(it.nm) + T(" di dalam monitor", " inside the monitor") + '" loading="eager"></iframe>';
   }
-
   /* Render seluruh isi layar. Mode identitas (view "main") = markup
      v3q persis: label + angka + headline + tab, tanpa badan isi.
      Mode isi (khusus Websites tab Toko Online): angka/headline
@@ -1030,7 +1030,7 @@
          ia di dalam scroll: ikut terseret dan terpotong di tepi). */
     var top;
     if(view === "prod"){
-      top = '<div class="scr-top"><button class="backbar" type="button" data-backprod>‹ ' + T("Koleksi", "Collection") + '</button>'
+      top = '<div class="scr-top"><button class="backbar" type="button" data-backprod>\u2039 ' + T("Koleksi", "Collection") + '</button>'
         + '<span class="prodpos">' + (curProd + 1) + " / " + LUMERA_PRODUCTS.length + '</span>'
         + winBtnsHTML() + '</div>';
     } else {
@@ -1050,17 +1050,17 @@
       + top;
     if(content){
       if(view !== "prod") h += '<div class="tabs" id="uiTabs">' + tabsHTML() + '</div>';
-      if(view === "detail") h += '<div class="bar viewbar"><button class="backbar" type="button" data-back>‹ ' + T("Grup", "Group") + '</button></div>';
-      if(view === "ldetail") h += '<div class="bar viewbar"><button class="backbar" type="button" data-back>‹ ' + T("Semua logo", "All logos") + '</button><b>' + esc(curLogo ? curLogo.nm : "") + '</b></div>';
-      if(view === "lset") h += '<div class="bar viewbar"><button class="backbar" type="button" data-backdetail>‹ ' + esc(curLogo ? curLogo.nm : "") + '</button><b>' + T("Set Lengkap", "Full Set") + '</b></div>';
-      if(view === "vplay") h += '<div class="bar viewbar"><button class="backbar" type="button" data-back>‹ ' + T("Semua video", "All videos") + '</button><b>' + esc(curVid ? curVid.t : "") + '</b></div>';
-      if(view === "show") h += '<div class="bar viewbar"><button class="backbar" type="button" data-backshow>‹ ' + T("Grup", "Group") + '</button><b>' + esc(LUMERA.nm) + '</b></div>';
-      if(view === "live") h += '<div class="bar viewbar"><button class="backbar" type="button" data-backlive>‹ ' + T("Folder", "Folder") + '</button><b>' + esc(liveItem ? liveItem.nm : LUMERA.nm) + '</b></div>';
+      if(view === "detail") h += '<div class="bar viewbar"><button class="backbar" type="button" data-back>\u2039 ' + T("Grup", "Group") + '</button></div>';
+      if(view === "ldetail") h += '<div class="bar viewbar"><button class="backbar" type="button" data-back>\u2039 ' + T("Semua logo", "All logos") + '</button><b>' + esc(curLogo ? curLogo.nm : "") + '</b></div>';
+      if(view === "lset") h += '<div class="bar viewbar"><button class="backbar" type="button" data-backdetail>\u2039 ' + esc(curLogo ? curLogo.nm : "") + '</button><b>' + T("Set Lengkap", "Full Set") + '</b></div>';
+      if(view === "vplay") h += '<div class="bar viewbar"><button class="backbar" type="button" data-back>\u2039 ' + T("Semua video", "All videos") + '</button><b>' + esc(curVid ? curVid.t : "") + '</b></div>';
+      if(view === "show") h += '<div class="bar viewbar"><button class="backbar" type="button" data-backshow>\u2039 ' + T("Grup", "Group") + '</button><b>' + esc(LUMERA.nm) + '</b></div>';
+      if(view === "live") h += '<div class="bar viewbar"><button class="backbar" type="button" data-backlive>\u2039 ' + T("Folder", "Folder") + '</button><b>' + esc(liveItem ? liveItem.nm : LUMERA.nm) + '</b></div>';
       if(view === "live"){
         /* v3w: badan kanvas hanya placeholder — situs aslinya tampil
            di lapisan TAKEOVER layar penuh di atas seluruh panggung
            (showTakeover di akhir render ini), bukan di sini lagi. */
-        h += '<div class="scr-body fill" id="uiBody"><p class="note">' + T("Situs live dibuka memenuhi layar…", "Opening the live site full-screen…") + '</p></div>';
+        h += '<div class="scr-body fill" id="uiBody"><p class="note">' + T("Situs live dibuka memenuhi layar\u2026", "Opening the live site full-screen\u2026") + '</p></div>';
       } else {
         h += '<div class="scr-body" id="uiBody">'
           + (view === "list" ? listHTML() : view === "detail" ? detailHTML() : view === "ldetail" ? logoDetailHTML() : view === "lset" ? logoSetHTML() : view === "vplay" ? videoPlayHTML() : view === "show" ? showHTML() : prodHTML())
@@ -1077,7 +1077,6 @@
     if(view === "live"){ showTakeover(); armLiveFrame(); }
     if(view === "vplay"){ var sv = document.getElementById("scrVideo"); if(sv){ var pr = sv.play(); if(pr && pr.catch) pr.catch(function(){}); } }
   }
-
   function renderHub(){
     /* Websites dibuka langsung di tab Toko Online — tab satu-satunya
        yang berisi (LUMÉRA). Grup lain mulai dari tab pertama. */
@@ -1116,14 +1115,15 @@
     stage.classList.remove("awake");   /* v4.6: lapisan nyala padam begitu dive mulai */
     blurIfTouch();   /* lepas ring fokus oranye dari tombol zona sejak dive mulai */
     state = "diving";
-    stage.classList.remove("returning");
+    stage.classList.remove("returning"); stage.removeAttribute("data-ret");
     stage.classList.add("zoomed");
     /* v8.30 — penanda dive untuk lapisan realisme: data-dive =
        monitor target (tetap tajam), kelas .diving menyalakan blur
        gerak + tarikan fokus + sapuan kilau kaca. */
-                  stage.setAttribute("data-dive", key);
+    stage.setAttribute("data-dive", key);
+    hub.setAttribute("data-g", key);   /* v8.42 (P3): cast cahaya ruangan di kaca hub mengikuti grup */
     stage.classList.add("diving");
-        diveTransform(key);
+    diveTransform(key);
     renderHub();
     placeHub();                                   /* geometri foto + pose trapesium, tetap sampai akhir */
     hub.hidden = false;
@@ -1162,24 +1162,33 @@
     clearTimers(); clearLiveTimer(); liveSeq++;
     hideTakeover();   /* v3w: takeover live tidak boleh tertinggal di atas ruangan */
     state = "returning";
-    stage.classList.remove("diving"); stage.removeAttribute("data-dive");   /* v8.30: jaring pengaman lapisan realisme */
-
-    /* v8.39 — pulang TANPA KEDIP (perintah user 28 Nov 21:40 dari rekaman HP-nya: "pas kembali jangan dibuat kedip file hilang"). Cara lama: .show dilepas di AWAL jalan pulang — isi hub memudar 350-500ms sementara kamera masih terbang, jadi jendela + file larut hilang di tengah jalan. Cara baru: hub tetap SOLID menempel di kaca selama kamera mundur (jendela + file menyusut utuh masuk ke monitor, kebalikan persis dive masuk); kelas show/arrive/powering baru dilepas di akhir, dibuka dengan salib-memudar .leaving 180ms tepat saat kamera tiba, bertukar ke lapisan rest yang isinya sama di bawahnya. */
-
-
-
-
+    stage.classList.remove("diving"); stage.setAttribute("data-ret", stage.getAttribute("data-dive") || ""); stage.removeAttribute("data-dive");   /* v8.30: jaring pengaman lapisan realisme */
+    /* v8.39 — pulang TANPA KEDIP (perintah user 28 Nov 21:40 dari
+       rekaman HP-nya: "pas kembali jangan dibuat kedip file hilang").
+       Cara lama: .show dilepas di AWAL jalan pulang — isi hub memudar
+       350-500ms sementara kamera masih terbang, jadi jendela + file
+       larut hilang di tengah jalan. Cara baru: hub tetap SOLID
+       menempel di kaca selama kamera mundur (jendela + file menyusut
+       utuh masuk ke monitor, kebalikan persis dive masuk); kelas
+       show/arrive/powering baru dilepas di akhir, dibuka dengan
+       salib-memudar .leaving 180ms tepat saat kamera tiba, bertukar
+       ke lapisan rest yang isinya sama di bawahnya. */
     stage.classList.remove("zoomed");
     stage.classList.add("returning");
     cam.style.transform = "";
-    later(function(){ hub.classList.add("leaving"); later(function(){
-      hub.hidden = true;
-      hub.innerHTML = "";   /* konten layar dibersihkan total */ hub.classList.remove("show"); hub.classList.remove("arrive"); hub.classList.remove("powering"); hub.classList.remove("leaving");
-      stage.classList.remove("returning");
-      state = "idle"; curGroup = null; view = "main";
-      wakeNow();   /* v4.5: kembali ke ruangan = monitor menyala lagi */
-      if(done) done();
-    }, 180); }, RETURN_MS);
+    later(function(){
+      hub.classList.add("leaving");
+      later(function(){
+        hub.hidden = true;
+        hub.innerHTML = "";   /* konten layar dibersihkan total */
+        hub.classList.remove("show"); hub.classList.remove("arrive");
+        hub.classList.remove("powering"); hub.classList.remove("leaving");
+        stage.classList.remove("returning"); stage.removeAttribute("data-ret");
+        state = "idle"; curGroup = null; view = "main";
+        wakeNow();   /* v4.5: kembali ke ruangan = monitor menyala lagi */
+        if(done) done();
+      }, 180);
+    }, RETURN_MS);
   }
 
   document.querySelectorAll("[data-open]").forEach(function(btn){
@@ -1262,7 +1271,6 @@
       blurIfTouch();
       return true;
     }
-
     /* v8.7 — aksi isi folder (dulu gerbang webContent() membatasi
        semua aksi hanya untuk LUMÉRA; sekarang tiap folder hidup). */
     var lg = t.closest("[data-logo]");
@@ -1318,7 +1326,6 @@
       exitLive();
     }
   });
-
   /* v4.1 — PENJAGA CAPTURE: klik apa pun yang targetnya di dalam
      lapisan takeover dikonsumsi pada fase capture di dokumen, sebelum
      handler bubble mana pun (termasuk klik-luar panggung) melihatnya;
@@ -1416,7 +1423,7 @@
     clearTimers(); clearLiveTimer(); liveSeq++;
     hideTakeover();   /* v3w: ganti mode portrait/landscape juga menutup takeover */
     hub.classList.remove("show"); hub.classList.remove("powering"); hub.classList.remove("arrive"); hub.hidden = true; hub.innerHTML = "";
-    stage.classList.remove("zoomed"); stage.classList.remove("returning");
+    stage.classList.remove("zoomed"); stage.classList.remove("returning"); stage.removeAttribute("data-ret");
     stage.classList.remove("diving"); stage.removeAttribute("data-dive");   /* v8.30 */
     cam.style.transform = "";
     state = "idle"; curGroup = null; view = "main";
@@ -1429,7 +1436,7 @@
      realistis kecil): loop rAF parallax dan applyDaypart dibuang;
      --parx/--pary tak pernah ditulis lagi (fallback CSS 0px) dan
      terang layar + pendar kini tetap di nilai bawaan CSS. */
-     
+
   /* v4.6 — MONITOR MENYALA SEJAK MASUK, DI FOTONYA SENDIRI
      (perintah user final): cahaya bukan lapisan geometris — piksel
      foto versi monitor-menyala yang dipotong persis siluet kacanya
@@ -1530,8 +1537,8 @@
       if(view === "live"){
         var chip = takeover.querySelector("[data-backlive]");
         if(chip){
-          chip.textContent = "‹ " + T("Kembali", "Back");
-          chip.setAttribute("aria-label", T("Kembali ke detail LUMÉRA", "Back to the LUMÉRA detail"));
+          chip.textContent = "\u2039 " + T("Kembali", "Back");
+          chip.setAttribute("aria-label", T("Kembali ke detail LUM\u00c9RA", "Back to the LUM\u00c9RA detail"));
         }
       } else {
         renderScreen();
