@@ -713,17 +713,17 @@ body.live-open nav{opacity:0;pointer-events:none}
    untuk realistisnya"): 8 lapis fisik di atas foto + layar diam.
    (1) pendar cahaya monitor ke meja, (2) kilau kaca bergerak saat
    dive, (3) tarikan fokus saat dive (yang lain blur, target tajam),
-   (4) blur gerak di tengah dive, (5) parallax mikro penunjuk,
-   (6) bayangan tepi dalam kaca, (7) grain film halus,
-   (8) terang layar + pendar mengikuti jam WIB (--scr-f/--spill-k
-   ditulis JS applyDaypart). Semua pointer-events:none; gerak
-   dimatikan untuk prefers-reduced-motion. */
+   (6) bayangan tepi dalam kaca. Semua pointer-events:none; gerak
+   dimatikan untuk prefers-reduced-motion.
+   DIHAPUS v8.38 (perintah user 28 Nov 21:22 — pengaruh ke realistis
+   kecil): (4) blur gerak, (5) parallax mikro, (7) grain film,
+   (8) terang layar + pendar mengikuti jam WIB. */
 
 /* (1) PENDAR — elips cahaya layar jatuh ke meja di bawah tiap
    monitor; anak .breath (posisi % foto) jadi ikut kamera. Warna
-   biru wallpaper Bloom, blend screen, intensitas dari --spill-k. */
+   biru wallpaper Bloom, blend screen, intensitas tetap. */
 .spill{position:absolute;z-index:2;pointer-events:none;mix-blend-mode:screen;
-  opacity:calc(var(--spill-k,.85) * .5);transition:opacity 1.2s ease;
+  opacity:.42;
   background:radial-gradient(ellipse at center, rgba(110,175,255,.55), rgba(110,175,255,.18) 52%, rgba(110,175,255,0) 72%)}
 .spill-b{left:11%;top:60.5%;width:32%;height:17%}
 .spill-w{left:32.5%;top:61%;width:28%;height:16%}
@@ -734,8 +734,7 @@ body.live-open nav{opacity:0;pointer-events:none}
   .spill-v{left:52%;top:62%;width:34%;height:13%}
 }
 
-/* (8) terang layar diam mengikuti jam: JS menulis --scr-f di :root */
-.rest{filter:brightness(var(--scr-f,1))}
+/* (8) terang layar ikut jam — DIHAPUS v8.38; layar kini terang asli foto. */
 
 /* (2)+(6) KACA — satu lapisan di atas ikon+taskbar di dalam .rest
    (ikut warp homografi = menempel di kaca): gradien kilau diagonal
@@ -751,15 +750,12 @@ body.live-open nav{opacity:0;pointer-events:none}
 .stage.diving .rest-fx{background-position:84% 0}
 .stage.returning .rest-fx{transition-duration:900ms;background-position:18% 0}
 
-/* (4) BLUR GERAK — seluruh kamera ber-blur tipis di tengah dive
-   (kecepatan puncak), bersih di awal/akhir; sama saat pulang. */
-@keyframes mblur{0%{filter:blur(0)}35%{filter:blur(1.6px)}70%{filter:blur(1.1px)}100%{filter:blur(0)}}
-.stage.diving .cam{animation:mblur 1600ms cubic-bezier(.22,.8,.2,1)}
-.stage.returning .cam{animation:mblur 900ms cubic-bezier(.22,.8,.2,1)}
+/* (4) BLUR GERAK — DIHAPUS v8.38 (perintah user 28 Nov 21:22):
+   pengaruh ke realistis kecil, biaya filter layar-penuh besar. */
 
 /* (3) TARIKAN FOKUS — foto + dua monitor BUKAN target ber-blur
    lebih dalam di tengah dive; monitor target tetap tajam
-   (animation:none mengalahkan defocus, brightness --scr-f tetap). */
+   (animation:none mengalahkan defocus). */
 @keyframes defocus{0%{filter:blur(0)}45%{filter:blur(3px)}100%{filter:blur(0)}}
 .stage.diving .breath img{animation:defocus 1600ms cubic-bezier(.22,.8,.2,1)}
 .stage.diving .rest{animation:defocus 1600ms cubic-bezier(.22,.8,.2,1)}
@@ -774,35 +770,27 @@ body.live-open nav{opacity:0;pointer-events:none}
   background:linear-gradient(112deg, rgba(190,220,255,0) 55%, rgba(190,220,255,.055) 74%, rgba(190,220,255,0) 90%);
   box-shadow:inset 0 0 90px rgba(0,0,0,.36), inset 0 0 18px rgba(0,0,0,.22)}
 
-/* (7) GRAIN — ubin noise 128px di atas seluruh panggung (di bawah
-   nav yang di luar panggung), overlay 5.5%, bergetar langkah
-   halus ala film. inset negatif = tepi tak kosong saat bergetar. */
-.grain{position:absolute;inset:-70px;z-index:60;pointer-events:none;opacity:.055;
-  mix-blend-mode:overlay;background-image:url("noise.png");background-repeat:repeat;
-  animation:grain 1.15s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-22px,14px)}50%{transform:translate(16px,-20px)}75%{transform:translate(-12px,-10px)}100%{transform:translate(0,0)}}
-
+/* (7) GRAIN — DIHAPUS v8.38 (perintah user 28 Nov 21:22): lapisan
+   noise berkedip layar-penuh; pengaruh ke realistis kecil. */
+       
 @media (prefers-reduced-motion: reduce){
-  .grain{animation:none}
-  .stage.diving .cam,.stage.returning .cam,
+    .stage.diving .cam,.stage.returning .cam,
   .stage.diving .breath img,.stage.diving .rest{animation:none}
   .rest-fx{transition:none}
 }
 /* v8.35 anti-lag (blok ini SENGAJA di akhir file agar menang atas aturan
-   dasar .taskbar/.backchip/.grain): di perangkat sentuh / layar kecil,
-   matikan sumber repaint terus-menerus — zoom Ken Burns, grain blend,
-   dan blur backdrop. Tampilan diam sama; desktop tidak berubah. */
+   dasar .taskbar/.backchip): di perangkat sentuh / layar kecil,
+   matikan sumber repaint terus-menerus — zoom Ken Burns dan blur
+   backdrop. Tampilan diam sama; desktop tidak berubah. */
 @media (hover:none), (max-width:640px){
   body.ready .breath{animation:none}
-  .grain{display:none}
-  .taskbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0f1321}
+    .taskbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0f1321}
   nav{backdrop-filter:none;-webkit-backdrop-filter:none}   
   .backchip{backdrop-filter:none;-webkit-backdrop-filter:none}
     /* v8.36 (audit 28 Nov 20:31): FPS dive terukur 22,3 di CPU throttle 6x —
-       biang lag di HP adalah animasi filter blur (mblur + defocus) pada
-       lapisan layar-penuh selama dive. Di sentuh: dive = transform murni. */
-    .stage.diving .cam,.stage.returning .cam{animation:none}
-    .stage.diving .breath img,.stage.diving .rest{animation:none}
+       biang lag di HP adalah animasi filter blur (defocus) pada lapisan
+       layar-penuh selama dive. Di sentuh: dive = transform murni. */
+        .stage.diving .breath img,.stage.diving .rest{animation:none}
     /* v8.37 (bedah rekaman HP user 28 Nov 20:55): dive di HP-nya jalan
        loncat-loncat — lapisan pendar blend-screen + TIGA lapisan warp
        ikut digambar ulang di tiap frame dive. Di sentuh selama dive:
