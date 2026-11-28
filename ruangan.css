@@ -154,17 +154,15 @@ body.awake .glow{opacity:1}
    Nilai per monitor di bawah dipecahkan dari proyeksi itu supaya ketiganya mendarat di 2,60% lebar kaca (potret & lanskap).
    v8.28 (28 Nov 15:47): koreksi dari foto HP user — kolom TENGAH terukur cuma 3px dari jahitan bezel (KIRI 26px, KANAN 38px):
    tepi kiri kaca tengah tertutup bezel monitor kiri di foto, jadi kolom web digeser kanan ke 6% supaya celah TAMPAKNYA sama. */
-
 /* v8.32: web 6% -> 1,75% — verdict HP user 28 Nov 19:10  (tengah tetap tak sama kiri/kanan) + ukur render lokal dua orientasi: 6% = 18,4px lanskap / 7,5px potret vs brand 7,8/2,7px, video 7,3/2,7px; di 1,75% web jadi 7,5/3,1px — sama. Vertikal sudah sama. */
 .rest[data-g="brand"] .rest-icons{left:1.53%}
 .rest[data-g="web"] .rest-icons{left:1.75%}
 .rest[data-g="video"] .rest-icons{left:2.07%}
-/* v8.16 — strip bawah .rest = salinan taskbar hub yang sama persis
+/* v8.16 — strip bawah .rest = salinan taskbar hub yang ama persis
 
    (menutup SELURUH taskbar bawaan foto): tampilan belum dipencet
    disamakan ke tampilan sudah dipencet. Tinggi 12,5% lapisan;
-   .rest-tb-in diskala JS (placeRest) supaya proporsinya plek hub,
-   nilai bawaan CSS ini untuk RH tipikal. */
+   .rest-tb-in diskala JS (placeRest) supaya proporsinya plek hub,   nilai bawaan CSS ini untuk RH tipikal. */
 .rest-taskbar{position:absolute;left:0;bottom:0;width:100%;height:12.5%;pointer-events:none}
 /* v8.31 — strip .rest SOLID penuh (bukan akrilik 85%): ikon taskbar
    bawaan FOTO tembus jadi "bayangan" di kanan Chrome pada salinan
