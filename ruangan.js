@@ -1163,23 +1163,23 @@
     hideTakeover();   /* v3w: takeover live tidak boleh tertinggal di atas ruangan */
     state = "returning";
     stage.classList.remove("diving"); stage.removeAttribute("data-dive");   /* v8.30: jaring pengaman lapisan realisme */
-    hub.classList.remove("arrive");   /* v8.6: penanda kedatangan lepas bersama jalan pulang */
-    hub.classList.remove("show");   /* isi meredup duluan (ramp .screen) */
-    /* v4 power-off: cahaya layar menyusul padam di tengah jalan
-       pulang — .powering dilepas +350ms, glow memudar saat kamera
-       mundur, dan pada rest foto kembali hitam bersih utuh. */
-    later(function(){ hub.classList.remove("powering"); }, 350);
+
+    /* v8.39 — pulang TANPA KEDIP (perintah user 28 Nov 21:40 dari rekaman HP-nya: "pas kembali jangan dibuat kedip file hilang"). Cara lama: .show dilepas di AWAL jalan pulang — isi hub memudar 350-500ms sementara kamera masih terbang, jadi jendela + file larut hilang di tengah jalan. Cara baru: hub tetap SOLID menempel di kaca selama kamera mundur (jendela + file menyusut utuh masuk ke monitor, kebalikan persis dive masuk); kelas show/arrive/powering baru dilepas di akhir, dibuka dengan salib-memudar .leaving 180ms tepat saat kamera tiba, bertukar ke lapisan rest yang isinya sama di bawahnya. */
+
+
+
+
     stage.classList.remove("zoomed");
     stage.classList.add("returning");
     cam.style.transform = "";
-    later(function(){
+    later(function(){ hub.classList.add("leaving"); later(function(){
       hub.hidden = true;
-      hub.innerHTML = "";   /* konten layar dibersihkan total */
+      hub.innerHTML = "";   /* konten layar dibersihkan total */ hub.classList.remove("show"); hub.classList.remove("arrive"); hub.classList.remove("powering"); hub.classList.remove("leaving");
       stage.classList.remove("returning");
       state = "idle"; curGroup = null; view = "main";
       wakeNow();   /* v4.5: kembali ke ruangan = monitor menyala lagi */
       if(done) done();
-    }, RETURN_MS);
+    }, 180); }, RETURN_MS);
   }
 
   document.querySelectorAll("[data-open]").forEach(function(btn){
