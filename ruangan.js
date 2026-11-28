@@ -1120,13 +1120,10 @@
     stage.classList.add("zoomed");
     /* v8.30 — penanda dive untuk lapisan realisme: data-dive =
        monitor target (tetap tajam), kelas .diving menyalakan blur
-       gerak + tarikan fokus + sapuan kilau kaca. Parallax penunjuk
-       dinolkan SEBELUM transform dive dihitung (matematika dive
-       menuntut .breath tepat di translate(0,0)). */
-    stage.setAttribute("data-dive", key);
+       gerak + tarikan fokus + sapuan kilau kaca. */
+                  stage.setAttribute("data-dive", key);
     stage.classList.add("diving");
-    parReset();
-    diveTransform(key);
+        diveTransform(key);
     renderHub();
     placeHub();                                   /* geometri foto + pose trapesium, tetap sampai akhir */
     hub.hidden = false;
@@ -1427,62 +1424,12 @@
   }
   if(MQ.addEventListener) MQ.addEventListener("change", function(){ ensurePhoto(); hardReset(); layout(); });
 
-  /* v8.30 — PARALLAX MIKRO PENUNJUK (realisme #5): .breath bergeser
-     maks ±3px/±2px mengikuti penunjuk, dilicinkan lerp rAF; variabel
-     --parx/--pary dikomposisikan ke keyframes kb + transform diam
-     .breath. Hanya pointer halus, hanya saat idle, mati untuk
-     reduced-motion. parReset() dipanggil openGroup SEBELUM
-     diveTransform: saat zoom animasi kb mati dan transform diam
-     membaca var ini — wajib 0 agar matematika dive tetap tepat. */
-  var parTX = 0, parTY = 0, parX = 0, parY = 0;
-  var parOK = window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-              !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function parReset(){
-    parTX = 0; parTY = 0; parX = 0; parY = 0;
-    breath.style.setProperty("--parx", "0px");
-    breath.style.setProperty("--pary", "0px");
-  }
-  if(parOK){
-    stage.addEventListener("pointermove", function(e){
-      if(state !== "idle") return;
-      var r = stage.getBoundingClientRect();
-      if(!r.width) return;
-      parTX = ((e.clientX - r.left) / r.width - .5) * -6;
-      parTY = ((e.clientY - r.top) / r.height - .5) * -4;
-    });
-    stage.addEventListener("pointerleave", function(){ parTX = 0; parTY = 0; });
-    (function parLoop(){
-      var dx = parTX - parX, dy = parTY - parY;
-      if(Math.abs(dx) > .01 || Math.abs(dy) > .01){
-        parX += dx * .045; parY += dy * .045;
-        breath.style.setProperty("--parx", parX.toFixed(2) + "px");
-        breath.style.setProperty("--pary", parY.toFixed(2) + "px");
-      }
-      requestAnimationFrame(parLoop);
-    })();
-  }
-
-  /* v8.30 — LAYAR IKUT WAKTU (realisme #8): jam Asia/Jakarta
-     menentukan --scr-f (terang layar diam) + --spill-k (kuat
-     pendar ke meja). Siang: layar sedikit kalah terang dari
-     ruangan + pendar lemah. Malam: layar relatif lebih terang +
-     pendar lebih kuat. Dicek ulang tiap 5 menit. */
-  function applyDaypart(){
-    var h;
-    try{
-      h = Number(new Intl.DateTimeFormat("en-GB", { hour:"numeric", hour12:false, timeZone:"Asia/Jakarta" }).format(new Date())) % 24;
-    }catch(e){ h = new Date().getHours(); }
-    var scr, spill;
-    if(h >= 19 || h < 5){ scr = 1.05; spill = 1.15; }        /* malam */
-    else if(h >= 17){ scr = 1.01; spill = .9; }              /* sore */
-    else if(h >= 9){ scr = .97; spill = .6; }                /* siang */
-    else { scr = 1.0; spill = .85; }                         /* pagi */
-    document.documentElement.style.setProperty("--scr-f", scr);
-    document.documentElement.style.setProperty("--spill-k", spill);
-  }
-  applyDaypart();
-  setInterval(applyDaypart, 5 * 60 * 1000);
-
+  /* PARALLAX MIKRO (realisme #5) + LAYAR IKUT WAKTU (realisme #8)
+     DIHAPUS v8.38 (perintah user 28 Nov 21:22 — pengaruh ke
+     realistis kecil): loop rAF parallax dan applyDaypart dibuang;
+     --parx/--pary tak pernah ditulis lagi (fallback CSS 0px) dan
+     terang layar + pendar kini tetap di nilai bawaan CSS. */
+     
   /* v4.6 — MONITOR MENYALA SEJAK MASUK, DI FOTONYA SENDIRI
      (perintah user final): cahaya bukan lapisan geometris — piksel
      foto versi monitor-menyala yang dipotong persis siluet kacanya
