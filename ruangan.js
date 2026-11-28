@@ -1115,7 +1115,7 @@
     stage.classList.remove("awake");   /* v4.6: lapisan nyala padam begitu dive mulai */
     blurIfTouch();   /* lepas ring fokus oranye dari tombol zona sejak dive mulai */
     state = "diving";
-    stage.classList.remove("returning"); stage.removeAttribute("data-ret");
+    stage.classList.remove("returning");
     stage.classList.add("zoomed");
     /* v8.30 — penanda dive untuk lapisan realisme: data-dive =
        monitor target (tetap tajam), kelas .diving menyalakan blur
@@ -1162,7 +1162,7 @@
     clearTimers(); clearLiveTimer(); liveSeq++;
     hideTakeover();   /* v3w: takeover live tidak boleh tertinggal di atas ruangan */
     state = "returning";
-    stage.classList.remove("diving"); stage.setAttribute("data-ret", stage.getAttribute("data-dive") || ""); stage.removeAttribute("data-dive");   /* v8.30: jaring pengaman lapisan realisme */
+    stage.classList.remove("diving"); stage.removeAttribute("data-dive");   /* v8.30: jaring pengaman lapisan realisme */
     /* v8.39 — pulang TANPA KEDIP (perintah user 28 Nov 21:40 dari
        rekaman HP-nya: "pas kembali jangan dibuat kedip file hilang").
        Cara lama: .show dilepas di AWAL jalan pulang — isi hub memudar
@@ -1183,7 +1183,7 @@
         hub.innerHTML = "";   /* konten layar dibersihkan total */
         hub.classList.remove("show"); hub.classList.remove("arrive");
         hub.classList.remove("powering"); hub.classList.remove("leaving");
-        stage.classList.remove("returning"); stage.removeAttribute("data-ret");
+        stage.classList.remove("returning");
         state = "idle"; curGroup = null; view = "main";
         wakeNow();   /* v4.5: kembali ke ruangan = monitor menyala lagi */
         if(done) done();
@@ -1423,7 +1423,7 @@
     clearTimers(); clearLiveTimer(); liveSeq++;
     hideTakeover();   /* v3w: ganti mode portrait/landscape juga menutup takeover */
     hub.classList.remove("show"); hub.classList.remove("powering"); hub.classList.remove("arrive"); hub.hidden = true; hub.innerHTML = "";
-    stage.classList.remove("zoomed"); stage.classList.remove("returning"); stage.removeAttribute("data-ret");
+    stage.classList.remove("zoomed"); stage.classList.remove("returning");
     stage.classList.remove("diving"); stage.removeAttribute("data-dive");   /* v8.30 */
     cam.style.transform = "";
     state = "idle"; curGroup = null; view = "main";
