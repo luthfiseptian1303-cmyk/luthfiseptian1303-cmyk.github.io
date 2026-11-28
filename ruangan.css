@@ -161,7 +161,7 @@ body.awake .glow{opacity:1}
    karena label tengah membungkus 2 baris ("Toko/Online", "Undangan/Digital") sedangkan kiri/kanan 1 baris.
    Fix: web balik ke 6% + label .rest-ic satu baris (lihat .rest-ic di bawah). */
 .rest[data-g="brand"] .rest-icons{left:1.53%}
-.rest[data-g="web"] .rest-icons{left:6%}
+.rest[data-g="web"] .rest-icons{left:2.07%}
 .rest[data-g="video"] .rest-icons{left:2.07%}
 /* v8.34 (bedah zoom, perintah user 28 Nov 19:58 "samakan jarak-jaraknya"):
    ukur viewport HP 360x806 — pitch tampak web 11,23px vs video 10,86px
@@ -172,8 +172,8 @@ body.awake .glow{opacity:1}
    Celah atas sudah sama (2,5–3,0px). Hasil ukur ulang: celah kiri
    4,17/4,07/4,28px, pitch web 10,86 = video 10,85/10,86px. */
 @media (orientation:portrait){
-    .rest[data-g="web"] .rest-icons{left:5.5%;gap:9.8px}
-    .rest[data-g="brand"] .rest-icons{left:2.6%}
+  .rest[data-g="web"] .rest-icons{left:5.5%;gap:9.8px}
+  .rest[data-g="brand"] .rest-icons{left:2.6%}
   /* v8.35 (perintah user 28 Nov 20:16 "yang tengah kegedean"): ikon tengah
      proyeksinya 7,32px vs kanan 6,49px -> ikon+label web diskala 0,887
      khusus potret (glif 31,9px, label 11,1px); gap kolom 9,8px menjaga
@@ -189,13 +189,13 @@ body.awake .glow{opacity:1}
    (menutup SELURUH taskbar bawaan foto): tampilan belum dipencet
    disamakan ke tampilan sudah dipencet. Tinggi 12,5% lapisan;
    .rest-tb-in diskala JS (placeRest) supaya proporsinya plek hub,
-        nilai bawaan CSS ini untuk RH tipikal. */
+   nilai bawaan CSS ini untuk RH tipikal. */
 .rest-taskbar{position:absolute;left:0;bottom:0;width:100%;height:12.5%;pointer-events:none}
 /* v8.31 — strip .rest SOLID penuh (bukan akrilik 85%): ikon taskbar
    bawaan FOTO tembus jadi "bayangan" di kanan Chrome pada salinan
-      diam (screenshot HP user 28 Nov 17:39). Taskbar hub tetap akrilik
+   diam (screenshot HP user 28 Nov 17:39). Taskbar hub tetap akrilik
    (di belakangnya wallpaper, bukan ikon foto). */
-.rest-taskbar .taskbar{background:#0f1321}
+.rest-taskbar .taskbar{background:linear-gradient(180deg,#171e33 0%,#0d1120 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.055)}
 .rest-tb-in{position:absolute;left:0;bottom:0;width:346px;height:26px;transform:scale(1.385);transform-origin:0 100%}
 .rest-ic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:auto;padding-left:2px}
 .rest-ic svg{width:36px;height:29px;filter:drop-shadow(0 1px 3px rgba(2,10,18,.55))}
@@ -205,7 +205,11 @@ body.awake .glow{opacity:1}
 .hub{position:absolute;z-index:9;overflow:hidden;color:#eef6fa;display:flex;flex-direction:column;
   background:transparent;border:0;outline:none;box-shadow:none;border-radius:4px;
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease, visibility 0s linear .35s}
-.hub.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease} /* v8.39 — jalan pulang TANPA kedip: hub tetap solid selama kamera    mundur (menempel di kaca, menyusut utuh), baru memudar 180ms    TEPAT saat tiba, bertukar ke lapisan rest berisi sama di bawahnya. */ .hub.leaving{opacity:0;transition:opacity .18s ease}
+.hub.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease}
+/* v8.39 — jalan pulang TANPA kedip: hub tetap solid selama kamera
+   mundur (menempel di kaca, menyusut utuh), baru memudar 180ms
+   TEPAT saat tiba, bertukar ke lapisan rest berisi sama di bawahnya. */
+.hub.leaving{opacity:0;transition:opacity .18s ease}
 /* ================================================================
    v4 — MONITOR MENYALA (perintah user: "tiap di pencet menyala",
    arah maju dari video KAPSEL yang ia kirim terbalik). Monitor
@@ -772,32 +776,83 @@ body.live-open nav{opacity:0;pointer-events:none}
 
 /* (7) GRAIN — DIHAPUS v8.38 (perintah user 28 Nov 21:22): lapisan
    noise berkedip layar-penuh; pengaruh ke realistis kecil. */
-       
+
 @media (prefers-reduced-motion: reduce){
-    .stage.diving .cam,.stage.returning .cam,
+  .stage.diving .cam,.stage.returning .cam,
   .stage.diving .breath img,.stage.diving .rest{animation:none}
   .rest-fx{transition:none}
 }
+
 /* v8.35 anti-lag (blok ini SENGAJA di akhir file agar menang atas aturan
    dasar .taskbar/.backchip): di perangkat sentuh / layar kecil,
    matikan sumber repaint terus-menerus — zoom Ken Burns dan blur
    backdrop. Tampilan diam sama; desktop tidak berubah. */
 @media (hover:none), (max-width:640px){
   body.ready .breath{animation:none}
-    .taskbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0f1321}
-  nav{backdrop-filter:none;-webkit-backdrop-filter:none}   
+  .taskbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,#171e33,#0d1120)}
+  nav{backdrop-filter:none;-webkit-backdrop-filter:none}
   .backchip{backdrop-filter:none;-webkit-backdrop-filter:none}
-    /* v8.36 (audit 28 Nov 20:31): FPS dive terukur 22,3 di CPU throttle 6x —
-       biang lag di HP adalah animasi filter blur (defocus) pada lapisan
-       layar-penuh selama dive. Di sentuh: dive = transform murni. */
-        .stage.diving .breath img,.stage.diving .rest{animation:none}
-    /* v8.37 (bedah rekaman HP user 28 Nov 20:55): dive di HP-nya jalan
-       loncat-loncat — lapisan pendar blend-screen + TIGA lapisan warp
-       ikut digambar ulang di tiap frame dive. Di sentuh selama dive:
-       pendar mati + lapisan monitor BUKAN target disembunyikan; yang
-       bergerak tinggal foto + satu lapisan target. */
-    .stage.diving .spill,.stage.returning .spill{display:none}
-    .stage[data-dive="brand"] .rest:not([data-g="brand"]),
-    .stage[data-dive="web"] .rest:not([data-g="web"]),
-    .stage[data-dive="video"] .rest:not([data-g="video"]){display:none}
+  /* v8.36 (audit 28 Nov 20:31): FPS dive terukur 22,3 di CPU throttle 6x —
+     biang lag di HP adalah animasi filter blur (defocus) pada lapisan
+     layar-penuh selama dive. Di sentuh: dive = transform murni. */
+  .stage.diving .breath img,.stage.diving .rest{animation:none}
+  /* v8.37 (bedah rekaman HP user 28 Nov 20:55): dive di HP-nya jalan
+     loncat-loncat — lapisan pendar blend-screen + TIGA lapisan warp
+     ikut digambar ulang di tiap frame dive. Di sentuh selama dive:
+     pendar mati + lapisan monitor BUKAN target disembunyikan; yang
+     bergerak tinggal foto + satu lapisan target. */
+  .stage.diving .spill,.stage.returning .spill{display:none}
+  .stage[data-dive="brand"] .rest:not([data-g="brand"]),
+  .stage[data-dive="web"] .rest:not([data-g="web"]),
+  .stage[data-dive="video"] .rest:not([data-g="video"]){display:none}
+}
+
+/* ================================================================
+   v8.42 — PAKET REALISME (perintah user 29 Nov 00:51: kerjakan
+   semua P1-P6 dari audit-29nov). P1 = desk-wallpaper.jpg di-grade
+   ulang menyamai wallpaper foto. Blok ini: P2/P3/P5/P6.
+   ================================================================ */
+/* (P2) .rest-in: isi lapisan rest ditulis di ruang 480px lalu
+   diskala x2 oleh JS (placeRest) — raster 960px, ikon & strip
+   tajam saat rest dan di tengah dive. */
+.rest-in{position:absolute;left:0;top:0;width:480px;transform-origin:0 0}
+/* (P5) ikon folder: bayangan jatuh lembut (gradasi isi via
+   FOLDER_SVG url(#foldG) di ruangan.js). */
+.rest-ic svg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.38))}
+.dicon svg{filter:drop-shadow(0 3px 5px rgba(0,0,0,.40))}
+/* (P3) pantulan kaca + cast cahaya ruangan di lapisan rest:
+   ::after = pantulan diagonal parkir; ::before = cast per sisi
+   ruangan (kiri ungu lampu neon, kanan krem lampu meja). */
+.rest-fx::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg, rgba(255,255,255,.060) 0%, rgba(255,255,255,.016) 30%, rgba(255,255,255,0) 52%)}
+.rest-fx::before{content:"";position:absolute;inset:0}
+.rest[data-g="brand"] .rest-fx::before{background:linear-gradient(90deg, rgba(158,64,224,.070), rgba(158,64,224,0) 55%)}
+.rest[data-g="web"] .rest-fx::before{background:linear-gradient(90deg, rgba(120,160,255,.030), rgba(255,190,120,.018) 92%)}
+.rest[data-g="video"] .rest-fx::before{background:linear-gradient(270deg, rgba(255,166,66,.060), rgba(255,166,66,0) 55%)}
+/* (P3) pantulan + cast yang sama di kaca hub (di atas semua isi
+   layar — pantulan memang di permukaan kaca). */
+.hub::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;
+  background:linear-gradient(115deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.014) 30%, rgba(255,255,255,0) 52%)}
+.hub[data-g="brand"]::after{background:linear-gradient(115deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.014) 30%, rgba(255,255,255,0) 52%),linear-gradient(90deg, rgba(158,64,224,.050), rgba(158,64,224,0) 55%)}
+.hub[data-g="video"]::after{background:linear-gradient(115deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.014) 30%, rgba(255,255,255,0) 52%),linear-gradient(270deg, rgba(255,166,66,.045), rgba(255,166,66,0) 55%)}
+/* (P6) paralaks kedalaman: selama dive/pulang, bidang ruangan
+   (.breath = foto + lapisan rest, menempel se-kaca) berputar
+   sangat halus ke arah monitor tujuan lalu menetap datar tepat
+   saat tiba — terbaca sebagai kamera yang menoleh, bukan foto
+   yang diperbesar. Overscan scale 1.02 menutup tepi yang
+   terbuka oleh putaran; 92%->100% datar supaya tidak ada
+   lompatan saat hub muncul. Pulang = tanda putar dibalik. */
+@keyframes turnL{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}18%{transform:perspective(1300px) rotateY(1.1deg) rotateX(.25deg) scale(1.02)}45%{transform:perspective(1300px) rotateY(1.7deg) rotateX(.4deg) scale(1.02)}92%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
+@keyframes turnR{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}18%{transform:perspective(1300px) rotateY(-1.1deg) rotateX(.25deg) scale(1.02)}45%{transform:perspective(1300px) rotateY(-1.7deg) rotateX(.4deg) scale(1.02)}92%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
+@keyframes turnC{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}18%{transform:perspective(1300px) rotateY(.3deg) rotateX(.3deg) scale(1.02)}45%{transform:perspective(1300px) rotateY(.45deg) rotateX(.45deg) scale(1.02)}92%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
+@keyframes turnBackL{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}45%{transform:perspective(1300px) rotateY(-1.5deg) rotateX(.3deg) scale(1.02)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
+@keyframes turnBackR{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}45%{transform:perspective(1300px) rotateY(1.5deg) rotateX(.3deg) scale(1.02)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
+@keyframes turnBackC{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}45%{transform:perspective(1300px) rotateY(-.4deg) rotateX(.35deg) scale(1.02)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
+.stage.diving[data-dive="brand"] .breath{animation:turnL 1600ms cubic-bezier(.22,.8,.2,1)}
+.stage.diving[data-dive="video"] .breath{animation:turnR 1600ms cubic-bezier(.22,.8,.2,1)}
+.stage.diving[data-dive="web"] .breath{animation:turnC 1600ms cubic-bezier(.22,.8,.2,1)}
+.stage.returning[data-ret="brand"] .breath{animation:turnBackL 900ms cubic-bezier(.22,.8,.2,1)}
+.stage.returning[data-ret="video"] .breath{animation:turnBackR 900ms cubic-bezier(.22,.8,.2,1)}
+.stage.returning[data-ret="web"] .breath{animation:turnBackC 900ms cubic-bezier(.22,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){
+  .stage.diving .breath,.stage.returning .breath{animation:none}
 }
