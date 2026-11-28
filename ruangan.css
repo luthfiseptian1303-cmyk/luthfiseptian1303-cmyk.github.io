@@ -810,7 +810,7 @@ body.live-open nav{opacity:0;pointer-events:none}
 /* ================================================================
    v8.42 — PAKET REALISME (perintah user 29 Nov 00:51: kerjakan
    semua P1-P6 dari audit-29nov). P1 = desk-wallpaper.jpg di-grade
-   ulang menyamai wallpaper foto. Blok ini: P2/P3/P5/P6.
+   ulang menyamai wallpaper foto. Blok ini: P2/P3/P5. (P6 paralaks kedalaman DIBATALKAN user 29 Nov 01:18.)
    ================================================================ */
 /* (P2) .rest-in: isi lapisan rest ditulis di ruang 480px lalu
    diskala x2 oleh JS (placeRest) — raster 960px, ikon & strip
@@ -834,25 +834,3 @@ body.live-open nav{opacity:0;pointer-events:none}
   background:linear-gradient(115deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.014) 30%, rgba(255,255,255,0) 52%)}
 .hub[data-g="brand"]::after{background:linear-gradient(115deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.014) 30%, rgba(255,255,255,0) 52%),linear-gradient(90deg, rgba(158,64,224,.050), rgba(158,64,224,0) 55%)}
 .hub[data-g="video"]::after{background:linear-gradient(115deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.014) 30%, rgba(255,255,255,0) 52%),linear-gradient(270deg, rgba(255,166,66,.045), rgba(255,166,66,0) 55%)}
-/* (P6) paralaks kedalaman: selama dive/pulang, bidang ruangan
-   (.breath = foto + lapisan rest, menempel se-kaca) berputar
-   sangat halus ke arah monitor tujuan lalu menetap datar tepat
-   saat tiba — terbaca sebagai kamera yang menoleh, bukan foto
-   yang diperbesar. Overscan scale 1.02 menutup tepi yang
-   terbuka oleh putaran; 92%->100% datar supaya tidak ada
-   lompatan saat hub muncul. Pulang = tanda putar dibalik. */
-@keyframes turnL{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}18%{transform:perspective(1300px) rotateY(1.1deg) rotateX(.25deg) scale(1.02)}45%{transform:perspective(1300px) rotateY(1.7deg) rotateX(.4deg) scale(1.02)}92%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
-@keyframes turnR{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}18%{transform:perspective(1300px) rotateY(-1.1deg) rotateX(.25deg) scale(1.02)}45%{transform:perspective(1300px) rotateY(-1.7deg) rotateX(.4deg) scale(1.02)}92%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
-@keyframes turnC{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}18%{transform:perspective(1300px) rotateY(.3deg) rotateX(.3deg) scale(1.02)}45%{transform:perspective(1300px) rotateY(.45deg) rotateX(.45deg) scale(1.02)}92%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
-@keyframes turnBackL{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}45%{transform:perspective(1300px) rotateY(-1.5deg) rotateX(.3deg) scale(1.02)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
-@keyframes turnBackR{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}45%{transform:perspective(1300px) rotateY(1.5deg) rotateX(.3deg) scale(1.02)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
-@keyframes turnBackC{0%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}45%{transform:perspective(1300px) rotateY(-.4deg) rotateX(.35deg) scale(1.02)}100%{transform:perspective(1300px) rotateY(0deg) rotateX(0deg) scale(1)}}
-.stage.diving[data-dive="brand"] .breath{animation:turnL 1600ms cubic-bezier(.22,.8,.2,1)}
-.stage.diving[data-dive="video"] .breath{animation:turnR 1600ms cubic-bezier(.22,.8,.2,1)}
-.stage.diving[data-dive="web"] .breath{animation:turnC 1600ms cubic-bezier(.22,.8,.2,1)}
-.stage.returning[data-ret="brand"] .breath{animation:turnBackL 900ms cubic-bezier(.22,.8,.2,1)}
-.stage.returning[data-ret="video"] .breath{animation:turnBackR 900ms cubic-bezier(.22,.8,.2,1)}
-.stage.returning[data-ret="web"] .breath{animation:turnBackC 900ms cubic-bezier(.22,.8,.2,1)}
-@media (prefers-reduced-motion: reduce){
-  .stage.diving .breath,.stage.returning .breath{animation:none}
-}
