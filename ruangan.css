@@ -162,7 +162,7 @@ body.awake .glow{opacity:1}
    (menutup SELURUH taskbar bawaan foto): tampilan belum dipencet
    disamakan ke tampilan sudah dipencet. Tinggi 12,5% lapisan;
    .rest-tb-in diskala JS (placeRest) supaya proporsinya plek hub,
- nilai bawaan CSS ini untuk RH tipikal. */
+    nilai bawaan CSS ini untuk RH tipikal. */
 .rest-taskbar{position:absolute;left:0;bottom:0;width:100%;height:12.5%;pointer-events:none}
 /* v8.31 — strip .rest SOLID penuh (bukan akrilik 85%): ikon taskbar
    bawaan FOTO tembus jadi "bayangan" di kanan Chrome pada salinan
