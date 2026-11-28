@@ -159,7 +159,6 @@ body.awake .glow{opacity:1}
 .rest[data-g="web"] .rest-icons{left:1.75%}
 .rest[data-g="video"] .rest-icons{left:2.07%}
 /* v8.16 — strip bawah .rest = salinan taskbar hub yang sama persis
-
    (menutup SELURUH taskbar bawaan foto): tampilan belum dipencet
    disamakan ke tampilan sudah dipencet. Tinggi 12,5% lapisan;
    .rest-tb-in diskala JS (placeRest) supaya proporsinya plek hub,
