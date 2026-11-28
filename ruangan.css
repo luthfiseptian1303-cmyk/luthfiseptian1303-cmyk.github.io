@@ -154,9 +154,14 @@ body.awake .glow{opacity:1}
    Nilai per monitor di bawah dipecahkan dari proyeksi itu supaya ketiganya mendarat di 2,60% lebar kaca (potret & lanskap).
    v8.28 (28 Nov 15:47): koreksi dari foto HP user — kolom TENGAH terukur cuma 3px dari jahitan bezel (KIRI 26px, KANAN 38px):
    tepi kiri kaca tengah tertutup bezel monitor kiri di foto, jadi kolom web digeser kanan ke 6% supaya celah TAMPAKNYA sama. */
-/* v8.32: web 6% -> 1,75% — verdict HP user 28 Nov 19:10 (tengah tetap tak sama kiri/kanan) + ukur render lokal dua orientasi: 6% = 18,4px lanskap / 7,5px potret vs brand 7,8/2,7px, video 7,3/2,7px; di 1,75% web jadi 7,5/3,1px — sama. Vertikal sudah sama. */
+/* v8.32: web 6% -> 1,75% — verdict HP user 28 Nov 19:10 (tengah tetap tak sama kiri/kanan) + ukur render lokal dua orientasi: 6% = 18,4px lanskap / 7,5px potret vs brand 7,8/2,7px, video 7,3/2,7px; di 1,75% web jadi 7,5/3,1px — sama. Vertikal sudah sama.
+   v8.33 (28 Nov 19:37): KOREKSI — 1,75% salah diagnosis. Ukur screenshot HP user sendiri (jangkar JAHITAN kaca, bukan sudut foto):
+   di 6% celah tampak tengah 12px vs kanan 13px = SUDAH sama; di 1,75% tengah jadi mepet jahitan (5px vs 27px di zoom-nya).
+   Beda asli yang user maksud = JARAK ANTAR FILE: pitch tengah 75px vs kanan 56,5px (zoom HP) / 33 vs 25,5px (layar penuh),
+   karena label tengah membungkus 2 baris ("Toko/Online", "Undangan/Digital") sedangkan kiri/kanan 1 baris.
+   Fix: web balik ke 6% + label .rest-ic satu baris (lihat .rest-ic di bawah). */
 .rest[data-g="brand"] .rest-icons{left:1.53%}
-.rest[data-g="web"] .rest-icons{left:1.75%}
+.rest[data-g="web"] .rest-icons{left:6%}
 .rest[data-g="video"] .rest-icons{left:2.07%}
 /* v8.16 — strip bawah .rest = salinan taskbar hub yang sama persis
    (menutup SELURUH taskbar bawaan foto): tampilan belum dipencet
@@ -170,9 +175,9 @@ body.awake .glow{opacity:1}
    (di belakangnya wallpaper, bukan ikon foto). */
 .rest-taskbar .taskbar{background:#0f1321}
 .rest-tb-in{position:absolute;left:0;bottom:0;width:346px;height:26px;transform:scale(1.385);transform-origin:0 100%}
-.rest-ic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:66px;padding-left:2px}
+.rest-ic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:auto;padding-left:2px}
 .rest-ic svg{width:36px;height:29px;filter:drop-shadow(0 1px 3px rgba(2,10,18,.55))}
-.rest-ic span{font-size:12.5px;font-weight:600;color:#eaf6fb;text-align:left;line-height:1.15;text-shadow:0 1px 4px rgba(3,16,26,.9),0 0 8px rgba(3,16,26,.6)}
+.rest-ic span{font-size:12.5px;font-weight:600;color:#eaf6fb;text-align:left;line-height:1.15;white-space:nowrap;text-shadow:0 1px 4px rgba(3,16,26,.9),0 0 8px rgba(3,16,26,.6)}   /* v8.33: nowrap — label tengah tidak lagi membungkus 2 baris, pitch antar file sama dengan kiri/kanan */
 .veil{position:absolute;inset:0;z-index:6;background:rgba(3,6,9,.28);opacity:0;pointer-events:none;transition:opacity .5s ease}
 .stage.zoomed .veil{opacity:1;transition-delay:.95s}   /* v8.6: peredup fokus naik SETELAH kamera tiba — selama dive layar target tidak boleh ikut menggelap (penyebab kedip kedua) */
 .hub{position:absolute;z-index:9;overflow:hidden;color:#eef6fa;display:flex;flex-direction:column;
