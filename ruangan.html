@@ -20,7 +20,10 @@
 <meta name="twitter:description" content="Portfolio CarlLab dalam ruangan tiga monitor yang bisa dijelajahi: pencet monitornya, kamera meluncur mendekat dan karyanya tampil di dalam layar.">
 <meta name="twitter:image" content="https://carllab.web.id/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="ruangan.css?v=132">
+<link rel="stylesheet" href="ruangan.css?v=133">
+<!-- v8.35: preload hanya foto sesuai orientasi (yang tak terpakai tidak diunduh) -->
+<link rel="preload" as="image" href="room-nyala-p.jpg" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="room-nyala-l.jpg" media="(min-aspect-ratio: 5/4)">
 </head>
 <body>
 
@@ -37,8 +40,8 @@
     <div class="stage" id="stage">
       <div class="cam" id="cam">
         <div class="breath">
-        <img id="room" src="room-nyala-l.jpg" alt="Foto ruangan gaming CarlLab dengan tiga monitor menyala" width="1920" height="1280">
-        <img id="roomP" src="room-nyala-p.jpg" alt="" aria-hidden="true" width="1184" height="2096">
+        <img id="room" data-src="room-nyala-l.jpg" alt="Foto ruangan gaming CarlLab dengan tiga monitor menyala" width="1920" height="1280">
+        <img id="roomP" data-src="room-nyala-p.jpg" alt="" aria-hidden="true" width="1184" height="2096">
 
         <!-- v8.30 REALISME #1: pendar cahaya tiap monitor jatuh ke meja -->
         <div class="spill spill-b" aria-hidden="true"></div>
@@ -95,6 +98,6 @@
 
 </main>
 
-<script src="ruangan.js?v=132"></script>
+<script src="ruangan.js?v=133"></script>
 </body>
 </html>
