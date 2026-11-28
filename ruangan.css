@@ -205,7 +205,7 @@ body.awake .glow{opacity:1}
 .hub{position:absolute;z-index:9;overflow:hidden;color:#eef6fa;display:flex;flex-direction:column;
   background:transparent;border:0;outline:none;box-shadow:none;border-radius:4px;
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease, visibility 0s linear .35s}
-.hub.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease}
+.hub.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease} /* v8.39 — jalan pulang TANPA kedip: hub tetap solid selama kamera    mundur (menempel di kaca, menyusut utuh), baru memudar 180ms    TEPAT saat tiba, bertukar ke lapisan rest berisi sama di bawahnya. */ .hub.leaving{opacity:0;transition:opacity .18s ease}
 /* ================================================================
    v4 — MONITOR MENYALA (perintah user: "tiap di pencet menyala",
    arah maju dari video KAPSEL yang ia kirim terbalik). Monitor
