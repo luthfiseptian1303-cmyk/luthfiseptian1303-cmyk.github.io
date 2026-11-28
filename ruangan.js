@@ -498,6 +498,14 @@
   var MQ = window.matchMedia("(max-width: 640px), (max-aspect-ratio: 4/5)");
   function portrait(){ return MQ.matches; }
 
+  /* v8.35 (anti-lag): hanya foto mode AKTIF yang diunduh — img tanpa src
+     di HTML; foto orientasi lain (489/424 KB) tidak ikut terunduh. */
+  function ensurePhoto(){
+    var im = portrait() ? document.getElementById("roomP") : document.getElementById("room");
+    if(im && !im.getAttribute("src")) im.src = im.getAttribute("data-src");
+  }
+  ensurePhoto();
+
   /* Bingkai foto = rect gambar setelah object-fit:cover di dalam panggung.
      .breath diset persis ke rect ini (JS), jadi zona % dan titik dive selalu
      menempel di foto pada ukuran layar berapa pun. Landscape: rect = panggung. */
@@ -1417,7 +1425,7 @@
     state = "idle"; curGroup = null; view = "main";
     stage.classList.toggle("awake", woke);   /* v4.6 */
   }
-  if(MQ.addEventListener) MQ.addEventListener("change", function(){ hardReset(); layout(); });
+  if(MQ.addEventListener) MQ.addEventListener("change", function(){ ensurePhoto(); hardReset(); layout(); });
 
   /* v8.30 — PARALLAX MIKRO PENUNJUK (realisme #5): .breath bergeser
      maks ±3px/±2px mengikuti penunjuk, dilicinkan lerp rAF; variabel
