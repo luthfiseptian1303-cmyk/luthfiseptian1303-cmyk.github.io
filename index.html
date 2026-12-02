@@ -625,6 +625,90 @@
   .dl-bar i { display: block; height: 100%; background: #0f6cbd; }
   .dl-p { flex: none; font-size: 1.84cqw; color: #555; width: 10cqw; text-align: right; }
   .dl-clear { margin-top: 1.6cqw; border: 0; background: rgba(0,0,0,.06); padding: 1.6cqw 2.6cqw; border-radius: 1cqw; font-size: 1.92cqw; cursor: pointer; color: #222; }
+  /* ===== Skala layar besar: rasa komputer asli (real-48) ===== */
+  @container (min-width: 640px) {
+    #taskbar { height: 7cqh; }
+    .win.max { height: calc(100% - 7cqh) !important; }
+    .tb-btn { width: 3.4cqw; height: 6.2cqh; }
+    .tb-btn svg { width: 2.2cqw; height: 2.2cqw; }
+    .win-bar { height: 5.4cqh; }
+    .win-bar .wb { width: 3.6cqw; height: 5.4cqh; font-size: 1.6cqw; }
+    .win { width: 78cqw; height: min(78cqw, 78cqh); }
+    .dicon { width: 7cqw; gap: .45cqw; padding: .7cqw .3cqw; }
+    .dicon .dic { width: 2.8cqw; height: 2.8cqw; }
+    .ex-grid { grid-template-columns: repeat(auto-fill, minmax(11cqw, 1fr)); }
+    .ex-item svg { width: 5.2cqw; height: 5.2cqw; }
+    .ex-grid.list .ex-item svg { width: 3.4cqw; height: 3.4cqw; }
+    #panelStart { width: 58cqw; bottom: calc(7cqh + 1.2cqw); }
+    #panelSearch { width: 55cqw; bottom: calc(7cqh + 1.2cqw); }
+    #panelWidgets { width: 62cqw; bottom: 7cqh; }
+    #panelQS { width: 34cqw; bottom: calc(7cqh + 1.2cqw); }
+    #panelNC { width: 36cqw; bottom: calc(7cqh + 1.2cqw); }
+    .ps-app svg { width: 2.8cqw; height: 2.8cqw; }
+    .edge-bar .nav { width: 3.2cqw; height: 3.2cqw; }
+    .edge-bar .nav svg { width: 2.2cqw; height: 2.2cqw; }
+    .foto-nav { width: 4.6cqw; height: 4.6cqw; }
+    .dl-panel { width: 40cqw; }
+  }
+    @container (min-width: 640px) {
+    #stage.dived #taskbar { height: 5.7cqh; }
+    #stage.dived .win.max { height: calc(100% - 5.7cqh) !important; }
+    #stage.dived .tb-btn { width: 2.6cqw; height: 5cqh; }
+    #stage.dived .tb-btn svg { width: 1.55cqw; height: 1.55cqw; }
+    #stage.dived .win-bar { height: 4.1cqh; }
+    #stage.dived .win-bar .wb { width: 2.7cqw; height: 4.1cqh; font-size: 1.1cqw; }
+    #stage.dived .win { width: 62cqw; height: min(62cqw, 74cqh); }
+    #stage.dived .dicon { width: 5.5cqw; }
+    #stage.dived .dicon .dic { width: 2cqw; height: 2cqw; }
+    #stage.dived .ex-grid { grid-template-columns: repeat(auto-fill, minmax(7cqw, 1fr)); }
+    #stage.dived .ex-item svg { width: 3.1cqw; height: 3.1cqw; }
+    #stage.dived .ex-grid.list .ex-item svg { width: 2.2cqw; height: 2.2cqw; }
+    #stage.dived #panelStart { width: 41cqw; bottom: calc(5.7cqh + 1cqw); padding: 1cqw 1.8cqw; }
+    #stage.dived #panelSearch { width: 38cqw; bottom: calc(5.7cqh + 1cqw); }
+    #stage.dived #panelWidgets { width: 42cqw; bottom: 5.7cqh; }
+    #stage.dived #panelQS { width: 27cqw; bottom: calc(5.7cqh + 1cqw); padding: 1.2cqw 1.4cqw; }
+    #stage.dived .qs-grid { gap: .8cqw; }
+    #stage.dived .qs-t { font-size: .98cqw; padding: .6cqw .3cqw; gap: .5cqw; }
+    #stage.dived .qs-t .qi { font-size: 1.7cqw; }
+    #stage.dived .qs-t .qi svg { width: 1.9cqw; height: 1.9cqw; }
+    #stage.dived .ps-app span { font-size: 1.28cqw; }
+    #stage.dived .ex-item span { font-size: 1.55cqw; }
+    #stage.dived #panelNC { width: 30cqw; bottom: calc(5.7cqh + 1cqw); padding: 1.6cqw 1.8cqw; }
+    #stage.dived #ncHead b { font-size: 1.9cqw; }
+    #stage.dived #ncClear { font-size: 1.35cqw; padding: .5cqw .8cqw; }
+    #stage.dived #ncClock { font-size: 3.4cqw; }
+    #stage.dived #ncDate { font-size: 1.5cqw; margin-bottom: 1.8cqw; }
+    #stage.dived #ncCal div { font-size: 1.3cqw; padding: .55cqw 0; }
+    #stage.dived .nt-card { padding: 1.4cqw 1.6cqw; gap: 1.4cqw; }
+    #stage.dived .nt-ic { width: 4.2cqw; height: 4.2cqw; font-size: 1.6cqw; border-radius: 1cqw; }
+    #stage.dived .nc-note { padding: 1.5cqw 1.7cqw; }
+    #stage.dived .nc-note b { font-size: 1.5cqw; }
+    #stage.dived .nc-note p { font-size: 1.42cqw; }
+    #stage.dived .nt-tx b { font-size: 1.5cqw; }
+    #stage.dived .nt-tx i { font-size: 1.3cqw; }
+    #stage.dived .nt-tx p { font-size: 1.42cqw; }
+    #stage.dived .cop-log { flex: 1 1 0; min-height: 0; padding: 1.8cqw; gap: 1.2cqw; }
+    #stage.dived .cop-msg { font-size: 1.32cqw; padding: 1.3cqw 1.8cqw; border-radius: 1.6cqw; }
+    #stage.dived .cop-hello { padding: .8cqw .3cqw .4cqw; }
+    #stage.dived .cop-hi { font-size: 2.6cqw; }
+    #stage.dived .cop-sub { font-size: 1.4cqw; margin-top: .5cqw; }
+    #stage.dived .cop-sugs { gap: .9cqw; margin-top: 1.6cqw; }
+    #stage.dived .cop-sug { font-size: 1.3cqw; padding: .95cqw 1.8cqw; }
+    #stage.dived .cop-in { padding: 1.2cqw; gap: 1cqw; }
+    #stage.dived .cop-box { padding: .5cqw .7cqw .5cqw 1.6cqw; }
+    #stage.dived .cop-box input { font-size: 1.32cqw; padding: .8cqw 0; }
+    #stage.dived .cop-in button { width: 4.8cqw; height: 4.8cqw; font-size: 1.8cqw; }
+    #stage.dived .cop-in button.cop-ghost { width: 4.2cqw; height: 4.2cqw; font-size: 1.7cqw; }
+    #stage.dived .set-profile .av { width: 5.2cqw; height: 5.2cqw; font-size: 2cqw; }
+    #stage.dived .wg-head b { font-size: 2.2cqw; }
+    #stage.dived #ctxMenu { width: 19cqw; padding: .8cqw; }
+    #stage.dived #ctxMenu button { font-size: 1.45cqw; padding: 1.1cqw 1.4cqw; }
+    #stage.dived .ps-app svg { width: 2.1cqw; height: 2.1cqw; }
+    #stage.dived .edge-bar .nav { width: 2.4cqw; height: 2.4cqw; }
+    #stage.dived .edge-bar .nav svg { width: 1.45cqw; height: 1.45cqw; }
+    #stage.dived .foto-nav { width: 2.6cqw; height: 2.6cqw; }
+    #stage.dived .dl-panel { width: 26cqw; }
+  }
 </style>
 </head>
 <body>
@@ -1794,7 +1878,7 @@
       log.querySelectorAll('.cop-sug').forEach(function (b) { b.addEventListener('click', function () { inp.value = b.textContent; send(); }); });
     }
     greet();
-    add('Aku Copilot di PC ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, dan jawab soal cuaca, jam, dan tanggal.');
+    add('Aku Copilot di PC ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, dan jawab soal cuaca, jam, dan tanggal — sekarang aku juga bisa menjawab pertanyaan umum apa pun. Coba tanya sesuatu.');
     function reply(q) {
       var s = q.toLowerCase();
       var buka = s.match(/buka(?:kan)?\s+(.+)/);
@@ -1829,7 +1913,7 @@
       if (/panas|dingin|adem/.test(s) && WX.temp !== null) return 'Di lokasimu sekarang ' + Math.round(WX.temp) + '°C, kondisi ' + WX_LABEL[WX.cond].toLowerCase() + '.';
       if (/makasih|terima kasih|thanks/.test(s)) return 'Sama-sama! Senang bisa bantu. Panggil aja kalau perlu apa-apa lagi.';
       if (/kamu siapa|nama kamu|namamu|siapa kamu/.test(s)) return 'Aku Copilot, asisten yang tinggal di PC ruangan ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, dan jawab soal cuaca, jam, dan tanggal.';
-      if (/bisa apa|ngapain aja|kemampuan|fitur/.test(s)) return 'Aku bisa: buka aplikasi ("buka Edge", "buka YouTube"), mencari ("cari resep kopi"), ganti wallpaper, nyalakan/matikan lampu meja, dan jawab soal cuaca, jam, dan tanggal. Coba aja.';
+      if (/bisa apa|ngapain aja|kemampuan|fitur/.test(s)) return 'Aku bisa: buka aplikasi ("buka Edge", "buka YouTube"), mencari ("cari resep kopi"), ganti wallpaper, nyalakan/matikan lampu meja, dan jawab soal cuaca, jam, dan tanggal. Aku juga bisa menjawab pertanyaan umum — tanya saja apa pun. Coba aja.';
       if (/youtube/.test(s)) { setTimeout(function () { openApp('edge'); renderEdge(SITES[1]); }, 350); return 'Siap, kubukakan YouTube buat kamu.'; }
       if (s.indexOf('halo') >= 0 || s.indexOf('hai') >= 0) return 'Halo juga! Lagi santai di ruang meja, ya. Kamu bisa perintah aku juga — coba "buka Edge", "cari resep kopi", atau "ganti wallpaper".';
       if (s.indexOf('lampu') >= 0) {
@@ -1839,17 +1923,13 @@
       }
       if (s.indexOf('jam') >= 0) return 'Sekarang pukul ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' waktu perangkatmu.';
       if (s.indexOf('tanggal') >= 0 || s.indexOf('hari apa') >= 0) return 'Hari ini ' + new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '.';
-      return 'Aku dengar kamu: "' + q + '". Aku bisa membuka aplikasi ("buka Edge"), mencari ("cari ..."), ganti wallpaper, menyalakan lampu, dan menjawab soal cuaca, jam, dan tanggal.';
+      return null;
     }
     var streamIv = null;
+    var HIST = [];
+    var COP_AI = 'https://carllab-copilot.luthfiseptian1303.workers.dev/chat';
     function stopStream() { if (streamIv) { clearInterval(streamIv); streamIv = null; body.querySelector('#copSend').textContent = '➤'; } }
-    function send() {
-      var v = inp.value.trim(); if (!v) return;
-      stopStream();
-      add(v, true); inp.value = '';
-      var full = reply(v);
-      var d = document.createElement('div'); d.className = 'cop-msg bot'; d.textContent = '';
-      log.appendChild(d); log.scrollTop = log.scrollHeight;
+    function streamInto(d, full) {
       var words = full.split(' '), i = 0;
       body.querySelector('#copSend').textContent = '■';
       streamIv = setInterval(function () {
@@ -1859,9 +1939,37 @@
         if (i >= words.length) stopStream();
       }, 26);
     }
+    function send() {
+      var v = inp.value.trim(); if (!v) return;
+      stopStream();
+      add(v, true); inp.value = '';
+      HIST.push({ role: 'user', content: v }); if (HIST.length > 20) HIST = HIST.slice(-20);
+      var full = reply(v);
+      var d = document.createElement('div'); d.className = 'cop-msg bot'; d.textContent = '';
+      log.appendChild(d); log.scrollTop = log.scrollHeight;
+      if (full !== null) { HIST.push({ role: 'assistant', content: full }); streamInto(d, full); return; }
+      d.textContent = 'Copilot sedang berpikir…';
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+      fetch(COP_AI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: HIST.slice(-10) }), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+        .then(function (j) {
+          if (timer) clearTimeout(timer);
+          var txt = (j && j.reply) ? String(j.reply) : '';
+          if (!txt) throw new Error('kosong');
+          HIST.push({ role: 'assistant', content: txt });
+          streamInto(d, txt);
+        })
+        .catch(function () {
+          if (timer) clearTimeout(timer);
+          var fb = 'Aku dengar kamu: "' + v + '". Koneksi AI-ku lagi tidak terjangkau, tapi aku tetap bisa membuka aplikasi ("buka Edge"), mencari ("cari ..."), ganti wallpaper, menyalakan lampu, dan menjawab soal cuaca, jam, dan tanggal.';
+          HIST.push({ role: 'assistant', content: fb });
+          streamInto(d, fb);
+        });
+    }
     body.querySelector('#copSend').addEventListener('click', function () { if (streamIv) stopStream(); else send(); });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
-    body.querySelector('#copPlus').addEventListener('click', function () { greet(); add('Percakapan baru dimulai. Mau dibantu apa?'); });
+    body.querySelector('#copPlus').addEventListener('click', function () { HIST = []; greet(); add('Percakapan baru dimulai. Mau dibantu apa?'); });
     body.querySelector('#copMic').addEventListener('click', function () {
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { add('Mikrofon tidak tersedia di perangkat ini — ketik saja perintahmu.', false); return; }
