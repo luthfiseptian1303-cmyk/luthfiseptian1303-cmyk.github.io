@@ -1251,6 +1251,29 @@
     /* gerak tereduksi ala v27: keadaan reveal tidak pernah menyembunyikan */
     .wipe.pre,.fade.pre{opacity:1;transform:none}
   }
+
+/* ===== MODE BINGKAI PENDEK — kabin CarlLab di HP (ditambahkan 2 Des 2026) =====
+   Di bingkai monitor kabin (±205px) sampul penuh ini meluap: isinya ±362px,
+   jadi blok tamu terpotong dan tombol GUNTING PITA jatuh di luar bingkai.
+   Di bawah 340px sampul dipadatkan TANPA membuang isi: judul mengecil,
+   tanggal & petunjuk jadi satu baris, dan #ribbon dipangkas ke tinggi
+   isinya yang terlihat (51px — sisanya ruang kosong). Di luar bingkai
+   (tinggi normal) aturan ini tidak berlaku sama sekali. */
+@media (max-height: 340px) {
+  .cover-stage { --h1fs: 1.02rem;
+    --bandB-top: calc(100% - 118px); --bandB-bot: calc(100% - 82px);
+    --bandC-top: calc(100% - 30px); --bandC-bot: calc(100% - 4px); }
+  .cover-ui { padding: 3px 16px; }
+  .cover .cover-ui h1 { margin-top: 2px; }
+  .cover .cover-ui .tgl-cover { margin-top: 4px; font-size: .78rem; gap: 8px; flex-wrap: nowrap; }
+  .cover .cover-ui .tgl-cover span { white-space: nowrap; }
+  .cover .cover-ui .kepada { font-size: .72rem; line-height: 1.22; }
+  .cover .cover-ui .kepada .nama { font-size: .8rem; margin-top: 2px; }
+  .cover .cover-ui #ribbon { height: 52px; margin: -2px -16px 0; }
+  .cover .cover-ui .btn-gunting { padding: 6px 22px; font-size: .78rem; gap: 7px; }
+  .cover .cover-ui .petunjuk { font-size: .6rem; margin: 4px 0 0; white-space: nowrap; }
+  .cover .chevrons { opacity: .45; }
+}
 </style>
 <noscript><style>
 /* Fallback tanpa JavaScript (20 Nov 2026): cover disembunyikan dan
@@ -1565,7 +1588,7 @@ body{overflow:auto!important;height:auto!important}
     <h3 class="fade blur">Pagi Sore Yogyakarta</h3>
     <p class="fade blur" style="margin:0;font-size:.9rem">Grand Opening · Senin, 7 Desember 2026</p>
     <div class="kontak fade blur">
-      <span>Email<br /><a href="mailto:pagisore.yogyakartaa@gmail.com">pagisore.yogyakartaa@gmail.com</a></span>
+      <span>Email<br /><a href="/cdn-cgi/l/email-protection#c1b1a0a6a8b2aeb3a4efb8aea6b8a0aaa0b3b5a0a081a6aca0a8adefa2aeac"><span class="__cf_email__" data-cfemail="364657515f45594453184f59514f575d574442575776515b575f5a1855595b">[email&#160;protected]</span></a></span>
       <span>WhatsApp<br /><a href="https://wa.me/6281237901973" target="_blank" rel="noopener">0812-3790-1973</a></span>
       <span>Instagram<br /><a href="https://www.instagram.com/pagisore.jogjakarta" target="_blank" rel="noopener">@pagisore.jogjakarta</a></span>
     </div>
@@ -1576,7 +1599,7 @@ body{overflow:auto!important;height:auto!important}
 
 <button class="btn-musik" id="btnMusik" type="button" aria-label="Nyalakan atau matikan musik latar" title="Musik latar">♪</button>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 (function(){
   'use strict';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
