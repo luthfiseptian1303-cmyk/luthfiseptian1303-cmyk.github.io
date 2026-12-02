@@ -701,6 +701,38 @@
     #stage.dived .cop-in button.cop-ghost { width: 4.2cqw; height: 4.2cqw; font-size: 1.7cqw; }
     #stage.dived .set-profile .av { width: 5.2cqw; height: 5.2cqw; font-size: 2cqw; }
     #stage.dived .wg-head b { font-size: 2.2cqw; }
+    #stage.dived .yt-head { gap: 1.6cqw; padding: .6cqw 2cqw; }
+    #stage.dived .yt-logo { width: 4cqw; height: 2.8cqw; font-size: 1.5cqw; }
+    #stage.dived .yt-name { font-size: 2cqw; }
+    #stage.dived .yt-search input { font-size: 1.4cqw; padding: .5cqw 2cqw; }
+    #stage.dived .yt-search button { font-size: 1.5cqw; padding: 0 2cqw; }
+    #stage.dived .yt-side { width: 10.5cqw; padding: 1cqw .8cqw; }
+    #stage.dived .yt-side button { font-size: 1.15cqw; padding: 1.2cqw .3cqw; gap: .55cqw; }
+    #stage.dived .yt-side .si { font-size: 2cqw; }
+    #stage.dived .yt-body { left: 10.5cqw; padding: 0 2cqw 2cqw; }
+    #stage.dived .yt-sec { font-size: 1.6cqw; }
+    #stage.dived .yt-grid { gap: 2cqw 1.8cqw; }
+    #stage.dived .yt-t { font-size: 1.45cqw; }
+    #stage.dived .yt-c { font-size: 1.25cqw; }
+    #stage.dived .yt-m { font-size: 1.25cqw; }
+    #stage.dived .yt-dur { font-size: 1.2cqw; }
+    #stage.dived .yt-chip { font-size: 1.3cqw; padding: .45cqw 1.6cqw; }
+    #stage.dived .yt-icobtn { width: 4cqw; height: 4cqw; font-size: 1.9cqw; }
+    #stage.dived .yt-play { padding: 1.6cqw 2cqw 2cqw; }
+    #stage.dived .yt-pt { font-size: 1.75cqw; margin-top: 1.8cqw; }
+    #stage.dived .yt-pc { font-size: 1.35cqw; }
+    #stage.dived .yt-back { font-size: 1.4cqw; padding: .9cqw 2cqw; margin-bottom: 1.8cqw; }
+    #stage.dived .yt-pnote { font-size: 1.3cqw; }
+    #stage.dived .yt-err button, #stage.dived .yt-pbtns .fd-b { font-size: 1.4cqw; padding: 1cqw 2.2cqw; }
+    #stage.dived .foto-stage { padding: 1.2cqw; }
+    #stage.dived .foto-stage img { box-shadow: 0 1cqw 3cqw rgba(0,0,0,.5); }
+    #stage.dived .foto-bar { padding: .9cqw 1.6cqw; gap: 1.4cqw; }
+    #stage.dived .foto-bar .fb-t b { font-size: 1.45cqw; }
+    #stage.dived .foto-bar .fb-t i { font-size: 1.2cqw; }
+    #stage.dived .foto-tag { font-size: 1.15cqw; padding: .4cqw 1.2cqw; }
+    #stage.dived .foto-nav { font-size: 1.9cqw; }
+    #stage.dived .vid-bar { padding: .9cqw 1.6cqw; }
+    #stage.dived .vid-bar b { font-size: 1.45cqw; }
     #stage.dived #ctxMenu { width: 19cqw; padding: .8cqw; }
     #stage.dived #ctxMenu button { font-size: 1.45cqw; padding: 1.1cqw 1.4cqw; }
     #stage.dived .ps-app svg { width: 2.1cqw; height: 2.1cqw; }
@@ -1025,13 +1057,11 @@
   }
   var DOC_FILES = [
     { id: 'lumera', n: 'LUMÉRA.html', sub: 'Demo', u: 'https://carllab.web.id/lumera.html', c: '#b98a2f', t: 'L', ic: function () { return svgHtmlFile('website'); } },
-    { id: 'pagisore', n: 'PAGI SORE.html', sub: 'Demo', u: 'https://carllab.web.id/pagi-sore.html', c: '#2e7d4f', t: 'P', ic: function () { return svgHtmlFile('website'); } },
-    { id: 'gigit', n: 'GIGIT!.html', sub: 'Demo', u: 'https://carllab.web.id/gigit-carousel.html', c: '#e07b39', t: 'G', ic: function () { return svgHtmlFile('website'); } }
   ];
   function rp(n) { return 'Rp' + ('' + n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   var DOC_FOLDERS = [
     { id: 'undangan', n: 'Undangan Digital', file: null },
-    { id: 'website', n: 'Website', files: ['lumera', 'pagisore', 'gigit'] }
+    { id: 'website', n: 'Website', files: ['lumera'] }
   ];
   function openDocFile(id) {
     var f = DOC_FILES.filter(function (x) { return x.id === id; })[0]; if (!f) return;
