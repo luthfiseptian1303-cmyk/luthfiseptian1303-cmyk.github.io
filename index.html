@@ -1492,14 +1492,14 @@
   }
   function ytPanel(body, ic, t, p, openBtn) {
     var box = body.querySelector('#ytBody'); if (!box) return;
-    box.innerHTML = '<div class="yt-panel"><div class="yt-err-ic">' + ic + '</div><div class="yt-pt" style="margin-top:1.6cqw">' + t + '</div><p style="font-size:2.5cqw;color:#aaa;line-height:1.55">' + p + '</p>' + (openBtn ? '<div class="yt-pbtns" style="justify-content:center"><button class="fd-b" id="ytPanelOpen">Buka di YouTube</button></div>' : '') + '</div>';
+    box.innerHTML = '<div class="yt-panel"><div class="yt-err-ic">' + ic + '</div><div class="yt-pt" style="margin-top:1.6cqw">' + t + '</div><p style="font-size:2cqw;color:#aaa;line-height:1.55">' + p + '</p>' + (openBtn ? '<div class="yt-pbtns" style="justify-content:center"><button class="fd-b" id="ytPanelOpen">Buka di YouTube</button></div>' : '') + '</div>';
     var b = box.querySelector('#ytPanelOpen');
     if (b) b.addEventListener('click', function () { window.open('https://www.youtube.com', '_blank', 'noopener'); });
   }
   function ytAndaPanel(body, site) {
     var box = body.querySelector('#ytBody'); if (!box) return;
     if (!ytHistory.length) {
-      box.innerHTML = '<div class="yt-panel"><div class="yt-err-ic">👤</div><div class="yt-pt" style="margin-top:1.6cqw">Halo, Pengguna</div><p style="font-size:2.5cqw;color:#aaa;line-height:1.55">Kamu menonton sebagai tamu di PC ini. Video yang kamu putar bakal tampil di sini sebagai riwayat.</p></div>';
+      box.innerHTML = '<div class="yt-panel"><div class="yt-err-ic">👤</div><div class="yt-pt" style="margin-top:1.6cqw">Halo, Pengguna</div><p style="font-size:2cqw;color:#aaa;line-height:1.55">Kamu menonton sebagai tamu di PC ini. Video yang kamu putar bakal tampil di sini sebagai riwayat.</p></div>';
       return;
     }
     box.innerHTML = '<div class="yt-sec">Riwayat tontonanmu</div><div class="yt-grid">' + ytHistory.map(function (v, i) { return ytCardHtml(v, i); }).join('') + '</div>';
@@ -1569,8 +1569,8 @@
       ytView.q = q; ytView.items = cache.items;
       ytRenderList(body, site, cache.items, q);
       var bar = document.createElement('div');
-      bar.setAttribute('style', 'margin:0 0 2cqw;padding:1.8cqw 2.2cqw;background:#3a2f10;color:#ffd76a;border-radius:1.6cqw;font-size:2.3cqw;line-height:1.5');
-      bar.innerHTML = 'Koneksi ke server video lagi bermasalah — ini daftar terakhir yang berhasil dimuat di PC ini.<button id="ytRetryC" style="margin-left:1.6cqw;padding:.8cqw 2.2cqw;border-radius:4cqw;border:1px solid #ffd76a;background:transparent;color:#ffd76a;font-size:2.3cqw">Coba lagi</button>';
+      bar.setAttribute('style', 'margin:0 0 2cqw;padding:1.8cqw 2.2cqw;background:#3a2f10;color:#ffd76a;border-radius:1.6cqw;font-size:1.84cqw;line-height:1.5');
+      bar.innerHTML = 'Koneksi ke server video lagi bermasalah — ini daftar terakhir yang berhasil dimuat di PC ini.<button id="ytRetryC" style="margin-left:1.6cqw;padding:.8cqw 2.2cqw;border-radius:4cqw;border:1px solid #ffd76a;background:transparent;color:#ffd76a;font-size:1.84cqw">Coba lagi</button>';
       box.insertBefore(bar, box.firstChild);
       bar.querySelector('#ytRetryC').addEventListener('click', function () { ytFetch(body, site, q); });
       healEdge(body);
@@ -1601,7 +1601,7 @@
       '<div class="yt-wrap"><div class="yt-play"><button class="yt-back" id="ytBack">← Kembali</button>' +
       '<div class="yt-frame-wrap"><iframe class="yt-frame" id="ytFrame" src="https://inv.nadeko.net/embed/' + id + '" title="' + ytEsc(v.title || 'Video') + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' +
       '<div class="yt-pt">' + ytEsc(v.title || '') + '</div>' +
-      '<div class="yt-chanrow"><span class="yt-av" style="background:' + ytAvColor(v.uploaderName) + '">' + ytEsc((v.uploaderName || '?').charAt(0).toUpperCase()) + '</span><span class="yt-txt"><span class="yt-t" style="font-size:2.6cqw">' + ytEsc(v.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(v)) + '</span></span><button class="yt-sub' + (subbed ? ' on' : '') + '" id="ytSub">' + (subbed ? 'Sudah disubscribe' : 'Subscribe') + '</button></div>' +
+      '<div class="yt-chanrow"><span class="yt-av" style="background:' + ytAvColor(v.uploaderName) + '">' + ytEsc((v.uploaderName || '?').charAt(0).toUpperCase()) + '</span><span class="yt-txt"><span class="yt-t" style="font-size:2.08cqw">' + ytEsc(v.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(v)) + '</span></span><button class="yt-sub' + (subbed ? ' on' : '') + '" id="ytSub">' + (subbed ? 'Sudah disubscribe' : 'Subscribe') + '</button></div>' +
       '<div class="yt-acts"><button class="yt-act" id="ytLike">👍 Suka</button><button class="yt-act" id="ytDis">👎</button><button class="yt-act" id="ytShare">↗ Bagikan</button><button class="yt-act" id="ytSave">🔖 Simpan</button><button class="yt-act" id="ytDl">⬇ Unduh</button><button class="yt-act" id="ytAlt">Server cadangan</button><button class="yt-act" id="ytOpen">Buka di YouTube</button></div>' +
       '<div class="yt-desc">' + ytEsc(ytMeta(v)) + '<br>Deskripsi lengkap & komentar ada di YouTube — ketuk "Buka di YouTube" buat melihatnya.</div>' +
       (others.length ? '<div class="yt-sec" style="margin-top:3.4cqw">Berikutnya</div><div>' + others.map(function (o) {
@@ -1716,7 +1716,7 @@
       }).join('');
     } else if (setPage === 'akun') {
       main = '<h3>Akun</h3>' +
-        '<div class="set-row"><span style="display:flex;align-items:center;gap:2.4cqw"><span class="av" style="width:9cqw;height:9cqw;border-radius:50%;background:#0f6cbd;color:#fff;display:grid;place-items:center;font-size:3.8cqw;font-weight:600">P</span><span class="sr-t"><b>Pengguna</b><i>pengguna@pc-carllab — akun lokal</i></span></span></div>' +
+        '<div class="set-row"><span style="display:flex;align-items:center;gap:2.4cqw"><span class="av" style="width:7.65cqw;height:7.65cqw;border-radius:50%;background:#0f6cbd;color:#fff;display:grid;place-items:center;font-size:3.23cqw;font-weight:600">P</span><span class="sr-t"><b>Pengguna</b><i>pengguna@pc-carllab — akun lokal</i></span></span></div>' +
         setRow('Opsi masuk', 'Masuk tanpa kata sandi — klik layar kunci langsung masuk');
     } else if (setPage === 'update') {
       main = '<h3>Windows Update</h3>' +
@@ -1917,7 +1917,7 @@
   var battPct = 84;
   function trayHtml() {
     var wifi = QS.pesawat ? '✈' : QS.wifi ? '<svg viewBox="0 0 24 24"><path d="M4 10.5a12 12 0 0 1 16 0M6.8 13.8a8 8 0 0 1 10.4 0M9.6 17a4 4 0 0 1 4.8 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="19.4" r="1.4" fill="#fff"/></svg>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4.5 9.5h15M4.5 14.5h15M12 3.5c-4.5 5-4.5 12 0 17M12 3.5c4.5 5 4.5 12 0 17" fill="none" stroke="#fff" stroke-width="1.3"/></svg>';
-    return '<span style="font-size:2.6cqw">⌃</span>' + wifi +
+    return '<span style="font-size:2.08cqw">⌃</span>' + wifi +
       '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5z" fill="#fff"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>' +
       '<svg viewBox="0 0 28 24"><rect x="2" y="7" width="21" height="10" rx="2.4" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="4" y="9" width="13" height="6" rx="1.2" fill="#fff"/><path d="M25.4 10.4v3.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span class="batt-tx">' + battPct + '%</span>';
   }
@@ -1933,8 +1933,8 @@
   function renderTaskView() {
     var p = $('panelTask');
     var open = Object.keys(wins).filter(function (id) { return wins[id].open; });
-    if (!open.length) { p.innerHTML = '<div style="font-size:2.6cqw;font-weight:600;margin-bottom:1cqw">Tampilan Tugas</div><div style="font-size:2.45cqw;color:#666">Tidak ada jendela terbuka. Buka aplikasi dari Start atau taskbar.</div>'; return; }
-    p.innerHTML = '<div style="font-size:2.6cqw;font-weight:600;margin-bottom:1.6cqw">Tampilan Tugas</div>' + open.map(function (id) {
+    if (!open.length) { p.innerHTML = '<div style="font-size:2.08cqw;font-weight:600;margin-bottom:1cqw">Tampilan Tugas</div><div style="font-size:1.96cqw;color:#666">Tidak ada jendela terbuka. Buka aplikasi dari Start atau taskbar.</div>'; return; }
+    p.innerHTML = '<div style="font-size:2.08cqw;font-weight:600;margin-bottom:1.6cqw">Tampilan Tugas</div>' + open.map(function (id) {
       var app = null; APPS.forEach(function (a) { if (a.id === id) app = a; });
       var title = wins[id].el.querySelector('.wt').textContent;
       return '<button class="tv-row" data-tv="' + id + '">' + (app ? app.ic() : '') + '<span>' + title + '</span><i>' + (wins[id].el.classList.contains('min') ? 'Diminimalkan' : 'Terbuka') + '</i></button>';
@@ -1992,7 +1992,7 @@
     var p = $('panelWidgets'); if (!p) return;
     var d = new Date();
     var wxCard = WX.cond
-      ? '<div class="wg-card wg-span"><div class="wg-wx"><span class="big">' + wxIcon() + '</span><span><span class="temp">' + (WX.temp !== null ? Math.round(WX.temp) + '°' : '—') + '</span><br><span style="font-size:2.5cqw;color:#555">' + WX_LABEL[WX.cond] + (WX.city ? ' — ' + WX.city : '') + '</span></span></div><p style="margin-top:1.6cqw">Cuaca asli lokasimu, dari Open-Meteo. Ruangan ini ikut menyesuaikan cahayanya.</p></div>'
+      ? '<div class="wg-card wg-span"><div class="wg-wx"><span class="big">' + wxIcon() + '</span><span><span class="temp">' + (WX.temp !== null ? Math.round(WX.temp) + '°' : '—') + '</span><br><span style="font-size:2cqw;color:#555">' + WX_LABEL[WX.cond] + (WX.city ? ' — ' + WX.city : '') + '</span></span></div><p style="margin-top:1.6cqw">Cuaca asli lokasimu, dari Open-Meteo. Ruangan ini ikut menyesuaikan cahayanya.</p></div>'
       : '<div class="wg-card wg-span"><h4>Cuaca</h4><p>Data cuaca belum masuk. Kalau perangkatmu online, cuaca lokasimu tampil di sini dan di taskbar.</p></div>';
     var phaseName = { subuh: 'Subuh', siang: 'Siang', senja: 'Senja', malam: 'Malam' }[phase];
     var calCard = '<div class="wg-card wg-cal"><div class="big-date">' + d.getDate() + '</div><div class="cal-sub">' + HARI[d.getDay()] + ', ' + BULAN[d.getMonth()] + ' ' + d.getFullYear() + '</div></div>';
@@ -2133,7 +2133,7 @@
       return;
     }
     var res = SEARCH_ITEMS.filter(function (i) { return i.n.toLowerCase().indexOf(q.toLowerCase()) >= 0; });
-    $('searchRes').innerHTML = res.length ? res.map(function (i) { return '<button data-ix="' + SEARCH_ITEMS.indexOf(i) + '">' + i.ic() + '<span>' + i.n + '</span></button>'; }).join('') : '<div style="padding:2cqw;font-size:2.5cqw;color:#777">Tidak ada hasil untuk "' + q + '"</div>';
+    $('searchRes').innerHTML = res.length ? res.map(function (i) { return '<button data-ix="' + SEARCH_ITEMS.indexOf(i) + '">' + i.ic() + '<span>' + i.n + '</span></button>'; }).join('') : '<div style="padding:2cqw;font-size:2cqw;color:#777">Tidak ada hasil untuk "' + q + '"</div>';
     $('searchRes').querySelectorAll('[data-ix]').forEach(function (b) {
       b.addEventListener('click', function () {
         var i = SEARCH_ITEMS[+b.dataset.ix];
