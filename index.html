@@ -125,15 +125,6 @@
   .edge-wrap { display: flex; flex-direction: column; height: 100%; }
   .edge-frame-wrap { position: relative; flex: 1; overflow: hidden; background: #fff; }
   .doc-scroll { flex: 1; min-height: 0; overflow-y: auto; position: relative; background: #fff; }
-  .hub-wrap { padding: 3.6cqw 4.4cqw 4.4cqw; }
-  .hub-h { font-size: 5cqw; font-weight: 700; color: #141414; letter-spacing: -.02em; }
-  .hub-sub { font-size: 2.5cqw; color: #5b6472; line-height: 1.55; margin: 1cqw 0 1.6cqw; }
-  .hub-row { border-top: 1px solid #e4e7ec; padding: 2.8cqw 0; }
-  .hub-row b { display: block; font-size: 3.1cqw; color: #141414; }
-  .hub-row p { font-size: 2.4cqw; color: #5b6472; line-height: 1.55; margin: .7cqw 0 2cqw; }
-  .hub-btn { background: #141414; color: #fff; border: 0; border-radius: 5cqw; padding: 1.2cqw 3.2cqw; font-size: 2.4cqw; }
-  .hub-wa { display: block; width: 100%; margin-top: 3cqw; background: #1faa55; color: #fff; border: 0; border-radius: 2cqw; padding: 2.4cqw; font-size: 2.7cqw; font-weight: 600; }
-  .hub-note { font-size: 2.2cqw; color: #8a94a6; line-height: 1.55; margin-top: 2.2cqw; }
   .frame-wait { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: #fff; color: #5b6472; text-align: center; padding-top: 15cqw; font-size: 2.6cqw; z-index: 2; }
   .inv { font-family: Georgia, 'Times New Roman', serif; color: #4a2c34; background: #faf5ec; min-height: 100%; }
   .inv-cover { text-align: center; padding: 9cqw 6cqw 11cqw; }
@@ -797,7 +788,6 @@
   /* ================= Ikon SVG ================= */
   function svgFolder() { return '<svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h5l2 2.5h8A1.5 1.5 0 0 1 21 8v10.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="#f7c948"/><path d="M3 9h18v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="#ffd970"/></svg>'; }
   function svgBin() { return '<svg viewBox="0 0 24 24"><path d="M5 6.5h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="#9db8c9"/><path d="M4 6.5h16M9 6V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V6" stroke="#5b7a8d" stroke-width="1.4" fill="none"/><path d="M8.5 3.2 18 5M6 3.4 15.5 1.8" stroke="#7d99ab" stroke-width="1.1"/></svg>'; }
-  function svgCarlLab() { return '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#141414"/><path d="M15.8 9.2a4.6 4.6 0 1 0 0 5.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'; }
   function svgEdge() { return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="#0f9bd8"/><path d="M3.4 13.5c2.8 1.2 6.8 1.4 10 .4 3.4-1 6-3.4 7.2-6.6.4 1 .6 2 .6 3.2A9.2 9.2 0 0 1 12 21.2c-3.9 0-7.2-2.4-8.6-5.8z" fill="#37c6f4"/><path d="M20.9 7.2c-1 3.4-3.9 6-7.6 7C9.6 15.3 5.7 14.6 3 12.7c-.2 1-.1 2 .3 2.9C1.9 12.4 3.4 8.7 6.7 6.6c3.7-2.4 8.7-2 12 .6z" fill="#0b7fab" opacity=".55"/></svg>'; }
   function svgGear() { return '<svg viewBox="0 0 24 24"><path d="M12 8.6A3.4 3.4 0 1 0 12 15.4 3.4 3.4 0 0 0 12 8.6z" fill="#8a8a8a"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3 1a7.7 7.7 0 0 0-2.6-1.5L14.1 2h-4l-.4 2.6a7.7 7.7 0 0 0-2.6 1.5l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.6h4l.4-2.6a7.7 7.7 0 0 0 2.6-1.5l2.3 1 2-3.4z" fill="#a6a6a6"/></svg>'; }
   function svgCopilot() { return '<svg viewBox="0 0 24 24"><defs><linearGradient id="cpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b61ff"/><stop offset=".5" stop-color="#2f7bff"/><stop offset="1" stop-color="#00c2a8"/></linearGradient></defs><path d="M12 3.5c3.6 0 6.8 2 8 5-1.3 2.6-4 4.2-7 4.2-3.4 0-6.4-2-7.8-4.9C6.4 5.3 9 3.5 12 3.5z" fill="url(#cpG)"/><path d="M5.2 12.6c1.6 2.4 4.3 3.9 7.3 3.9 2.5 0 4.8-1 6.4-2.8-1 3.9-4.4 6.8-8.9 6.8-1.9 0-3.6-.5-5-1.5 1.3-1.7 1.6-4 .2-6.4z" fill="url(#cpG)" opacity=".75"/></svg>'; }
@@ -1084,13 +1074,11 @@
 
   /* ================= Edge ================= */
   var edgeWin = makeWin('edge', 'Microsoft Edge');
-  var HUB_SITE = { n: 'CarlLab', mode: 'hub', disp: 'carllab.web.id', c: '#141414', t: 'C' };
   var SITES = [
     { n: 'Google', u: 'https://www.google.com/search?igu=1', disp: 'google.com', c: '#ea4335', t: 'G' },
     { n: 'YouTube', mode: 'yt', disp: 'youtube.com', real: 'https://www.youtube.com', c: '#ff0000', t: '▶' },
     { n: 'Instagram', u: 'https://www.instagram.com', disp: 'instagram.com', c: '#c13584', t: '◎', mode: 'ig' },
-    { n: 'Peta', u: 'https://www.openstreetmap.org/export/embed.html?bbox=106.68%2C-6.42%2C107.02%2C-6.08&layer=mapnik', disp: 'openstreetmap.org', c: '#7ebc6f', t: '🗺' },
-    HUB_SITE
+    { n: 'Peta', u: 'https://www.openstreetmap.org/export/embed.html?bbox=106.68%2C-6.42%2C107.02%2C-6.08&layer=mapnik', disp: 'openstreetmap.org', c: '#7ebc6f', t: '🗺' }
   ];
   var edgeCur = null, edgeNavs = 0;
   var edgeTabs = [{ site: null }], edgeTabAct = 0;
@@ -1522,32 +1510,6 @@
     body.querySelectorAll('.yt-next-it').forEach(function (b) { b.addEventListener('click', function () { var o = others.filter(function (x) { return x.id === b.dataset.id; })[0]; if (o) ytPlay(body, site, o); }); });
     healEdge(body);
   }
-  var HUB_PAGES = {
-    websites: { n: 'Websites — CarlLab', u: 'https://carllab.web.id/websites.html', disp: 'carllab.web.id/websites.html', real: 'https://carllab.web.id/websites.html', c: '#141414', t: 'W' },
-    brand: { n: 'Brand & Logo — CarlLab', u: 'https://carllab.web.id/brand-logo.html', disp: 'carllab.web.id/brand-logo.html', real: 'https://carllab.web.id/brand-logo.html', c: '#141414', t: 'B' },
-    video: { n: 'Video Editing — CarlLab', u: 'https://carllab.web.id/video-editing.html', disp: 'carllab.web.id/video-editing.html', real: 'https://carllab.web.id/video-editing.html', c: '#141414', t: 'V' },
-    lead: { n: 'Lead Systems — CarlLab', u: 'https://carllab.web.id/lead-systems.html', disp: 'carllab.web.id/lead-systems.html', real: 'https://carllab.web.id/lead-systems.html', c: '#141414', t: 'L' },
-    work: { n: 'Karya — CarlLab', u: 'https://carllab.web.id/work.html', disp: 'carllab.web.id/work.html', real: 'https://carllab.web.id/work.html', c: '#141414', t: 'K' }
-  };
-  function hubRow(t, p, k, btn) {
-    return '<div class="hub-row"><b>' + t + '</b><p>' + p + '</p><button class="hub-btn" data-hub="' + k + '">' + btn + ' →</button></div>';
-  }
-  function renderHub(body, site) {
-    body.innerHTML = '<div class="edge-wrap">' + edgeTabsHtml() + edgeBarHtml(site.disp) +
-      '<div class="doc-scroll"><div class="hub-wrap">' +
-      '<div class="hub-h">CarlLab</div>' +
-      '<p class="hub-sub">Studio satu orang. Empat layanan, semua dikerjakan langsung dan dibuktikan dengan karya yang bisa kamu buka sendiri di PC ini.</p>' +
-      hubRow('Websites', 'Situs bisnis & portofolio yang cepat, rapi, dan gampang dirawat.', 'websites', 'Lihat Websites') +
-      hubRow('Brand & Logo', 'Identitas brand dan set logo lengkap buat bisnis yang mau tampil serius.', 'brand', 'Lihat Brand & Logo') +
-      hubRow('Video Editing', 'Edit video pendek, reels, dan iklan sosial yang enak ditonton sampai habis.', 'video', 'Lihat Video Editing') +
-      hubRow('Lead Systems', 'Sistem penangkap prospek: formulir, pencatatan otomatis, dan tindak lanjut yang tidak bocor.', 'lead', 'Lihat Lead Systems') +
-      hubRow('Karya pilihan', 'Kumpulan karya dan demo yang sudah jadi — termasuk LUMÉRA, toko parfum konsep yang juga ada di folder Dokumen › Website.', 'work', 'Lihat karya') +
-      '<button class="hub-wa" id="hubWa">💬 Chat WhatsApp — tanya atau pesan langsung</button>' +
-      '<p class="hub-note">Harga dihitung per cakupan pekerjaan dan selalu dituangkan dalam penawaran tertulis sebelum mulai. Tidak ada biaya tersembunyi.</p>' +
-      '</div></div></div>';
-    body.querySelectorAll('[data-hub]').forEach(function (b) { b.addEventListener('click', function () { renderEdge(HUB_PAGES[b.dataset.hub]); }); });
-    body.querySelector('#hubWa').addEventListener('click', function () { window.open('https://wa.me/6281584543140?text=' + encodeURIComponent('Halo CarlLab, saya mau tanya soal layanannya.'), '_blank', 'noopener'); });
-  }
   function renderEdge(site) {
     edgeTabs[edgeTabAct].site = site;
     edgeCur = site; edgeNavs = 0;
@@ -1579,8 +1541,6 @@
       armFrameWatch(body, fr2, site);
     } else if (site.mode === 'yt') {
       renderYT(body, site, true);
-    } else if (site.mode === 'hub') {
-      renderHub(body, site);
     } else if (site.mode === 'doc') {
       renderDoc(body, site);
     } else {
@@ -1749,7 +1709,6 @@
         return 'Nggak hujan kok — lagi cerah di lokasimu' + suhu + '. Enak buat keluar.';
       }
       if (/panas|dingin|adem/.test(s) && WX.temp !== null) return 'Di lokasimu sekarang ' + Math.round(WX.temp) + '°C, kondisi ' + WX_LABEL[WX.cond].toLowerCase() + '.';
-      if (/carllab|layanan|kontak|jasa|pesan|order/.test(s)) { setTimeout(function () { openApp('carllab'); }, 350); return 'Siap, kubukakan halaman CarlLab — di sana ada empat layanannya (Websites, Brand & Logo, Video Editing, Lead Systems) dan tombol WhatsApp buat ngobrol langsung.'; }
       if (/makasih|terima kasih|thanks/.test(s)) return 'Sama-sama! Senang bisa bantu. Panggil aja kalau perlu apa-apa lagi.';
       if (/kamu siapa|nama kamu|namamu|siapa kamu/.test(s)) return 'Aku Copilot, asisten yang tinggal di PC ruangan ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, dan jawab soal cuaca, jam, dan tanggal.';
       if (/bisa apa|ngapain aja|kemampuan|fitur/.test(s)) return 'Aku bisa: buka aplikasi ("buka Edge", "buka YouTube"), mencari ("cari resep kopi"), ganti wallpaper, nyalakan/matikan lampu meja, dan jawab soal cuaca, jam, dan tanggal. Coba aja.';
@@ -1799,7 +1758,6 @@
 
   /* ================= Aplikasi & ikon desktop ================= */
   var APPS = [
-    { id: 'carllab', n: 'CarlLab', ic: svgCarlLab },
     { id: 'edge', n: 'Microsoft Edge', ic: svgEdge },
     { id: 'explorer', n: 'File Explorer', ic: svgFolder },
     { id: 'settings', n: 'Pengaturan', ic: svgGear },
@@ -1808,18 +1766,16 @@
   ];
   function openApp(id) {
     closePanels();
-    if (id === 'carllab') { openWin('edge'); renderEdge(HUB_SITE); return; }
     if (id === 'bin') { exCur = 'bin'; renderExplorer(); openWin('explorer'); return; }
     openWin(id);
   }
   var dicons = $('dicons');
-  [{ id: 'bin', n: 'Recycle Bin', ic: svgBin }, { id: 'carllab', n: 'CarlLab', ic: svgCarlLab }, { id: 'f-Dokumen', n: 'Dokumen', ic: svgFolder }, { id: 'f-Gambar', n: 'Gambar', ic: svgFolder }, { id: 'f-Video', n: 'Video', ic: svgFolder }].forEach(function (d) {
+  [{ id: 'bin', n: 'Recycle Bin', ic: svgBin }, { id: 'f-Dokumen', n: 'Dokumen', ic: svgFolder }, { id: 'f-Gambar', n: 'Gambar', ic: svgFolder }, { id: 'f-Video', n: 'Video', ic: svgFolder }].forEach(function (d) {
     var b = document.createElement('button');
     b.className = 'dicon'; b.innerHTML = '<span class="dic">' + d.ic() + '</span><span>' + d.n + '</span>';
     b.addEventListener('click', function () {
       if (!dived) return;
       if (d.id === 'bin') openApp('bin');
-      else if (d.id === 'carllab') openApp('carllab');
       else { exCur = d.id.slice(2); renderExplorer(); openWin('explorer'); }
     });
     dicons.appendChild(b);
@@ -1878,7 +1834,7 @@
     var bodyHtml;
     if (startMode === 'grid') {
       var pin = APPS.map(function (a) { return { n: a.n, ic: a.ic, app: a.id }; })
-        .concat(['Dokumen', 'Gambar', 'Unduhan', 'Video'].map(function (f) { return { n: f, ic: svgFolder, f: f }; }));
+        .concat(['Dokumen', 'Gambar', 'Musik', 'Unduhan', 'Video'].map(function (f) { return { n: f, ic: svgFolder, f: f }; }));
       bodyHtml = '<div class="ps-sec"><span>Disematkan</span><button class="ps-allbtn" id="startAllBtn">Semua aplikasi ›</button></div>' +
         '<div class="ps-grid">' + pin.map(function (a) {
           return a.app ? '<button class="ps-app" data-app="' + a.app + '">' + a.ic() + '<span>' + a.n + '</span></button>'
@@ -1887,7 +1843,7 @@
         '<div class="ps-sec"><span>Direkomendasikan</span></div><div class="ps-rec">' +
         '<button data-f="Dokumen">' + svgFolder() + '<span class="ps-rec-tx"><b>Dokumen</b><i>Folder • 2 jam lalu</i></span></button>' +
         '<button data-app="edge">' + svgEdge() + '<span class="ps-rec-tx"><b>Microsoft Edge</b><i>Aplikasi • Baru saja</i></span></button>' +
-        '<button data-app="carllab">' + svgCarlLab() + '<span class="ps-rec-tx"><b>CarlLab</b><i>Layanan & kontak • Baru</i></span></button>' +
+        '<button data-f="Gambar">' + svgFolder() + '<span class="ps-rec-tx"><b>Gambar</b><i>Folder • Kemarin</i></span></button>' +
         '<button data-f="Video">' + svgFolder() + '<span class="ps-rec-tx"><b>Video</b><i>Folder • 3 hari lalu</i></span></button></div>';
     } else {
       var all = APPS.map(function (a) { return { n: a.n, ic: a.ic, app: a.id }; })
@@ -1925,7 +1881,7 @@
     var calCard = '<div class="wg-card wg-cal"><div class="big-date">' + d.getDate() + '</div><div class="cal-sub">' + HARI[d.getDay()] + ', ' + BULAN[d.getMonth()] + ' ' + d.getFullYear() + '</div></div>';
     var roomCard = '<div class="wg-card"><h4>Ruangan: ' + phaseName + '</h4><p>Lampu meja ' + (lampOn ? 'menyala' : 'mati') + '. Cahaya ruangan mengikuti jam perangkatmu.</p></div>';
     var photoCard = curPhoto ? '<div class="wg-card wg-photo wg-span" style="background-image:url(' + curPhoto + ')"><span>Ruanganmu sekarang — ' + phaseName.toLowerCase() + ', lampu ' + (lampOn ? 'menyala' : 'mati') + '</span></div>' : '';
-    var tipsCard = '<div class="wg-card wg-span"><h4>Coba di PC ini</h4><p>Buka pintasan CarlLab di desktop buat lihat layanan & kontak studionya. Ucapkan ke Copilot: "buka YouTube", "ganti wallpaper", atau "cuaca hari ini?". Klik lampu di ruangan buat menyalakan & mematikannya.</p></div>';
+    var tipsCard = '<div class="wg-card wg-span"><h4>Coba di PC ini</h4><p>Ucapkan ke Copilot: "buka YouTube", "ganti wallpaper", atau "cuaca hari ini?". Klik lampu di ruangan buat menyalakan & mematikannya. Tekan lama tombol perbesar jendela buat pilihan tata letak.</p></div>';
     p.innerHTML = '<div class="wg-head"><b>Widget</b><span class="wg-av">P</span></div><div class="wg-grid">' + wxCard + calCard + roomCard + photoCard + tipsCard + '</div>';
   }
   var ncCleared = false;
