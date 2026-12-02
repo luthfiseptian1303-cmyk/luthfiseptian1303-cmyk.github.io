@@ -672,7 +672,6 @@
       <div id="bootBlack"></div>
     </div>
   </div>
-  <div class="hint" id="hint">Klik monitornya buat masuk. Lampu meja juga bisa diklik.</div>
 </div>
 <button id="backBtn">← Kembali ke ruangan</button>
 <script>
@@ -1887,7 +1886,7 @@
   var ncCleared = false;
   function buildNotifs() {
     if (ncCleared) return [];
-    var list = [{ app: 'Sistem', c: '#0f6cbd', t: 'Selamat datang di PC-CARLLAB', p: 'PC baru saja dinyalakan. Semua aplikasi siap dipakai.', w: 'baru saja' }];
+    var list = [];
     if (WX.cond) list.push({ app: 'Cuaca', c: '#e8a33d', t: WX_LABEL[WX.cond] + ' di ' + (WX.city || 'lokasimu'), p: 'Suhu sekarang ' + (WX.temp !== null ? Math.round(WX.temp) + '°C' : '—') + '. Ruangan menyesuaikan cahayanya dengan cuaca ini.', w: 'baru saja' });
     list.push({ app: 'Ruangan', c: '#7c5cd6', t: 'Lampu meja ' + (lampOn ? 'menyala' : 'mati'), p: lampOn ? 'Lampu di sebelah monitor sedang menyala.' : 'Klik lampunya di ruangan buat menyalakannya.', w: 'baru saja' });
     list.push({ app: 'Fokus', c: '#4c7dd9', t: 'Mode Fokus ' + (QS.fokus ? 'menyala' : 'mati'), p: QS.fokus ? 'Notifikasi sedang diredam. Kerja yang tenang.' : 'Nyalakan Mode Fokus di Pengaturan Cepat buat meredam notifikasi.', w: 'baru saja' });
@@ -1988,10 +1987,8 @@
     lk.classList.add('show');
   }
   function hideLock() { var lk = $('lockScr'); if (lk) lk.classList.remove('show'); }
-  var welcomed = false;
   function enterDesktop() {
     hideLock(); sfx('startup');
-    if (!welcomed) { welcomed = true; toast('Selamat datang', 'Semua sistem siap. Klik kanan atau tekan lama di mana saja buat menu seperti PC asli.'); }
   }
   var lockEl = $('lockScr');
   lockEl.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
