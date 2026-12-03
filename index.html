@@ -110,8 +110,10 @@
   .vid-wrap { display: flex; flex-direction: column; height: 100%; background: #000; color: #eee; }
   .vid-stage { position: relative; flex: 1; min-height: 0; }
   .vid-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .vid-stage video.vid-bg { object-fit: cover; filter: blur(26px) brightness(.7) saturate(1.15); transform: scale(1.25); background: #000; }
+  .vid-stage video.vid-main { object-fit: contain; background: transparent; }
   .vid-bar { flex: 0 0 auto; padding: 1.7cqw 2.4cqw; background: #141414; border-top: 1px solid #2c2c2c; }
-  .vid-bar b { font-size: 2.08cqw; }
+  .vid-bar b { font-size: 2.08cqw; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ex-drive { background: #fff; border: 1px solid #ddd; border-radius: 1.5cqw; padding: 2.8cqw; font-size: 2cqw; }
   .ex-drive .bar { height: 2.1cqw; background: #e3e3e3; border-radius: 1cqw; margin-top: 1.5cqw; overflow: hidden; }
   .ex-drive .bar i { display: block; height: 100%; width: 34%; background: #0f6cbd; }
@@ -1102,12 +1104,20 @@
   function openVideo(i) {
     var it = VID_ITEMS[i]; if (!it) return;
     vidWin.querySelector('.wt').textContent = it.n;
-    vidWin.querySelector('.win-body').innerHTML = '<div class="vid-wrap"><div class="vid-stage"><video src="' + it.u + '" controls autoplay playsinline></video></div>' +
+    vidWin.querySelector('.win-body').innerHTML = '<div class="vid-wrap"><div class="vid-stage"><video class="vid-bg" src="' + it.u + '" muted loop playsinline autoplay aria-hidden="true" tabindex="-1"></video><video class="vid-main" src="' + it.u + '" controls autoplay playsinline></video></div>' +
       '<div class="vid-bar"><b>' + it.n + '</b></div></div>';
+    var vm = vidWin.querySelector('.vid-main'), vb = vidWin.querySelector('.vid-bg');
+    if (vm && vb) {
+      var syncBg = function () { if (Math.abs(vb.currentTime - vm.currentTime) > 0.35) { try { vb.currentTime = vm.currentTime; } catch (e) {} } };
+      vm.addEventListener('play', function () { syncBg(); var p = vb.play(); if (p) p.catch(function () {}); });
+      vm.addEventListener('pause', function () { vb.pause(); });
+      vm.addEventListener('seeked', syncBg);
+      vm.addEventListener('timeupdate', syncBg);
+    }
     openWin('video');
   }
   vidWin.querySelector('[data-a="close"]').addEventListener('click', function () {
-    var v = vidWin.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+    vidWin.querySelectorAll('video').forEach(function (v) { v.pause(); v.removeAttribute('src'); v.load(); });
   });
   function renderDoc(body, site) {
     body.innerHTML = '<div class="edge-wrap">' + edgeTabsHtml() + edgeBarHtml(site.disp) + '<div class="doc-scroll">' + (site.doc === 'undangan' ? invHtml() : webHtml()) + '</div></div>';
@@ -1893,7 +1903,7 @@
   (function () {
     var body = copWin.querySelector('.win-body');
     var GREET = '<div class="cop-hello"><div class="cop-hi">Halo, Pengguna</div><div class="cop-sub">Mau dibantu apa di PC ini? Ketuk saran di bawah atau ketik perintahmu.</div><div class="cop-sugs">' +
-      ['Buka YouTube', 'Cuaca hari ini?', 'Nyalakan lampu', 'Ganti wallpaper', 'Cari resep kopi'].map(function (x) { return '<button class="cop-sug">' + x + '</button>'; }).join('') + '</div></div>';
+      ['Mau order jasa', 'Buka YouTube', 'Cuaca hari ini?', 'Nyalakan lampu', 'Ganti wallpaper', 'Cari resep kopi'].map(function (x) { return '<button class="cop-sug">' + x + '</button>'; }).join('') + '</div></div>';
     body.innerHTML = '<div class="cop-wrap"><div class="cop-log" id="copLog"></div><div class="cop-in"><div class="cop-box"><button class="cop-ghost" id="copPlus" aria-label="Percakapan baru">＋</button><input id="copIn" type="text" placeholder="Tanya Copilot" autocomplete="off"><button class="cop-ghost" id="copMic" aria-label="Masukan suara">🎤</button><button id="copSend" aria-label="Kirim">➤</button></div></div></div>';
     var log = body.querySelector('#copLog'), inp = body.querySelector('#copIn');
     function add(txt, me) {
@@ -1905,7 +1915,93 @@
       log.querySelectorAll('.cop-sug').forEach(function (b) { b.addEventListener('click', function () { inp.value = b.textContent; send(); }); });
     }
     greet();
-    add('Aku Copilot di PC ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, dan jawab soal cuaca, jam, dan tanggal — sekarang aku juga bisa menjawab pertanyaan umum apa pun. Coba tanya sesuatu.');
+    add('Aku Copilot di PC ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, jawab soal cuaca, jam, dan tanggal, dan mencatat pesanan jasa buat kamu — bilang saja "mau order". Aku juga bisa menjawab pertanyaan umum apa pun. Coba tanya sesuatu.');
+    /* ---- Lead Tracker versi aman (publik): tangkap lead lewat Copilot, tanpa kunci admin ---- */
+    var LEAD_API = 'https://carllab-lead-tracker.luthfiseptian1303.workers.dev';
+    var LEAD = null;
+    function leadSay(txt) { HIST.push({ role: 'assistant', content: txt }); add(txt, false); }
+    function leadStart() {
+      LEAD = { step: 'service' };
+      leadSay('Siap, kucatatkan buat kamu. Kamu mau pesan jasa apa? Ketik salah satu: Website, Brand & Logo, Video Editing, Lead System, atau Browser Game. Ketik "batal" kapan pun buat berhenti.');
+    }
+    function leadMapService(s) {
+      if (/web|situs|landing|toko online/.test(s)) return 'Website';
+      if (/logo|brand|merek/.test(s)) return 'Brand & Logo';
+      if (/video|edit|reels|konten/.test(s)) return 'Video Editing';
+      if (/lead|pelanggan|crm|order/.test(s)) return 'Lead System';
+      if (/game|permainan/.test(s)) return 'Browser Game';
+      return null;
+    }
+    function leadSummary() {
+      var d = document.createElement('div'); d.className = 'cop-msg bot';
+      var tx = document.createElement('div');
+      tx.textContent = 'Ringkasan pesananmu — Nama: ' + LEAD.name + ' · Jasa: ' + LEAD.service + ' · WhatsApp: ' + LEAD.whatsapp + (LEAD.notes ? ' · Kebutuhan: ' + LEAD.notes : '');
+      d.appendChild(tx);
+      var row = document.createElement('div'); row.style.cssText = 'margin-top:8px;display:flex;gap:8px;flex-wrap:wrap';
+      var bSend = document.createElement('button'); bSend.className = 'cop-sug'; bSend.textContent = 'Kirim pesanan';
+      var bRedo = document.createElement('button'); bRedo.className = 'cop-sug'; bRedo.textContent = 'Ulangi dari awal';
+      var bCancel = document.createElement('button'); bCancel.className = 'cop-sug'; bCancel.textContent = 'Batal';
+      bSend.addEventListener('click', function () { leadSubmit(bSend); });
+      bRedo.addEventListener('click', function () { add('Ulangi dari awal', true); leadStart(); });
+      bCancel.addEventListener('click', function () { add('Batal', true); LEAD = null; leadSay('Siap, pencatatan dibatalkan. Mau dibantu yang lain?'); });
+      row.appendChild(bSend); row.appendChild(bRedo); row.appendChild(bCancel);
+      d.appendChild(row);
+      log.appendChild(d); log.scrollTop = log.scrollHeight;
+    }
+    function leadSubmit(btn) {
+      if (!LEAD) return;
+      btn.disabled = true; btn.textContent = 'Mengirim…';
+      fetch(LEAD_API + '/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: LEAD.name, whatsapp: LEAD.whatsapp, service: LEAD.service, budget: 0, status: 'Baru', notes: LEAD.notes || '' }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error((res.j && res.j.error) ? res.j.error.join(', ') : 'gagal');
+          LEAD = null;
+          leadSay('Beres — pesananmu sudah tercatat di sistem CarlLab. Tim CarlLab akan menghubungimu lewat WhatsApp. Terima kasih!');
+        })
+        .catch(function (e) {
+          btn.disabled = false; btn.textContent = 'Kirim pesanan';
+          leadSay('Maaf, pengirimannya gagal (' + e.message + '). Coba ketuk "Kirim pesanan" sekali lagi, atau hubungi CarlLab lewat WhatsApp resmi di situs carllab.web.id.');
+        });
+    }
+    function leadStatus() {
+      var d = document.createElement('div'); d.className = 'cop-msg bot'; d.textContent = 'Kucek dulu status Lead Tracker-nya…';
+      log.appendChild(d); log.scrollTop = log.scrollHeight;
+      fetch(LEAD_API + '/')
+        .then(function (r) { d.textContent = r.ok ? 'Lead Tracker CarlLab lagi online dan sehat — sistem pencatatan pesanan berjalan normal.' : 'Lead Tracker menjawab kode ' + r.status + ' — ada yang perlu dicek.'; log.scrollTop = log.scrollHeight; })
+        .catch(function () { d.textContent = 'Lead Tracker tidak terjangkau dari koneksi ini barusan — bisa jadi jaringanmu, coba lagi sebentar.'; });
+    }
+    function leadHandle(v) {
+      var s = v.toLowerCase();
+      if (LEAD) {
+        if (/^(batal|batalkan|cancel|stop|gak jadi|nggak jadi)\b/.test(s)) { LEAD = null; leadSay('Siap, pencatatan dibatalkan. Mau dibantu yang lain?'); return true; }
+        if (LEAD.step === 'service') {
+          var svc = leadMapService(s);
+          if (!svc) { leadSay('Pilih salah satu ya: Website, Brand & Logo, Video Editing, Lead System, atau Browser Game.'); return true; }
+          LEAD.service = svc; LEAD.step = 'name';
+          leadSay('Pilihan bagus — ' + svc + '. Nama kamu siapa?'); return true;
+        }
+        if (LEAD.step === 'name') {
+          if (v.trim().length < 2) { leadSay('Namanya minimal 2 huruf ya — nama kamu siapa?'); return true; }
+          LEAD.name = v.trim(); LEAD.step = 'wa';
+          leadSay('Halo, ' + LEAD.name + '. Nomor WhatsApp kamu berapa? Tulis angka saja, contoh 081234567890.'); return true;
+        }
+        if (LEAD.step === 'wa') {
+          var wa = v.replace(/[\s+-]/g, '');
+          if (!/^\d{9,15}$/.test(wa)) { leadSay('Nomornya belum pas — harus 9 sampai 15 angka. Coba tulis lagi ya.'); return true; }
+          LEAD.whatsapp = wa; LEAD.step = 'notes';
+          leadSay('Oke. Terakhir, ceritakan kebutuhanmu dalam satu kalimat — atau ketik "lewati" kalau mau langsung kirim.'); return true;
+        }
+        if (LEAD.step === 'notes') {
+          LEAD.notes = /^(lewati|skip|langsung|tidak ada|-)$/.test(s) ? '' : v.trim();
+          LEAD.step = 'confirm';
+          leadSummary(); return true;
+        }
+        leadSay('Ketuk tombol "Kirim pesanan" di ringkasan ya — atau ketik "batal" buat membatalkan.'); return true;
+      }
+      if (/status.*lead tracker|lead tracker.*(online|status)|cek.*tracker/.test(s)) { leadStatus(); return true; }
+      if (/mau order|mau pesan|order jasa|pesan jasa|jadi lead|catat.*(pesanan|order|kebutuhan)|minta dihubungi|hubungi saya/.test(s)) { leadStart(); return true; }
+      return false;
+    }
     function reply(q) {
       var s = q.toLowerCase();
       var buka = s.match(/buka(?:kan)?\s+(.+)/);
@@ -1940,7 +2036,7 @@
       if (/panas|dingin|adem/.test(s) && WX.temp !== null) return 'Di lokasimu sekarang ' + Math.round(WX.temp) + '°C, kondisi ' + WX_LABEL[WX.cond].toLowerCase() + '.';
       if (/makasih|terima kasih|thanks/.test(s)) return 'Sama-sama! Senang bisa bantu. Panggil aja kalau perlu apa-apa lagi.';
       if (/kamu siapa|nama kamu|namamu|siapa kamu/.test(s)) return 'Aku Copilot, asisten yang tinggal di PC ruangan ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, dan jawab soal cuaca, jam, dan tanggal.';
-      if (/bisa apa|ngapain aja|kemampuan|fitur/.test(s)) return 'Aku bisa: buka aplikasi ("buka Edge", "buka YouTube"), mencari ("cari resep kopi"), ganti wallpaper, nyalakan/matikan lampu meja, dan jawab soal cuaca, jam, dan tanggal. Aku juga bisa menjawab pertanyaan umum — tanya saja apa pun. Coba aja.';
+      if (/bisa apa|ngapain aja|kemampuan|fitur/.test(s)) return 'Aku bisa: buka aplikasi ("buka Edge", "buka YouTube"), mencari ("cari resep kopi"), ganti wallpaper, nyalakan/matikan lampu meja, jawab soal cuaca, jam, dan tanggal, dan mencatat pesanan jasa CarlLab (bilang "mau order"). Aku juga bisa menjawab pertanyaan umum — tanya saja apa pun. Coba aja.';
       if (/youtube/.test(s)) { setTimeout(function () { openApp('edge'); renderEdge(SITES[1]); }, 350); return 'Siap, kubukakan YouTube buat kamu.'; }
       if (s.indexOf('halo') >= 0 || s.indexOf('hai') >= 0) return 'Halo juga! Lagi santai di ruang meja, ya. Kamu bisa perintah aku juga — coba "buka Edge", "cari resep kopi", atau "ganti wallpaper".';
       if (s.indexOf('lampu') >= 0) {
@@ -1971,6 +2067,7 @@
       stopStream();
       add(v, true); inp.value = '';
       HIST.push({ role: 'user', content: v }); if (HIST.length > 20) HIST = HIST.slice(-20);
+      if (leadHandle(v)) return;
       var full = reply(v);
       var d = document.createElement('div'); d.className = 'cop-msg bot'; d.textContent = '';
       log.appendChild(d); log.scrollTop = log.scrollHeight;
@@ -1996,7 +2093,7 @@
     }
     body.querySelector('#copSend').addEventListener('click', function () { if (streamIv) stopStream(); else send(); });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
-    body.querySelector('#copPlus').addEventListener('click', function () { HIST = []; greet(); add('Percakapan baru dimulai. Mau dibantu apa?'); });
+    body.querySelector('#copPlus').addEventListener('click', function () { HIST = []; LEAD = null; greet(); add('Percakapan baru dimulai. Mau dibantu apa?'); });
     body.querySelector('#copMic').addEventListener('click', function () {
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { add('Mikrofon tidak tersedia di perangkat ini — ketik saja perintahmu.', false); return; }
@@ -2896,7 +2993,7 @@
     'Tab baru':'New tab','Unduhan':'Downloads','Halaman tab baru':'New tab page','Pengaturan':'Settings','Tentang Microsoft Edge':'About Microsoft Edge','Belum ada unduhan.':'No downloads yet.','Hapus yang selesai':'Clear finished','Selesai':'Done','Unduhan selesai':'Download finished','Halaman ini tidak bisa dimuat di dalam jendela.':"This page can't be loaded inside the window.",'Coba lagi':'Try again','Buka di tab baru':'Open in a new tab','Selamat datang di Edge':'Welcome to Edge','Favorit':'Favorites','Peramban bawaan PC ini — versi Ruang Meja 1.0.':"This PC's built-in browser — Desk Room version 1.0.",'Buka di browser HP':'Open in phone browser','Cari atau masukkan alamat web':'Search or enter a web address','Tutup tab lain':'Close other tabs','Tutup tab':'Close tab','Unduh (simulasi)':'Download (simulation)','Tautan disalin':'Link copied','Tautan video tersalin ke papan klip.':'Video link copied to clipboard.','Buka':'Open',
     'Beranda':'Home','Shorts':'Shorts','Subscription':'Subscriptions','Anda':'You','Memuat video…':'Loading videos…','Buka di YouTube':'Open in YouTube','Riwayat tontonanmu':'Your watch history','Tidak ada video ditemukan.':'No videos found.','← Kembali':'← Back','Sudah disubscribe':'Subscribed','Subscribe':'Subscribe','👍 Suka':'👍 Like','👍 Disukai':'👍 Liked','↗ Bagikan':'↗ Share','🔖 Simpan':'🔖 Save','🔖 Tersimpan':'🔖 Saved','⬇ Unduh':'⬇ Download','Server cadangan':'Backup server','Berikutnya':'Up next','LANGSUNG':'LIVE','Buat & unggah video':'Create & upload video','Mengunggah video butuh akun YouTube sungguhan. Buka YouTube buat masuk dan mengunggah.':'Uploading a video needs a real YouTube account. Open YouTube to sign in and upload.','Notifikasi dari kanal yang kamu ikuti tampil di sini setelah kamu masuk ke YouTube.':'Notifications from channels you follow appear here after you sign in to YouTube.','Kamu belum masuk':"You're not signed in",'Daftar langganan butuh akun YouTube. Selama jadi tamu, lihat yang sedang tren di Beranda.':'Subscriptions need a YouTube account. As a guest, see what is trending on Home.',
     'Sistem':'System','Jaringan & internet':'Network & internet','Aplikasi terpasang':'Installed apps','Akun':'Accounts','Windows Update':'Windows Update','Kamu sudah mutakhir':"You're up to date",'Periksa pembaruan':'Check for updates','Pembaruan PC ini datang bersama versi ruangan berikutnya.':'Updates for this PC arrive with the next room version.','Bluetooth & perangkat':'Bluetooth & devices','Waktu & bahasa':'Time & language','Privasi & keamanan':'Privacy & security','Permainan':'Gaming','Tentang':'About','Personalisasi — Latar belakang':'Personalization — Background','Wallpaper langsung berubah di desktop, seperti di Windows asli.':'The wallpaper changes on the desktop right away, just like real Windows.','Versi 1.0 — dibangun dari nol.':'Version 1.0 — built from scratch.','Bahasa tampilan':'Display language','Bahasa Indonesia':'Indonesian','Tanggal & waktu':'Date & time','Mengikuti jam perangkatmu — ruangan ikut berubah fase':'Follows your device clock — the room changes phase with it','Masuk tanpa kata sandi — klik layar kunci langsung masuk':'No password — click the lock screen to sign right in','Aplikasi bawaan PC ini':'Built-in apps of this PC','Cuaca & video memakai data perangkatmu langsung':'Weather & video use your device data directly','Monitor ruangan — kecerahan diatur dari Pengaturan Cepat':'Room monitor — brightness is set from Quick Settings','Mati — nyalakan dari Pengaturan Cepat':'Off — turn it on from Quick Settings','Mouse di meja — terhubung, baterai baik':'Desk mouse — connected, battery good','Keyboard di meja — terhubung':'Desk keyboard — connected','Keyboard':'Keyboard','Tombol Takarir ada di Pengaturan Cepat':'The Captions button is in Quick Settings','Gerakan':'Motion','Animasi dikurangi otomatis bila perangkatmu meminta gerakan dikurangi':'Animations are reduced automatically if your device asks for reduced motion','Kursor tampil di dalam monitor saat kamu masuk ke sana':'The cursor appears inside the monitor when you go in','Dipakai hanya buat cuaca lokal — dari layanan cuaca, bukan disimpan':'Used only for local weather — from the weather service, never stored','Data di PC ini':'Data on this PC','Tidak ada yang dikirim ke mana-mana dari halaman ini':'Nothing is sent anywhere from this page','Tidak terpasang di PC ini':'Not installed on this PC','baru saja — sudah mutakhir ✓':'just now — up to date ✓','belum pernah':'never','Aplikasi':'Apps',
-    'Mau dibantu apa di PC ini? Ketuk saran di bawah atau ketik perintahmu.':'What can I help you with on this PC? Tap a suggestion below or type your command.','Copilot sedang berpikir…':'Copilot is thinking…','Percakapan baru dimulai. Mau dibantu apa?':'New conversation started. What can I help you with?','Mikrofon tidak tersedia di perangkat ini — ketik saja perintahmu.':'Microphone is not available on this device — just type your command.','Masukan suara gagal — coba ketik saja.':'Voice input failed — try typing instead.','Mendengarkan… silakan bicara.':'Listening… go ahead and speak.','Cuaca hari ini?':"What's today's weather?",'Nyalakan lampu':'Turn on the lamp','Cari resep kopi':'Search a coffee recipe','Buka YouTube':'Open YouTube','Siap, kubukakan YouTube buat kamu.':"Done, I've opened YouTube for you.",'Siap, lampu meja sudah kunyalakan.':'Done, the desk lamp is on.','Siap, lampu meja sudah kumatikan.':'Done, the desk lamp is off.','Lampu meja di ruangan ini bisa diklik langsung, di sebelah kiri monitor — atau bilang saja "nyalakan lampu".':'The desk lamp in this room can be clicked directly, to the left of the monitor — or just say "turn on the lamp".','Sama-sama! Senang bisa bantu. Panggil aja kalau perlu apa-apa lagi.':"You're welcome! Happy to help. Just call me if you need anything else.",'Aku belum dapat data cuaca lokasimu — coba tanya lagi sebentar, ya.':"I don't have your location's weather data yet — try asking again in a moment.",'Koneksi AI-ku lagi tidak terjangkau, tapi aku tetap bisa membantumu di PC ini.':'My AI connection is unreachable right now, but I can still help you on this PC.',
+    'Mau dibantu apa di PC ini? Ketuk saran di bawah atau ketik perintahmu.':'What can I help you with on this PC? Tap a suggestion below or type your command.','Copilot sedang berpikir…':'Copilot is thinking…','Percakapan baru dimulai. Mau dibantu apa?':'New conversation started. What can I help you with?','Mikrofon tidak tersedia di perangkat ini — ketik saja perintahmu.':'Microphone is not available on this device — just type your command.','Masukan suara gagal — coba ketik saja.':'Voice input failed — try typing instead.','Mendengarkan… silakan bicara.':'Listening… go ahead and speak.','Cuaca hari ini?':"What's today's weather?",'Mau order jasa':'I want to order a service','Kirim pesanan':'Send order','Ulangi dari awal':'Start over','Batal':'Cancel','Mengirim…':'Sending…','Siap, pencatatan dibatalkan. Mau dibantu yang lain?':'Done, the note-taking is cancelled. Anything else I can help with?','Beres — pesananmu sudah tercatat di sistem CarlLab. Tim CarlLab akan menghubungimu lewat WhatsApp. Terima kasih!':'Done — your order is recorded in the CarlLab system. The CarlLab team will contact you on WhatsApp. Thank you!','Lead Tracker CarlLab lagi online dan sehat — sistem pencatatan pesanan berjalan normal.':'The CarlLab Lead Tracker is online and healthy — the order-recording system is running normally.','Lead Tracker tidak terjangkau dari koneksi ini barusan — bisa jadi jaringanmu, coba lagi sebentar.':'The Lead Tracker is unreachable from this connection right now — it may be your network, try again in a moment.','Kucek dulu status Lead Tracker-nya…':'Let me check the Lead Tracker status…','Aku Copilot di PC ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, jawab soal cuaca, jam, dan tanggal, dan mencatat pesanan jasa buat kamu — bilang saja "mau order". Aku juga bisa menjawab pertanyaan umum apa pun. Coba tanya sesuatu.':"I'm the Copilot on this PC. I can open apps, search in Edge, change the wallpaper, control the room lamp, answer questions about weather, time and date, and record a service order for you — just say \"I want to order\". I can also answer general questions. Try asking something.",'Nyalakan lampu':'Turn on the lamp','Cari resep kopi':'Search a coffee recipe','Buka YouTube':'Open YouTube','Siap, kubukakan YouTube buat kamu.':"Done, I've opened YouTube for you.",'Siap, lampu meja sudah kunyalakan.':'Done, the desk lamp is on.','Siap, lampu meja sudah kumatikan.':'Done, the desk lamp is off.','Lampu meja di ruangan ini bisa diklik langsung, di sebelah kiri monitor — atau bilang saja "nyalakan lampu".':'The desk lamp in this room can be clicked directly, to the left of the monitor — or just say "turn on the lamp".','Sama-sama! Senang bisa bantu. Panggil aja kalau perlu apa-apa lagi.':"You're welcome! Happy to help. Just call me if you need anything else.",'Aku belum dapat data cuaca lokasimu — coba tanya lagi sebentar, ya.':"I don't have your location's weather data yet — try asking again in a moment.",'Koneksi AI-ku lagi tidak terjangkau, tapi aku tetap bisa membantumu di PC ini.':'My AI connection is unreachable right now, but I can still help you on this PC.',
     'Kopi pelan,':'Slow coffee,','senja tenang.':'calm dusk.','Lihat Menu':'See the Menu','Tentang Kami':'About Us','Menu Favorit':'Favorite Menu','+ Tambah':'+ Add','Pesan Sekarang':'Order Now','Kunjungi Kami':'Visit Us','Senin–Jumat 08.00–22.00':'Monday–Friday 08.00–22.00','Sabtu–Minggu 07.00–23.00':'Saturday–Sunday 07.00–23.00','© 2026 Senja Kopi — situs contoh yang tersimpan di PC ini.':'© 2026 Senja Kopi — a sample site stored on this PC.','Espresso + susu gula aren, ditutup foam tipis.':'Espresso + palm-sugar milk, topped with thin foam.','Latte hangat dengan karamel buatan sendiri.':'Warm latte with homemade caramel.','Roti brioche, cokelat leleh, taburan kacang.':'Brioche, melted chocolate, peanut sprinkles.','Keranjang kosong':'Cart is empty','Tambah menu dulu, baru pesan.':'Add something from the menu first, then order.','Pesanan diterima':'Order received',
     'Undangan Pernikahan':'Wedding Invitation','SABTU · 14 · 02 · 2027':'SATURDAY · 14 · 02 · 2027','Kepada Yth.':'Dear','Bapak/Ibu/Saudara/i':'Mr. / Mrs. / Ms.','Tamu Undangan':'Honored Guest','✉ Buka Undangan':'✉ Open Invitation','Putra dari Bapak H. Pratama & Ibu Hj. Ratna':'Son of Mr. H. Pratama & Mrs. Hj. Ratna','Putri dari Bapak Maharani & Ibu Dewi':'Daughter of Mr. Maharani & Mrs. Dewi','Menghitung Hari':'Counting the Days','Waktu & Tempat':'Time & Venue','Akad Nikah':'Wedding Ceremony','Sabtu, 14 Februari 2027':'Saturday, February 14, 2027','Resepsi':'Reception','Gedung Serbaguna Melati, Jl. Melati No. 8':'Melati Multipurpose Hall, Jl. Melati No. 8','Buka Peta':'Open Map','Konfirmasi Kehadiran':'RSVP','Saya hadir':"I'll be there",'Maaf, belum bisa hadir':"Sorry, I can't make it",'Kirim Konfirmasi':'Send RSVP','Amplop Digital':'Digital Envelope','a.n. Raka Pratama':'on behalf of Raka Pratama','Salin Nomor':'Copy Number','Hari bahagia telah tiba':'The happy day has come','Nomor rekening BCA tersalin ke papan klip.':'BCA account number copied to clipboard.','Konfirmasi kehadiranmu sudah tercatat. Sampai jumpa di hari bahagia!':'Your RSVP has been recorded. See you on the happy day!','Sayang sekali kamu belum bisa hadir — terima kasih atas doanya.':"We're sorry you can't make it — thank you for your prayers.",'Hari':'Days','Jam':'Hours','Menit':'Minutes','Detik':'Seconds','hari ·':'days ·','jam ·':'hours ·',
     'Subuh':'Dawn','Siang':'Daytime','Senja':'Dusk','Malam':'Night','Cerah':'Clear','Berawan':'Cloudy','Hujan':'Rain','Hujan badai':'Thunderstorm','Salju':'Snow','← Kembali ke ruangan':'← Back to the room','Notifikasi sedang diredam. Kerja yang tenang.':'Notifications are muted. Quiet working.','Cari pengaturan':'Search settings','Pesawat':'Airplane mode','Musik':'Music','Lampu meja menyala. Cahaya ruangan mengikuti jam perangkatmu.':'The desk lamp is on. The room light follows your device clock.','Ucapkan ke Copilot: "buka YouTube", "ganti wallpaper", atau "cuaca hari ini?". Klik lampu di ruangan buat menyalakan & mematikannya. Tekan lama tombol perbesar jendela buat pilihan tata letak.':'Say to Copilot: "open YouTube", "change the wallpaper", or "what\'s today\'s weather?". Click the lamp in the room to turn it on & off. Long-press the maximize button for layout options.','Aku Copilot di PC ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, dan jawab soal cuaca, jam, dan tanggal — sekarang aku juga bisa menjawab pertanyaan umum apa pun. Coba tanya sesuatu.':"I'm the Copilot on this PC. I can open apps, search for things in Edge, change the wallpaper, control the room lamp, and answer questions about the weather, time, and date — and now I can also answer any general question. Try asking something.",'Nyalakan Mode Fokus di Pengaturan Cepat buat meredam notifikasi.':'Turn on Focus mode in Quick Settings to mute notifications.'
