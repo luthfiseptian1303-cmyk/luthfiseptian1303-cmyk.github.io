@@ -1510,7 +1510,7 @@
     var W = wrap.clientWidth, H = wrap.clientHeight; if (!W || !H) return;
     var VW = 1280, VH = 720, s = Math.min(W / VW, H / VH);
     var bg = wrap.querySelector('.edge-frame-bg');
-    if (bg && fr.src && bg.src !== fr.src) { try { bg.src = fr.src; } catch (e) {} }
+    if (bg && fr.dataset.ready === '1' && fr.src && bg.src !== fr.src) { try { bg.src = fr.src; } catch (e) {} }
     var key = VW + 'x' + VH + '@' + s.toFixed(4);
     if (fr.dataset.fit === key) return;
     fr.dataset.fit = key;
@@ -1764,7 +1764,7 @@
         '<div class="edge-frame-wrap"><div class="frame-wait" id="frameWait">Memuat instagram.com…</div><iframe class="edge-frame-bg" aria-hidden="true" tabindex="-1" src="https://www.instagram.com/p/DgIxT9JG6no/embed/captioned/"></iframe><iframe class="edge-frame" id="edgeFrame" src="https://www.instagram.com/p/DgIxT9JG6no/embed/captioned/" title="Instagram" allow="encrypted-media; picture-in-picture"></iframe></div>' +
         '<div class="ig-note">Postingan akun resmi @instagram, tampil langsung di sini. Ketuk postingannya buat membukanya di Instagram.</div></div>';
       var fr2 = body.querySelector('#edgeFrame');
-      fr2.addEventListener('load', function () { var l = body.querySelector('#edgeLoad'); if (l) l.style.display = 'none'; var w = body.querySelector('#frameWait'); if (w) w.style.display = 'none'; });
+      fr2.addEventListener('load', function () { fr2.dataset.ready = '1'; var l = body.querySelector('#edgeLoad'); if (l) l.style.display = 'none'; var w = body.querySelector('#frameWait'); if (w) w.style.display = 'none'; });
       armFrameWatch(body, fr2, site);
     } else if (site.mode === 'yt') {
       renderYT(body, site, true);
@@ -1775,7 +1775,7 @@
         '<div class="edge-load" id="edgeLoad"></div>' +
         '<div class="edge-frame-wrap"><div class="frame-wait" id="frameWait">Memuat ' + site.disp + '…</div><iframe class="edge-frame-bg" aria-hidden="true" tabindex="-1"></iframe><iframe class="edge-frame" id="edgeFrame" title="' + site.n + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>';
       var fr = body.querySelector('#edgeFrame');
-      fr.addEventListener('load', function () { edgeNavs++; var l = body.querySelector('#edgeLoad'); if (l) l.style.display = 'none'; var w = body.querySelector('#frameWait'); if (w) w.style.display = 'none'; });
+      fr.addEventListener('load', function () { fr.dataset.ready = '1'; edgeNavs++; var l = body.querySelector('#edgeLoad'); if (l) l.style.display = 'none'; var w = body.querySelector('#frameWait'); if (w) w.style.display = 'none'; });
       loadFramed(body, fr, site);
     }
     wireEdgeBar();
