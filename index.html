@@ -1073,38 +1073,7 @@
   function svgFoto() { return '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="#7c5cd6"/><circle cx="9" cy="10" r="1.8" fill="#ffd76a"/><path d="M4.5 18l5-5 3.5 3.5L16 13l3.5 4.5v.5h-15z" fill="#fff" opacity=".92"/></svg>'; }
   function svgVid() { return '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="#c42b1c"/><path d="M10.2 9.3v5.4l4.8-2.7z" fill="#fff"/></svg>'; }
   var BM = 'https://carllab.web.id/brand-media/';
-  var IMG_FOLDERS = [
-    { id: 'momirel', n: 'MomiRel — Klien Asli', tag: 'Klien asli', items: [
-      { n: 'Logo Utama', u: BM + 'momirel-lockup.jpeg' },
-      { n: 'Segel', u: BM + 'momirel-seal.jpeg' },
-      { n: 'Stiker', u: BM + 'momirel-sticker.jpeg' } ] },
-    { id: 'halden', n: 'HALDEN — Demo', tag: 'Demo', items: [
-      { n: 'Logo Utama', u: BM + 'halden-primary.jpg' },
-      { n: 'Segel', u: BM + 'halden-seal.jpg' },
-      { n: 'Kemasan Kotak', u: BM + 'halden-box.jpg' },
-      { n: 'Kartu', u: BM + 'halden-card.jpg' },
-      { n: 'Flatlay', u: BM + 'halden-flatlay.jpg' },
-      { n: 'Tampak Toko', u: BM + 'halden-storefront.jpg' },
-      { n: 'Jam', u: BM + 'halden-watch.jpg' } ] },
-    { id: 'vesper', n: 'VESPER — Demo', tag: 'Demo', items: [
-      { n: 'Logo Utama', u: BM + 'vesper-primary.jpg' },
-      { n: 'Segel', u: BM + 'vesper-seal.jpg' },
-      { n: 'Botol', u: BM + 'vesper-bottle.jpg' },
-      { n: 'Kemasan', u: BM + 'vesper-packaging.jpg' },
-      { n: 'Kartu', u: BM + 'vesper-card.jpg' },
-      { n: 'Flatlay', u: BM + 'vesper-flatlay.jpg' },
-      { n: 'Tumpukan', u: BM + 'vesper-stacked.jpg' },
-      { n: 'Tampak Toko', u: BM + 'vesper-storefront.jpg' } ] },
-    { id: 'logodemo', n: 'Logo Demo Lainnya', tag: 'Demo', items: [
-      { n: 'Logo ARTHA', u: BM + 'thumb-artha.jpeg' }, { n: 'Logo ARUNIKA', u: BM + 'thumb-arunika.jpeg' },
-      { n: 'Logo ARUS', u: BM + 'thumb-arus.jpeg' }, { n: 'Logo BARA', u: BM + 'thumb-bara.jpeg' },
-      { n: 'Logo GIGIT!', u: BM + 'thumb-gigit.jpeg' }, { n: 'Logo KILAU', u: BM + 'thumb-kilau.jpeg' },
-      { n: 'Logo KLAR', u: BM + 'thumb-klar.jpeg' }, { n: 'Logo KUWAH', u: BM + 'thumb-kuwah.jpeg' },
-      { n: 'Logo LUNARA', u: BM + 'thumb-lunara.jpeg' }, { n: 'Logo PAWON', u: BM + 'thumb-pawon.jpeg' },
-      { n: 'Logo RAWITARA', u: BM + 'thumb-rawitara.jpeg' }, { n: 'Logo SEKAR', u: BM + 'thumb-sekar.jpeg' },
-      { n: 'Logo SEKTOR', u: BM + 'thumb-sektor.jpeg' }, { n: 'Logo VANARA', u: BM + 'thumb-vanara.jpeg' },
-      { n: 'Logo WULAN', u: BM + 'thumb-wulan.jpeg' } ] }
-  ];
+  var IMG_FOLDERS = [];
   var VID_ITEMS = [
     { n: '212 Weekends.mp4', u: 'https://carllab.web.id/videos/212-weekends.mp4' },
     { n: 'Brain Cells.mp4', u: 'https://carllab.web.id/videos/brain-cells.mp4' },
@@ -1250,9 +1219,9 @@
       }).join('') + '</div>' : '<div class="ex-empty">Folder ini kosong.</div>';
     } else if (exCur === 'Gambar') {
       count = IMG_FOLDERS.length;
-      main = '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + IMG_FOLDERS.map(function (f) {
+      main = IMG_FOLDERS.length ? '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + IMG_FOLDERS.map(function (f) {
         return '<button class="ex-item" data-fimg="' + f.id + '">' + svgFolder() + '<span>' + f.n + '</span></button>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' : '<div class="ex-empty">Folder ini kosong.</div>';
     } else if (imgFolder) {
       count = imgFolder.items.length;
       main = '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + imgFolder.items.map(function (it, ix) {
