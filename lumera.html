@@ -445,6 +445,21 @@
         .cu-wrap{width:min(100svh,58vw)}
         .cu-wrap img{object-position:50% 54%}
       }
+    
+      .ph-glow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s ease}
+      .s-notes tr{cursor:pointer}
+      .s-notes tr .k,.s-notes tr .v{transition:color .4s ease}
+      .s-notes tr.ph-on .v{color:#fff}
+      .tint-a,.tint-b{position:absolute;inset:0;pointer-events:none;z-index:2;transition:background 2.4s ease}
+      .tint-a{mix-blend-mode:soft-light}
+      #world.dp-pagi .tint-a{background:linear-gradient(180deg,#bcd3e8 0%,#e8e2d2 55%,#cfd8ce 100%)}
+      #world.dp-pagi .tint-b{background:rgba(30,40,60,.05)}
+      #world.dp-siang .tint-a{background:linear-gradient(180deg,#ffffff 0%,#f2ead8 60%,#e6ddca 100%)}
+      #world.dp-siang .tint-b{background:rgba(0,0,0,0)}
+      #world.dp-senja .tint-a{background:linear-gradient(180deg,#e8a56b 0%,#c97e4e 55%,#7a4a34 100%)}
+      #world.dp-senja .tint-b{background:rgba(50,20,5,.12)}
+      #world.dp-malam .tint-a{background:linear-gradient(180deg,#2c3e63 0%,#1d2742 60%,#0d1220 100%)}
+      #world.dp-malam .tint-b{background:rgba(4,6,14,.30)}
     </style>
   </head>
   <body>
@@ -459,6 +474,8 @@
         <div id="zones"></div>
         <div id="tags"></div>
       </div>
+      <div class="tint-a"></div>
+      <div class="tint-b"></div>
     </div>
 
     <script>
@@ -475,7 +492,7 @@
 
     <!-- DETAIL: lapisan close-up = render ulang per relung, resolusi penuh -->
     <div id="detail" hidden>
-      <img class="cu-bg" id="cuBg" alt="" aria-hidden="true" />       <div class="cu-wrap" id="cuWrap">
+      <img class="cu-bg" id="cuBg" alt="" aria-hidden="true" />       <div class="ph-glow" id="phGlowA"></div>       <div class="ph-glow" id="phGlowB"></div>       <div class="cu-wrap" id="cuWrap">
         <img class="cu" id="cuImg" alt="" width="1080" height="2160" decoding="async" />
       </div>
       <div class="d-shade"></div>
@@ -1480,5 +1497,56 @@
         }
       })();
     </script>
-  </body>
+  
+<script>
+(function(){
+  function hx(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
+  function mix(c,o,p){var a=hx(c),b=hx(o);return 'rgb('+Math.round(a[0]+(b[0]-a[0])*p)+','+Math.round(a[1]+(b[1]-a[1])*p)+','+Math.round(a[2]+(b[2]-a[2])*p)+')';}
+  function rgba(c,a){var x=hx(c);return 'rgba('+x[0]+','+x[1]+','+x[2]+','+a+')';}
+  function mixRgba(c,o,p,a){var x=hx(c),y=hx(o);return 'rgba('+Math.round(x[0]+(y[0]-x[0])*p)+','+Math.round(x[1]+(y[1]-x[1])*p)+','+Math.round(x[2]+(y[2]-x[2])*p)+','+a+')';}
+  var ACC=['#D9A45E','#E9A9B6','#B8CAA6','#86A2E6','#D0596A'];
+  var gA=document.getElementById('phGlowA'), gB=document.getElementById('phGlowB'), front=gA, back=gB, cur=-1;
+  function phaseColor(acc,ph){ if(ph===0) return mixRgba(acc,'#ffffff',.38,1); if(ph===1) return rgba(acc,1); return mixRgba(acc,'#000000',.42,1); }
+  function setGlow(color,alpha){
+    if(!front) return;
+    back.style.background='radial-gradient(58% 62% at 74% 46%, '+color.replace(',1)',','+alpha+')')+' 0%, '+color.replace(',1)',','+(alpha*.35)+')')+' 45%, rgba(0,0,0,0) 72%)';
+    back.style.opacity='1'; front.style.opacity='0'; var t=front; front=back; back=t;
+  }
+  window.__setPhase=function(ph, idx){
+    if(typeof idx==='number' && idx>=0) cur=idx;
+    var acc=(window.PRODUCTS && window.PRODUCTS[cur] && window.PRODUCTS[cur].accent) || ACC[cur] || ACC[0];
+    var rows=document.querySelectorAll('.s-notes tr');
+    for(var j=0;j<rows.length;j++){ var on=(j===ph); rows[j].classList.toggle('ph-on',on); var k=rows[j].querySelector('.k'); if(k) k.style.color=on?phaseColor(acc,ph):''; }
+    if(ph<0) setGlow(rgba(acc,1),.16); else setGlow(phaseColor(acc,ph),.5);
+  };
+  ['s-top','s-heart','s-base'].forEach(function(id,j){
+    var el=document.getElementById(id); if(!el) return; var tr=el.closest?el.closest('tr'):null; if(!tr) return;
+    tr.addEventListener('click',function(){ window.__setPhase(tr.classList.contains('ph-on')?-1:j); });
+  });
+  function idxFromEyebrow(){ var e=document.getElementById('s-eyebrow'); if(!e) return -1; var m=/0?(\d)/.exec(e.textContent||''); return m? (parseInt(m[1],10)-1) : -1; }
+  var det=document.getElementById('detail');
+  if(det && window.MutationObserver){
+    var lastOpen=false;
+    new MutationObserver(function(){
+      var open=!det.hidden; var ix=idxFromEyebrow();
+      if(open && ix>=0 && (ix!==cur || !lastOpen)) window.__setPhase(-1, ix);
+      lastOpen=open;
+    }).observe(det,{attributes:true,attributeFilter:['hidden','class']});
+    var eb=document.getElementById('s-eyebrow');
+    if(eb) new MutationObserver(function(){ if(!det.hidden){ var ix=idxFromEyebrow(); if(ix>=0 && ix!==cur) window.__setPhase(-1, ix); } }).observe(eb,{childList:true,characterData:true,subtree:true});
+  }
+  var world=document.getElementById('world');
+  function dp(){ var hh=new Date().getHours(); return hh>=5&&hh<11?'dp-pagi':hh>=11&&hh<16?'dp-siang':hh>=16&&hh<19?'dp-senja':'dp-malam'; }
+  function applyDp(){ if(!world) return; world.classList.remove('dp-pagi','dp-siang','dp-senja','dp-malam'); world.classList.add(dp()); }
+  applyDp(); setInterval(applyDp,60000);
+  var rm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(world && !rm){
+    var tx=0,ty=0,cx=0,cy=0;
+    addEventListener('pointermove',function(e){ tx=(e.clientX/window.innerWidth-.5)*2; ty=(e.clientY/window.innerHeight-.5)*2; },{passive:true});
+    if(window.DeviceOrientationEvent) addEventListener('deviceorientation',function(e){ if(e.gamma==null) return; tx=Math.max(-1,Math.min(1,e.gamma/28)); ty=Math.max(-1,Math.min(1,(e.beta-42)/28)); },{passive:true});
+    (function loop(){ cx+=(tx-cx)*.045; cy+=(ty-cy)*.045; world.style.transform='translate3d('+(-cx*9).toFixed(2)+'px,'+(-cy*6).toFixed(2)+'px,0) scale(1.035)'; requestAnimationFrame(loop); })();
+  }
+})();
+</script>
+</body>
 </html>
