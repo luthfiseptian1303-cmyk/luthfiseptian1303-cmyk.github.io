@@ -436,6 +436,15 @@
         .back-btn{min-height:30px;font-size:.58rem}
         .s-foot{position:static;margin:6px 0 0;padding:8px 0 0;gap:6px;background:none}
       }
+    
+      .cu-bg{display:none}
+      @media (min-width:1500px){
+        #detail{background:var(--bg)}
+        .cu-bg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.88);opacity:0;z-index:0}
+        #detail.show .cu-bg{opacity:1;transition:opacity .9s ease .25s}
+        .cu-wrap{width:min(100svh,58vw)}
+        .cu-wrap img{object-position:50% 54%}
+      }
     </style>
   </head>
   <body>
@@ -466,7 +475,7 @@
 
     <!-- DETAIL: lapisan close-up = render ulang per relung, resolusi penuh -->
     <div id="detail" hidden>
-      <div class="cu-wrap" id="cuWrap">
+      <img class="cu-bg" id="cuBg" alt="" aria-hidden="true" />       <div class="cu-wrap" id="cuWrap">
         <img class="cu" id="cuImg" alt="" width="1080" height="2160" decoding="async" />
       </div>
       <div class="d-shade"></div>
@@ -938,7 +947,7 @@
           document.body.classList.add("detail-open");
           /* Lapisan detail = render ulang relung ini pada resolusi penuh;
              memudar masuk penuh di 62% perjalanan kamera. */
-          cuImg.src = CLOSE[i];
+          cuImg.src = CLOSE[i]; var cb=document.getElementById("cuBg"); if(cb){ cb.src = document.getElementById("wallImg").src; cb.style.objectPosition = [11,30,50,70,89][i] + "% 40%"; }
           preloadClose((i + 1) % PRODUCTS.length);
           preloadClose((i + PRODUCTS.length - 1) % PRODUCTS.length);
           cuWrap.style.opacity = "0";
