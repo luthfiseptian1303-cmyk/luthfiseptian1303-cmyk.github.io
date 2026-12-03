@@ -678,6 +678,32 @@
     .mix-item img{transition:none}
     .mix-dot,.finder-toggle,.share-btn{transition:none}
   }
+
+  /* ===== Layar lebar (desktop & jendela Edge kabin): toko memenuhi jendela, bukan kolom telepon ===== */
+  @media (min-width:900px){
+    body{padding:0;background:var(--cream)}
+    .phone{max-width:1360px;margin:0 auto;min-height:100dvh;border-radius:0;box-shadow:none}
+    .view{min-height:100dvh}
+    #view-home>*,#view-fav>*{padding-left:max(22px,4vw);padding-right:max(22px,4vw)}
+    .brand-intro{max-width:560px;font-size:16px;padding-left:0;padding-right:0}
+    .tagline{padding-left:0;padding-right:0}
+    .home-title{max-width:730px;font-size:46px;line-height:1.16;padding-left:0;padding-right:0}
+    .cat-filters{padding-left:0;padding-right:0}
+    .slot{width:min(400px,38vw)}
+    .focus-info h2{font-size:32px}
+    #collection-list{display:grid;grid-template-columns:repeat(3,1fr);column-gap:30px}
+    .sets{display:block}
+    .sets>div{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .set-card{margin-top:0}
+    .mix-row{max-width:880px;margin-left:auto;margin-right:auto}
+    .site-footer{padding-left:max(24px,4vw);padding-right:max(24px,4vw)}
+    #view-detail.active{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);grid-template-areas:"bar bar" "stage body" "flip body" "note body";column-gap:38px;padding:0 max(22px,4vw) 40px;align-content:start}
+    #view-detail>.appbar{grid-area:bar;padding-left:0;padding-right:0}
+    #view-detail>.detail-stage{grid-area:stage;margin-top:6px;align-self:start}
+    #view-detail>.detail-body{grid-area:body}
+    #view-detail>.flip-btn{grid-area:flip;justify-self:start;align-self:start;margin-top:14px}
+    #view-detail>.flip-note{grid-area:note;align-self:start}
+  }
 </style>
 </head>
 <body>
