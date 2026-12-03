@@ -786,11 +786,12 @@
         <div id="screenOff" class="show intro" data-mode="off"><div class="so-t" id="soText">Layar tidur — klik untuk membangunkan</div></div>
         <div id="bootSplash"><div class="bs-logo"><i></i><i></i><i></i><i></i></div><div class="bs-spin"></div><div class="so-t">CarlLab</div></div>
         <div id="toastWrap"></div>
-        <div id="lockScr"><div class="lk-clock" id="lkClock">00.00</div><div class="lk-date" id="lkDate">—</div><div class="lk-notif" id="lkNotif"></div><div class="lk-hint">Klik untuk masuk</div></div>
+        <div id="lockScr"><div class="lk-clock" id="lkClock">00.00</div><div class="lk-date" id="lkDate">—</div><div class="lk-notif" id="lkNotif"></div><div class="lk-hint">Klik untuk masuk</div><div class="lk-lang"><button type="button" class="lk-lang-btn on" data-lang="id">ID</button><button type="button" class="lk-lang-btn" data-lang="en">EN</button></div></div>
         <div id="taskbar">
           <button id="tbWx" aria-label="Cuaca"><span class="wx-ic" id="wxIc">🌤️</span><span class="wx-tx"><b id="wxTemp">—</b><i id="wxCond">Memuat cuaca…</i></span></button>
           <div id="tbCenter"></div>
           <div id="tbRight">
+            <button id="tbLang" aria-label="Bahasa / Language" title="Bahasa / Language">IND</button>
             <button id="tbTray" aria-label="Pengaturan cepat"></button>
             <button id="tbClock" aria-label="Kalender dan notifikasi"><span class="ct" id="tbTime">00.00</span><span class="cd" id="tbDate">—</span></button>
             <button id="tbBell" aria-label="Notifikasi">🔔<span id="bellBadge"></span></button>
@@ -1057,11 +1058,12 @@
   }
   var DOC_FILES = [
     { id: 'lumera', n: 'LUMÉRA.html', sub: 'Demo', u: 'https://carllab.web.id/lumera.html', c: '#b98a2f', t: 'L', ic: function () { return svgHtmlFile('website'); } },
+    { id: 'forge', n: 'FORGE.html', sub: 'Demo', u: 'https://carllab.web.id/forge.html', c: '#17150f', t: 'F', ic: function () { return svgHtmlFile('website'); } }
   ];
   function rp(n) { return 'Rp' + ('' + n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   var DOC_FOLDERS = [
     { id: 'undangan', n: 'Undangan Digital', file: null },
-    { id: 'website', n: 'Website', files: ['lumera'] }
+    { id: 'website', n: 'Website', files: ['lumera', 'forge'] }
   ];
   function openDocFile(id) {
     var f = DOC_FILES.filter(function (x) { return x.id === id; })[0]; if (!f) return;
@@ -1798,6 +1800,10 @@
   }
   function renderSettings() {
     var body = setWin.querySelector('.win-body');
+    var prevSide = body.querySelector('.set-side');
+    var prevScroll = prevSide ? prevSide.scrollTop : 0;
+    var prevSearchEl = body.querySelector('#setSearch');
+    var prevSearch = prevSearchEl ? prevSearchEl.value : '';
     var main = '';
     if (setPage === 'pers') {
       main = '<h3>Personalisasi — Latar belakang</h3><div class="wp-row">' + [1, 2, 3, 4].map(function (n) {
@@ -1865,6 +1871,9 @@
       var q = ss.value.toLowerCase();
       body.querySelectorAll('[data-p]').forEach(function (b) { b.style.display = b.dataset.name.indexOf(q) >= 0 ? '' : 'none'; });
     });
+    var newSide = body.querySelector('.set-side');
+    if (newSide && prevScroll) newSide.scrollTop = prevScroll;
+    if (ss && prevSearch) { ss.value = prevSearch; ss.dispatchEvent(new Event('input')); }
     var wb = body.querySelector('#setWifiBtn');
     if (wb) wb.addEventListener('click', function () { QS.wifi = !QS.wifi; if (QS.wifi) QS.pesawat = false; $('tbTray').innerHTML = trayHtml(); renderQS(); renderSettings(); });
     body.querySelectorAll('[data-openapp]').forEach(function (b) { b.addEventListener('click', function () { openApp(b.dataset.openapp); }); });
@@ -1939,8 +1948,8 @@
         if (s.indexOf('mati') >= 0) { if (lampOn) { lampOn = false; applyRoom(); } return 'Siap, lampu meja sudah kumatikan.'; }
         return 'Lampu meja di ruangan ini bisa diklik langsung, di sebelah kiri monitor — atau bilang saja "nyalakan lampu".';
       }
-      if (s.indexOf('jam') >= 0) return 'Sekarang pukul ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' waktu perangkatmu.';
-      if (s.indexOf('tanggal') >= 0 || s.indexOf('hari apa') >= 0) return 'Hari ini ' + new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+      if (s.indexOf('jam') >= 0) return 'Sekarang pukul ' + new Date().toLocaleTimeString((window.__clLang === 'en' ? 'en-US' : 'id-ID'), { hour: '2-digit', minute: '2-digit' }) + ' waktu perangkatmu.';
+      if (s.indexOf('tanggal') >= 0 || s.indexOf('hari apa') >= 0) return 'Hari ini ' + new Date().toLocaleDateString((window.__clLang === 'en' ? 'en-US' : 'id-ID'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '.';
       return null;
     }
     var streamIv = null;
@@ -1969,7 +1978,7 @@
       d.textContent = 'Copilot sedang berpikir…';
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
-      fetch(COP_AI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: HIST.slice(-10) }), signal: ctrl ? ctrl.signal : undefined })
+      fetch(COP_AI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: HIST.slice(-10), lang: (window.__clLang || 'id') }), signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
         .then(function (j) {
           if (timer) clearTimeout(timer);
@@ -2873,5 +2882,175 @@
   if (mwx) window.__setWx(mwx[1]); else fetchWx();
 })();
 </script>
+<style>
+#tbLang{background:transparent;border:0;color:#fff;font:600 11px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.08em;padding:7px 8px;border-radius:6px;cursor:pointer;flex:none}
+#tbLang:hover{background:rgba(255,255,255,.14)}
+.lk-lang{position:absolute;right:16px;bottom:14px;display:inline-flex;gap:2px;background:rgba(8,8,12,.45);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px;backdrop-filter:blur(8px)}
+.lk-lang-btn{background:transparent;border:0;color:rgba(255,255,255,.75);font:600 11px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.1em;padding:6px 11px;border-radius:999px;cursor:pointer}
+.lk-lang-btn.on{background:rgba(255,255,255,.88);color:#111}
+</style>
+<script>
+/* ===== CarlLab Cabin i18n — saklar IND/ENG satu pintu (real-57) ===== */
+(function(){
+  var STR = {
+    'Tidur':'Sleep','Mulai ulang':'Restart','Matikan':'Shut down','Layar tidur — klik untuk membangunkan':'Screen asleep — click to wake','Komputer mati — klik untuk menyalakan':'Computer is off — click to turn on','Klik untuk masuk':'Click to sign in','Halo, Pengguna':'Hello, User','Pengguna':'User',
+    'Notifikasi':'Notifications','Hapus semua':'Clear all','Kalender':'Calendar','Tidak ada notifikasi baru.':'No new notifications.','Tidak ada notifikasi baru':'No new notifications','Pengaturan cepat':'Quick settings','Kalender dan notifikasi':'Calendar and notifications','Cuaca':'Weather','Memuat cuaca…':'Loading weather…','Tampilan Tugas':'Task View','Tidak ada jendela terbuka. Buka aplikasi dari Start atau taskbar.':'No open windows. Open an app from Start or the taskbar.','Diminimalkan':'Minimized','Terbuka':'Open','Widget':'Widgets','Coba di PC ini':'Try on this PC','Cuaca asli lokasimu, dari Open-Meteo. Ruangan ini ikut menyesuaikan cahayanya.':'Real weather for your location, from Open-Meteo. This room adjusts its light to match.','Data cuaca belum masuk. Kalau perangkatmu online, cuaca lokasimu tampil di sini dan di taskbar.':'Weather data has not arrived yet. If your device is online, your local weather appears here and on the taskbar.','Lampu di sebelah monitor sedang menyala.':'The lamp beside the monitor is on.','Klik lampunya di ruangan buat menyalakannya.':'Click the lamp in the room to turn it on.',
+    'Cari aplikasi, pengaturan, dan dokumen':'Search apps, settings, and documents','Disematkan':'Pinned','Semua aplikasi ›':'All apps ›','Semua aplikasi':'All apps','‹ Kembali':'‹ Back','Direkomendasikan':'Recommended','baru saja':'just now','Baru saja':'Just now',
+    'Takarir':'Captions','Mode pesawat':'Airplane mode','Mode pesawat menyala':'Airplane mode is on','Fokus':'Focus','Aksesibilitas':'Accessibility','Kecerahan':'Brightness','Volume':'Volume','Mati':'Off','Matikan':'Turn off','Nyalakan':'Turn on','Menyala':'On','menyala':'on',
+    'PC ini':'This PC','Dokumen':'Documents','Gambar':'Pictures','Video':'Videos','Undangan Digital':'Digital Invitation','Drive lokal (C:)':'Local Drive (C:)','165 GB kosong dari 250 GB':'165 GB free of 250 GB','Recycle Bin kosong.':'Recycle Bin is empty.','Folder ini kosong.':'This folder is empty.','⟳ Segarkan':'⟳ Refresh','Berkas lokal':'Local file','Berkas ini tersimpan di PC ini, di folder Dokumen.':'This file is stored on this PC, in the Documents folder.','Dipindahkan ke Recycle Bin':'Moved to Recycle Bin','Dihapus permanen':'Permanently deleted','Nama baru':'New name','Hapus permanen':'Delete permanently','Hapus':'Delete','Buka / fokuskan':'Open / focus','Tutup jendela':'Close window','Perkecil':'Minimize','Tutup':'Close','Tentang PC ini':'About this PC','Ikon disembunyikan':'Icons hidden','Klik kanan desktop, lalu Tampilkan ikon, buat mengembalikannya.':'Right-click the desktop, then choose Show icons, to bring them back.','Urutkan: Nama A–Z':'Sort: Name A–Z','Urutkan: Nama Z–A':'Sort: Name Z–A','Tampilan: Kisi':'View: Grid','Tampilan: Daftar':'View: List','Folder dipulihkan':'Folder restored',
+    'Tab baru':'New tab','Unduhan':'Downloads','Halaman tab baru':'New tab page','Pengaturan':'Settings','Tentang Microsoft Edge':'About Microsoft Edge','Belum ada unduhan.':'No downloads yet.','Hapus yang selesai':'Clear finished','Selesai':'Done','Unduhan selesai':'Download finished','Halaman ini tidak bisa dimuat di dalam jendela.':"This page can't be loaded inside the window.",'Coba lagi':'Try again','Buka di tab baru':'Open in a new tab','Selamat datang di Edge':'Welcome to Edge','Favorit':'Favorites','Peramban bawaan PC ini — versi Ruang Meja 1.0.':"This PC's built-in browser — Desk Room version 1.0.",'Buka di browser HP':'Open in phone browser','Cari atau masukkan alamat web':'Search or enter a web address','Tutup tab lain':'Close other tabs','Tutup tab':'Close tab','Unduh (simulasi)':'Download (simulation)','Tautan disalin':'Link copied','Tautan video tersalin ke papan klip.':'Video link copied to clipboard.','Buka':'Open',
+    'Beranda':'Home','Shorts':'Shorts','Subscription':'Subscriptions','Anda':'You','Memuat video…':'Loading videos…','Buka di YouTube':'Open in YouTube','Riwayat tontonanmu':'Your watch history','Tidak ada video ditemukan.':'No videos found.','← Kembali':'← Back','Sudah disubscribe':'Subscribed','Subscribe':'Subscribe','👍 Suka':'👍 Like','👍 Disukai':'👍 Liked','↗ Bagikan':'↗ Share','🔖 Simpan':'🔖 Save','🔖 Tersimpan':'🔖 Saved','⬇ Unduh':'⬇ Download','Server cadangan':'Backup server','Berikutnya':'Up next','LANGSUNG':'LIVE','Buat & unggah video':'Create & upload video','Mengunggah video butuh akun YouTube sungguhan. Buka YouTube buat masuk dan mengunggah.':'Uploading a video needs a real YouTube account. Open YouTube to sign in and upload.','Notifikasi dari kanal yang kamu ikuti tampil di sini setelah kamu masuk ke YouTube.':'Notifications from channels you follow appear here after you sign in to YouTube.','Kamu belum masuk':"You're not signed in",'Daftar langganan butuh akun YouTube. Selama jadi tamu, lihat yang sedang tren di Beranda.':'Subscriptions need a YouTube account. As a guest, see what is trending on Home.',
+    'Sistem':'System','Jaringan & internet':'Network & internet','Aplikasi terpasang':'Installed apps','Akun':'Accounts','Windows Update':'Windows Update','Kamu sudah mutakhir':"You're up to date",'Periksa pembaruan':'Check for updates','Pembaruan PC ini datang bersama versi ruangan berikutnya.':'Updates for this PC arrive with the next room version.','Bluetooth & perangkat':'Bluetooth & devices','Waktu & bahasa':'Time & language','Privasi & keamanan':'Privacy & security','Permainan':'Gaming','Tentang':'About','Personalisasi — Latar belakang':'Personalization — Background','Wallpaper langsung berubah di desktop, seperti di Windows asli.':'The wallpaper changes on the desktop right away, just like real Windows.','Versi 1.0 — dibangun dari nol.':'Version 1.0 — built from scratch.','Bahasa tampilan':'Display language','Bahasa Indonesia':'Indonesian','Tanggal & waktu':'Date & time','Mengikuti jam perangkatmu — ruangan ikut berubah fase':'Follows your device clock — the room changes phase with it','Masuk tanpa kata sandi — klik layar kunci langsung masuk':'No password — click the lock screen to sign right in','Aplikasi bawaan PC ini':'Built-in apps of this PC','Cuaca & video memakai data perangkatmu langsung':'Weather & video use your device data directly','Monitor ruangan — kecerahan diatur dari Pengaturan Cepat':'Room monitor — brightness is set from Quick Settings','Mati — nyalakan dari Pengaturan Cepat':'Off — turn it on from Quick Settings','Mouse di meja — terhubung, baterai baik':'Desk mouse — connected, battery good','Keyboard di meja — terhubung':'Desk keyboard — connected','Keyboard':'Keyboard','Tombol Takarir ada di Pengaturan Cepat':'The Captions button is in Quick Settings','Gerakan':'Motion','Animasi dikurangi otomatis bila perangkatmu meminta gerakan dikurangi':'Animations are reduced automatically if your device asks for reduced motion','Kursor tampil di dalam monitor saat kamu masuk ke sana':'The cursor appears inside the monitor when you go in','Dipakai hanya buat cuaca lokal — dari layanan cuaca, bukan disimpan':'Used only for local weather — from the weather service, never stored','Data di PC ini':'Data on this PC','Tidak ada yang dikirim ke mana-mana dari halaman ini':'Nothing is sent anywhere from this page','Tidak terpasang di PC ini':'Not installed on this PC','baru saja — sudah mutakhir ✓':'just now — up to date ✓','belum pernah':'never','Aplikasi':'Apps',
+    'Mau dibantu apa di PC ini? Ketuk saran di bawah atau ketik perintahmu.':'What can I help you with on this PC? Tap a suggestion below or type your command.','Copilot sedang berpikir…':'Copilot is thinking…','Percakapan baru dimulai. Mau dibantu apa?':'New conversation started. What can I help you with?','Mikrofon tidak tersedia di perangkat ini — ketik saja perintahmu.':'Microphone is not available on this device — just type your command.','Masukan suara gagal — coba ketik saja.':'Voice input failed — try typing instead.','Mendengarkan… silakan bicara.':'Listening… go ahead and speak.','Cuaca hari ini?':"What's today's weather?",'Nyalakan lampu':'Turn on the lamp','Cari resep kopi':'Search a coffee recipe','Buka YouTube':'Open YouTube','Siap, kubukakan YouTube buat kamu.':"Done, I've opened YouTube for you.",'Siap, lampu meja sudah kunyalakan.':'Done, the desk lamp is on.','Siap, lampu meja sudah kumatikan.':'Done, the desk lamp is off.','Lampu meja di ruangan ini bisa diklik langsung, di sebelah kiri monitor — atau bilang saja "nyalakan lampu".':'The desk lamp in this room can be clicked directly, to the left of the monitor — or just say "turn on the lamp".','Sama-sama! Senang bisa bantu. Panggil aja kalau perlu apa-apa lagi.':"You're welcome! Happy to help. Just call me if you need anything else.",'Aku belum dapat data cuaca lokasimu — coba tanya lagi sebentar, ya.':"I don't have your location's weather data yet — try asking again in a moment.",'Koneksi AI-ku lagi tidak terjangkau, tapi aku tetap bisa membantumu di PC ini.':'My AI connection is unreachable right now, but I can still help you on this PC.',
+    'Kopi pelan,':'Slow coffee,','senja tenang.':'calm dusk.','Lihat Menu':'See the Menu','Tentang Kami':'About Us','Menu Favorit':'Favorite Menu','+ Tambah':'+ Add','Pesan Sekarang':'Order Now','Kunjungi Kami':'Visit Us','Senin–Jumat 08.00–22.00':'Monday–Friday 08.00–22.00','Sabtu–Minggu 07.00–23.00':'Saturday–Sunday 07.00–23.00','© 2026 Senja Kopi — situs contoh yang tersimpan di PC ini.':'© 2026 Senja Kopi — a sample site stored on this PC.','Espresso + susu gula aren, ditutup foam tipis.':'Espresso + palm-sugar milk, topped with thin foam.','Latte hangat dengan karamel buatan sendiri.':'Warm latte with homemade caramel.','Roti brioche, cokelat leleh, taburan kacang.':'Brioche, melted chocolate, peanut sprinkles.','Keranjang kosong':'Cart is empty','Tambah menu dulu, baru pesan.':'Add something from the menu first, then order.','Pesanan diterima':'Order received',
+    'Undangan Pernikahan':'Wedding Invitation','SABTU · 14 · 02 · 2027':'SATURDAY · 14 · 02 · 2027','Kepada Yth.':'Dear','Bapak/Ibu/Saudara/i':'Mr. / Mrs. / Ms.','Tamu Undangan':'Honored Guest','✉ Buka Undangan':'✉ Open Invitation','Putra dari Bapak H. Pratama & Ibu Hj. Ratna':'Son of Mr. H. Pratama & Mrs. Hj. Ratna','Putri dari Bapak Maharani & Ibu Dewi':'Daughter of Mr. Maharani & Mrs. Dewi','Menghitung Hari':'Counting the Days','Waktu & Tempat':'Time & Venue','Akad Nikah':'Wedding Ceremony','Sabtu, 14 Februari 2027':'Saturday, February 14, 2027','Resepsi':'Reception','Gedung Serbaguna Melati, Jl. Melati No. 8':'Melati Multipurpose Hall, Jl. Melati No. 8','Buka Peta':'Open Map','Konfirmasi Kehadiran':'RSVP','Saya hadir':"I'll be there",'Maaf, belum bisa hadir':"Sorry, I can't make it",'Kirim Konfirmasi':'Send RSVP','Amplop Digital':'Digital Envelope','a.n. Raka Pratama':'on behalf of Raka Pratama','Salin Nomor':'Copy Number','Hari bahagia telah tiba':'The happy day has come','Nomor rekening BCA tersalin ke papan klip.':'BCA account number copied to clipboard.','Konfirmasi kehadiranmu sudah tercatat. Sampai jumpa di hari bahagia!':'Your RSVP has been recorded. See you on the happy day!','Sayang sekali kamu belum bisa hadir — terima kasih atas doanya.':"We're sorry you can't make it — thank you for your prayers.",'Hari':'Days','Jam':'Hours','Menit':'Minutes','Detik':'Seconds','hari ·':'days ·','jam ·':'hours ·',
+    'Subuh':'Dawn','Siang':'Daytime','Senja':'Dusk','Malam':'Night','Cerah':'Clear','Berawan':'Cloudy','Hujan':'Rain','Hujan badai':'Thunderstorm','Salju':'Snow','← Kembali ke ruangan':'← Back to the room','Notifikasi sedang diredam. Kerja yang tenang.':'Notifications are muted. Quiet working.','Cari pengaturan':'Search settings','Pesawat':'Airplane mode','Musik':'Music','Lampu meja menyala. Cahaya ruangan mengikuti jam perangkatmu.':'The desk lamp is on. The room light follows your device clock.','Ucapkan ke Copilot: "buka YouTube", "ganti wallpaper", atau "cuaca hari ini?". Klik lampu di ruangan buat menyalakan & mematikannya. Tekan lama tombol perbesar jendela buat pilihan tata letak.':'Say to Copilot: "open YouTube", "change the wallpaper", or "what\'s today\'s weather?". Click the lamp in the room to turn it on & off. Long-press the maximize button for layout options.','Aku Copilot di PC ini. Aku bisa bukakan aplikasi, carikan sesuatu di Edge, ganti wallpaper, atur lampu ruangan, dan jawab soal cuaca, jam, dan tanggal — sekarang aku juga bisa menjawab pertanyaan umum apa pun. Coba tanya sesuatu.':"I'm the Copilot on this PC. I can open apps, search for things in Edge, change the wallpaper, control the room lamp, and answer questions about the weather, time, and date — and now I can also answer any general question. Try asking something.",'Nyalakan Mode Fokus di Pengaturan Cepat buat meredam notifikasi.':'Turn on Focus mode in Quick Settings to mute notifications.'
+  };
+  var HARI = {Senin:'Monday',Selasa:'Tuesday',Rabu:'Wednesday',Kamis:'Thursday',Jumat:'Friday',Sabtu:'Saturday',Minggu:'Sunday'};
+  var BULAN = {Januari:'January',Februari:'February',Maret:'March',April:'April',Mei:'May',Juni:'June',Juli:'July',Agustus:'August',September:'September',Oktober:'October',November:'November',Desember:'December'};
+  var AGO = {tahun:'years',bulan:'months',minggu:'weeks',hari:'days',jam:'hours',menit:'minutes',detik:'seconds'};
+  function ago(n,u){ return n+' '+AGO[u]+' ago'; }
+  var PAT = [
+    [/^(\w+), (\d{1,2}) (\w+) (\d{4})$/, function(m){ return (HARI[m[1]]||m[1])+', '+(BULAN[m[3]]||m[3])+' '+m[2]+', '+m[4]; }],
+    [/^(\w+), (\d{1,2}) (\w+)$/, function(m){ return (HARI[m[1]]||m[1])+', '+(BULAN[m[3]]||m[3])+' '+m[2]; }],
+    [/^Folder • (.+)$/, function(m){ return 'Folder • '+rel(m[1]); }],
+    [/^Aplikasi • (.+)$/, function(m){ return 'App • '+rel(m[1]); }],
+    [/^Ruangan: (.+)$/, function(m){ return 'Room: '+(STR[m[1]]||m[1]); }],
+    [/^(\d+) (tahun|bulan|minggu|hari|jam|menit|detik) lalu$/, function(m){ return ago(m[1],m[2]); }],
+    [/^(.+) • (\d+) (tahun|bulan|minggu|hari|jam|menit|detik) lalu$/, function(m){ return m[1]+' • '+ago(m[2],m[3]); }],
+    [/^(.+) · (\d+) dari (\d+)$/, function(m){ return m[1]+' · '+m[2]+' of '+m[3]; }],
+    [/^(\d+) item$/, function(m){ return m[1]+' items'; }],
+    [/^Siap, kubukakan (.+) buat kamu\.$/, function(m){ return "Done, I've opened "+m[1]+" for you."; }],
+    [/^Siap, kucarikan "(.+)" di Edge\.$/, function(m){ return 'Done, I searched for "'+m[1]+'" in Edge.'; }],
+    [/^Beres, wallpaper kuganti ke pilihan (.+)\.$/, function(m){ return 'Done, I changed the wallpaper to option '+m[1]+'.'; }],
+    [/^Aku dengar kamu: "(.+)"$/, function(m){ return 'I heard you: "'+m[1]+'"'; }],
+    [/^Sekarang pukul (.+) waktu perangkatmu\.$/, function(m){ return 'It is currently '+m[1]+' by your device clock.'; }],
+    [/^Hari ini (.+)\.$/, function(m){ return 'Today is '+m[1]+'.'; }],
+    [/^Di lokasimu sekarang (-?[\d.]+)°C, kondisi (.+)\.$/, function(m){ var c = STR[m[2]]||m[2]; return "At your location it's now "+m[1]+'°C, with '+c.toLowerCase()+' conditions.'; }],
+    [/^Iya, lagi hujan di lokasimu sekarang\. Kedengeran juga dari kaca jendela ruangan ini — lagi basah di luar\.$/, function(){ return "Yes, it's raining at your location right now. You can hear it on this room's window too — it's wet outside."; }],
+    [/^Nggak hujan, tapi lagi berawan di lokasimu\. Agak mendung di luar jendela\.$/, function(){ return "No rain, but it's cloudy at your location. A bit overcast outside the window."; }],
+    [/^Nggak hujan kok — lagi cerah di lokasimu\. Enak buat keluar\.$/, function(){ return "No rain — it's clear at your location. Nice for going out."; }],
+    [/^Lagi turun salju di lokasimu\.?$/, function(){ return "It's snowing at your location."; }],
+    [/^Aku dengar kamu: "(.+)"\. Koneksi AI-ku lagi tidak terjangkau.*$/, function(m){ return 'I heard you: "'+m[1]+'". My AI connection is unreachable right now, but I can still open apps, search in Edge, change the wallpaper, turn on the lamp, and answer questions about the weather, time, and date.'; }],
+    [/^(\w+), (\w+) (\d{4})$/, function(m){ return (HARI[m[1]]||m[1])+', '+(BULAN[m[2]]||m[2])+' '+m[3]; }],
+    [/^Ruanganmu sekarang — (\w+), lampu (menyala|mati)$/, function(m){ var ph = {subuh:'dawn',siang:'daytime',senja:'dusk',malam:'night'}[m[1]] || m[1]; return 'Your room right now — '+ph+', lamp '+(m[2]==='menyala'?'on':'off'); }],
+    [/^Lampu meja (menyala|mati)\. Cahaya ruangan mengikuti jam perangkatmu\.$/, function(m){ return 'The desk lamp is '+(m[1]==='menyala'?'on':'off')+'. The room light follows your device clock.'; }],
+    [/^Hasil untuk "(.+)"$/, function(m){ return 'Results for "'+m[1]+'"'; }],
+    [/^Tidak ada hasil untuk "(.+)"$/, function(m){ return 'No results for "'+m[1]+'"'; }],
+    [/^Folder (.+) dipindahkan\. Pulihkan kapan saja dari Recycle Bin\.$/, function(m){ return 'Folder '+m[1]+' moved. Restore it any time from the Recycle Bin.'; }],
+    [/^Folder (.+) kembali ke PC ini\.$/, function(m){ return 'Folder '+m[1]+' is back on this PC.'; }],
+    [/^(.+) sudah dihapus dari PC ini\.$/, function(m){ return m[1]+' has been deleted from this PC.'; }],
+    [/^Cuaca di (.+)$/, function(m){ return 'Weather in '+m[1]; }]
+  ];
+  function rel(s){ if(STR[s]) return STR[s]; var m = s.match(/^(\d+) (tahun|bulan|minggu|hari|jam|menit|detik) lalu$/); return m ? ago(m[1],m[2]) : s; }
+  var SUB = [ [' x ditonton',' views'], ['. Tunjukkan layar ini di kasir Senja Kopi.','. Show this screen at the Senja Kopi cashier.'], [' tersimpan di folder Unduhan.',' saved in the Downloads folder.'], ['Terima kasih, ','Thank you, '] ];
+  var lang = 'id';
+  try{ lang = localStorage.getItem('cl_lang') || 'id'; }catch(e){}
+  window.__clLang = lang;
+  var origText = new WeakMap(), origAttr = new WeakMap();
+  function trText(s){
+    var t = s.trim(); if(!t) return null;
+    if(STR[t]) return s.replace(t, STR[t]);
+    for(var i=0;i<PAT.length;i++){ var m = t.match(PAT[i][0]); if(m){ var r = PAT[i][1](m); if(r != null) return s.replace(t, r); } }
+    var out = s, hit = false;
+    for(var j=0;j<SUB.length;j++){ if(out.indexOf(SUB[j][0]) >= 0){ out = out.split(SUB[j][0]).join(SUB[j][1]); hit = true; } }
+    return hit ? out : null;
+  }
+  function applyTextNode(node){
+    var v = node.nodeValue; if(!v || !v.trim()) return;
+    var stored = origText.get(node);
+    if(stored !== undefined){
+      if(v === stored){ if(lang === 'en'){ var r0 = trText(v); if(r0 && r0 !== v) node.nodeValue = r0; } return; }
+      if(lang === 'en' && v === trText(stored)) return;
+      origText.set(node, v);
+    } else origText.set(node, v);
+    if(lang === 'en'){ var r = trText(v); if(r && r !== v) node.nodeValue = r; }
+  }
+  function applyAttr(el, name){
+    var v = el.getAttribute(name); if(!v || !v.trim()) return;
+    var rec = origAttr.get(el) || {};
+    if(rec[name] !== undefined){
+      if(v === rec[name]){ if(lang === 'en'){ var r0 = trText(v); if(r0 && r0 !== v) el.setAttribute(name, r0); } return; }
+      if(lang === 'en' && v === trText(rec[name])) return;
+      rec[name] = v;
+    } else rec[name] = v;
+    origAttr.set(el, rec);
+    if(lang === 'en'){ var r = trText(v); if(r && r !== v) el.setAttribute(name, r); }
+  }
+  var ATTRS = ['placeholder','title','aria-label','alt'];
+  function walk(root){
+    if(!root) return;
+    if(root.nodeType === 3){ applyTextNode(root); return; }
+    if(root.nodeType !== 1) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n; while((n = tw.nextNode())) applyTextNode(n);
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label],[alt]') : [];
+    for(var i=0;i<els.length;i++) for(var j=0;j<ATTRS.length;j++) if(els[i].hasAttribute(ATTRS[j])) applyAttr(els[i], ATTRS[j]);
+    for(var k=0;k<ATTRS.length;k++) if(root.hasAttribute && root.hasAttribute(ATTRS[k])) applyAttr(root, ATTRS[k]);
+  }
+  function restoreAll(){
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n; while((n = tw.nextNode())){ var o = origText.get(n); if(o !== undefined && n.nodeValue !== o) n.nodeValue = o; }
+    document.querySelectorAll('[placeholder],[title],[aria-label],[alt]').forEach(function(el){
+      var rec = origAttr.get(el); if(!rec) return;
+      for(var k=0;k<ATTRS.length;k++) if(rec[ATTRS[k]] !== undefined && el.getAttribute(ATTRS[k]) !== rec[ATTRS[k]]) el.setAttribute(ATTRS[k], rec[ATTRS[k]]);
+    });
+  }
+  function updateButtons(){
+    var tb = document.getElementById('tbLang');
+    if(tb) tb.textContent = lang === 'en' ? 'ENG' : 'IND';
+    document.querySelectorAll('.lk-lang-btn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
+  }
+  function syncFrame(fr){
+    try{
+      var w = fr.contentWindow; if(!w) return;
+      if(typeof w.setLang === 'function'){ w.setLang(lang); return; }
+      var d = fr.contentDocument; if(!d) return;
+      var b = d.getElementById(lang === 'en' ? 'lang-en' : 'lang-id');
+      if(b) b.click();
+    }catch(e){}
+  }
+  function syncLumera(){
+    document.querySelectorAll('iframe').forEach(function(fr){ if((fr.src || '').indexOf('lumera') >= 0) syncFrame(fr); });
+  }
+  document.addEventListener('load', function(e){
+    var t = e.target;
+    if(t && t.tagName === 'IFRAME' && (t.src || '').indexOf('lumera') >= 0) setTimeout(function(){ syncFrame(t); }, 350);
+  }, true);
+  function setLang(next){
+    if(next !== 'en' && next !== 'id') next = 'id';
+    lang = next; window.__clLang = next;
+    try{ localStorage.setItem('cl_lang', next); }catch(e){}
+    document.documentElement.lang = next === 'en' ? 'en' : 'id';
+    updateButtons();
+    if(next === 'id') restoreAll(); else walk(document.body);
+    syncLumera();
+  }
+  window.__setClLang = setLang;
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('#tbLang')){ setLang(lang === 'en' ? 'id' : 'en'); return; }
+    var lk = t.closest('.lk-lang-btn');
+    if(lk) setLang(lk.getAttribute('data-lang'));
+  });
+  var mo = new MutationObserver(function(muts){
+    if(lang !== 'en') return;
+    for(var i=0;i<muts.length;i++){
+      var mu = muts[i];
+      if(mu.type === 'childList') for(var j=0;j<mu.addedNodes.length;j++) walk(mu.addedNodes[j]);
+      else if(mu.type === 'characterData') applyTextNode(mu.target);
+      else if(mu.type === 'attributes') applyAttr(mu.target, mu.attributeName);
+    }
+  });
+  function init(){
+    updateButtons();
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    if(lang === 'en') walk(document.body);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
 </body>
 </html>
