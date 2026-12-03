@@ -1508,25 +1508,18 @@
     var wrap = body.querySelector('.edge-frame-wrap'); if (!wrap) return;
     var fr = wrap.querySelector('.edge-frame'); if (!fr) return;
     var W = wrap.clientWidth, H = wrap.clientHeight; if (!W || !H) return;
-    var VW = 1280, VH = 720, s = Math.min(W / VW, H / VH);
-    var bg = wrap.querySelector('.edge-frame-bg');
-    if (bg && fr.dataset.ready === '1' && fr.src && bg.src !== fr.src) { try { bg.src = fr.src; } catch (e) {} }
-    var key = VW + 'x' + VH + '@' + s.toFixed(4);
+    var VH = 720, VW = Math.round(VH * W / H);
+    if (VW > 2560) VW = 2560;
+    if (VW < 360) VW = 360;
+    var sc = Math.min(W / VW, H / VH);
+    var key = VW + 'x' + VH + '@' + sc.toFixed(4);
     if (fr.dataset.fit === key) return;
     fr.dataset.fit = key;
     fr.style.width = VW + 'px';
     fr.style.height = VH + 'px';
-    fr.style.left = Math.round((W - VW * s) / 2) + 'px';
-    fr.style.top = Math.round((H - VH * s) / 2) + 'px';
-    fr.style.transform = 'scale(' + s + ')';
-    if (bg) {
-      var sb = Math.max(W / VW, H / VH);
-      bg.style.width = VW + 'px';
-      bg.style.height = VH + 'px';
-      bg.style.left = Math.round((W - VW * sb) / 2) + 'px';
-      bg.style.top = Math.round((H - VH * sb) / 2) + 'px';
-      bg.style.transform = 'scale(' + sb + ')';
-    }
+    fr.style.left = Math.round((W - VW * sc) / 2) + 'px';
+    fr.style.top = Math.round((H - VH * sc) / 2) + 'px';
+    fr.style.transform = 'scale(' + sc + ')';
   }
   setInterval(function () { var eb = document.querySelector('#win-edge .win-body'); if (eb) frameFit(eb); }, 900);
   function healEdge(body) { ytFit(body); frameFit(body); setTimeout(function () { ytFit(body); }, 350); setTimeout(function () { ytFit(body); }, 1200);
@@ -1761,10 +1754,10 @@
     } else if (site.mode === 'ig') {
       body.innerHTML = '<div class="edge-wrap">' + edgeTabsHtml() + edgeBarHtml(site.disp) +
         '<div class="edge-load" id="edgeLoad"></div>' +
-        '<div class="edge-frame-wrap"><div class="frame-wait" id="frameWait">Memuat instagram.com…</div><iframe class="edge-frame-bg" aria-hidden="true" tabindex="-1" src="https://www.instagram.com/p/DgIxT9JG6no/embed/captioned/"></iframe><iframe class="edge-frame" id="edgeFrame" src="https://www.instagram.com/p/DgIxT9JG6no/embed/captioned/" title="Instagram" allow="encrypted-media; picture-in-picture"></iframe></div>' +
+        '<div class="edge-frame-wrap"><div class="frame-wait" id="frameWait">Memuat instagram.com…</div><iframe class="edge-frame" id="edgeFrame" src="https://www.instagram.com/p/DgIxT9JG6no/embed/captioned/" title="Instagram" allow="encrypted-media; picture-in-picture"></iframe></div>' +
         '<div class="ig-note">Postingan akun resmi @instagram, tampil langsung di sini. Ketuk postingannya buat membukanya di Instagram.</div></div>';
       var fr2 = body.querySelector('#edgeFrame');
-      fr2.addEventListener('load', function () { fr2.dataset.ready = '1'; var l = body.querySelector('#edgeLoad'); if (l) l.style.display = 'none'; var w = body.querySelector('#frameWait'); if (w) w.style.display = 'none'; });
+      fr2.addEventListener('load', function () { var l = body.querySelector('#edgeLoad'); if (l) l.style.display = 'none'; var w = body.querySelector('#frameWait'); if (w) w.style.display = 'none'; });
       armFrameWatch(body, fr2, site);
     } else if (site.mode === 'yt') {
       renderYT(body, site, true);
@@ -1773,9 +1766,9 @@
     } else {
       body.innerHTML = '<div class="edge-wrap">' + edgeTabsHtml() + edgeBarHtml(site.disp) +
         '<div class="edge-load" id="edgeLoad"></div>' +
-        '<div class="edge-frame-wrap"><div class="frame-wait" id="frameWait">Memuat ' + site.disp + '…</div><iframe class="edge-frame-bg" aria-hidden="true" tabindex="-1"></iframe><iframe class="edge-frame" id="edgeFrame" title="' + site.n + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>';
+        '<div class="edge-frame-wrap"><div class="frame-wait" id="frameWait">Memuat ' + site.disp + '…</div><iframe class="edge-frame" id="edgeFrame" title="' + site.n + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>';
       var fr = body.querySelector('#edgeFrame');
-      fr.addEventListener('load', function () { fr.dataset.ready = '1'; edgeNavs++; var l = body.querySelector('#edgeLoad'); if (l) l.style.display = 'none'; var w = body.querySelector('#frameWait'); if (w) w.style.display = 'none'; });
+      fr.addEventListener('load', function () { edgeNavs++; var l = body.querySelector('#edgeLoad'); if (l) l.style.display = 'none'; var w = body.querySelector('#frameWait'); if (w) w.style.display = 'none'; });
       loadFramed(body, fr, site);
     }
     wireEdgeBar();
