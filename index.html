@@ -139,7 +139,7 @@
   .etab-x { opacity: .55; font-size: 2cqw; line-height: 1; padding: 0 .4cqw; }
   .etab-new { border: 0; background: transparent; font-size: 2.72cqw; color: #445; cursor: pointer; padding: .55cqw 1.6cqw; flex: none; }
   .edge-wrap { display: flex; flex-direction: column; height: 100%; }
-  .edge-frame-wrap { position: relative; flex: 1; overflow: hidden; background: #fff; }
+  .edge-frame-wrap { position: relative; flex: 1; overflow: hidden; background: #000; }
   .doc-scroll { flex: 1; min-height: 0; overflow-y: auto; position: relative; background: #fff; }
   .frame-wait { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: #fff; color: #5b6472; text-align: center; padding-top: 15cqw; font-size: 2.08cqw; z-index: 2; }
   .inv { font-family: Georgia, 'Times New Roman', serif; color: #4a2c34; background: #faf5ec; min-height: 100%; }
@@ -176,7 +176,8 @@
   .web-add { padding: 1.7cqw 4.4cqw; border: 0; border-radius: 99px; background: #2e2019; color: #fff; font-size: 2cqw; cursor: pointer; }
   .web-checkout { margin: 0 6cqw 5cqw; width: calc(100% - 12cqw); padding: 2.6cqw; border: 0; border-radius: 1.6cqw; background: #b06a28; color: #fff; font-size: 2.46cqw; cursor: pointer; }
   .web-foot { padding: 4cqw 6cqw 7cqw; font-size: 1.84cqw; color: #8a7663; }
-  .edge-frame { position: absolute; left: 0; top: 0; width: 200%; height: 200%; transform: scale(.5); transform-origin: 0 0; border: 0; background: #fff; }
+  .edge-frame { position: absolute; left: 0; top: 0; width: 200%; height: 200%; transform: scale(.5); transform-origin: 0 0; border: 0; z-index: 1; background: #fff; }
+  .edge-frame-bg { position: absolute; left: 0; top: 0; border: 0; z-index: 0; pointer-events: none; transform-origin: 0 0; filter: blur(22px) brightness(.55) saturate(1.25); background: #000; }
   .edge-load { height: .7cqw; background: linear-gradient(90deg, #0f6cbd 30%, rgba(15,108,189,.15) 30%); background-size: 300% 100%; animation: edgeLoad 1.1s linear infinite; }
   @keyframes edgeLoad { from { background-position: 100% 0; } to { background-position: -100% 0; } }
   .edge-block a.eb-open { display: inline-block; margin-top: 2.6cqw; background: #0f6cbd; color: #fff; padding: 2cqw 3.6cqw; border-radius: 4cqw; font-size: 2cqw; text-decoration: none; }
@@ -786,12 +787,11 @@
         <div id="screenOff" class="show intro" data-mode="off"><div class="so-t" id="soText">Layar tidur — klik untuk membangunkan</div></div>
         <div id="bootSplash"><div class="bs-logo"><i></i><i></i><i></i><i></i></div><div class="bs-spin"></div><div class="so-t">CarlLab</div></div>
         <div id="toastWrap"></div>
-        <div id="lockScr"><div class="lk-clock" id="lkClock">00.00</div><div class="lk-date" id="lkDate">—</div><div class="lk-notif" id="lkNotif"></div><div class="lk-hint">Klik untuk masuk</div><div class="lk-lang"><button type="button" class="lk-lang-btn on" data-lang="id">ID</button><button type="button" class="lk-lang-btn" data-lang="en">EN</button></div></div>
+        <div id="lockScr"><div class="lk-clock" id="lkClock">00.00</div><div class="lk-date" id="lkDate">—</div><div class="lk-notif" id="lkNotif"></div><div class="lk-hint">Klik untuk masuk</div></div>
         <div id="taskbar">
           <button id="tbWx" aria-label="Cuaca"><span class="wx-ic" id="wxIc">🌤️</span><span class="wx-tx"><b id="wxTemp">—</b><i id="wxCond">Memuat cuaca…</i></span></button>
           <div id="tbCenter"></div>
           <div id="tbRight">
-            <button id="tbLang" aria-label="Bahasa / Language" title="Bahasa / Language">IND</button>
             <button id="tbTray" aria-label="Pengaturan cepat"></button>
             <button id="tbClock" aria-label="Kalender dan notifikasi"><span class="ct" id="tbTime">00.00</span><span class="cd" id="tbDate">—</span></button>
             <button id="tbBell" aria-label="Notifikasi">🔔<span id="bellBadge"></span></button>
@@ -2883,11 +2883,6 @@
 })();
 </script>
 <style>
-#tbLang{background:transparent;border:0;color:#fff;font:600 11px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.08em;padding:7px 8px;border-radius:6px;cursor:pointer;flex:none}
-#tbLang:hover{background:rgba(255,255,255,.14)}
-.lk-lang{position:absolute;right:16px;bottom:14px;display:inline-flex;gap:2px;background:rgba(8,8,12,.45);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px;backdrop-filter:blur(8px)}
-.lk-lang-btn{background:transparent;border:0;color:rgba(255,255,255,.75);font:600 11px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.1em;padding:6px 11px;border-radius:999px;cursor:pointer}
-.lk-lang-btn.on{background:rgba(255,255,255,.88);color:#111}
 </style>
 <script>
 /* ===== CarlLab Cabin i18n — saklar IND/ENG satu pintu (real-57) ===== */
@@ -2944,9 +2939,18 @@
   ];
   function rel(s){ if(STR[s]) return STR[s]; var m = s.match(/^(\d+) (tahun|bulan|minggu|hari|jam|menit|detik) lalu$/); return m ? ago(m[1],m[2]) : s; }
   var SUB = [ [' x ditonton',' views'], ['. Tunjukkan layar ini di kasir Senja Kopi.','. Show this screen at the Senja Kopi cashier.'], [' tersimpan di folder Unduhan.',' saved in the Downloads folder.'], ['Terima kasih, ','Thank you, '] ];
-  var lang = 'id';
-  try{ lang = localStorage.getItem('cl_lang') || 'id'; }catch(e){}
+  function guessLang(){
+    try{
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+      if(tz === 'Asia/Jakarta' || tz === 'Asia/Pontianak' || tz === 'Asia/Makassar' || tz === 'Asia/Jayapura') return 'id';
+      var nl = ((navigator.language || '') + ' ' + ((navigator.languages || []).join(' '))).toLowerCase();
+      if(/(^|[\s,])id(-|[\s,]|$)/.test(nl)) return 'id';
+    }catch(e){}
+    return 'en';
+  }
+  var lang = guessLang();
   window.__clLang = lang;
+  window.__clGuess = guessLang;
   var origText = new WeakMap(), origAttr = new WeakMap();
   function trText(s){
     var t = s.trim(); if(!t) return null;
@@ -2996,11 +3000,6 @@
       for(var k=0;k<ATTRS.length;k++) if(rec[ATTRS[k]] !== undefined && el.getAttribute(ATTRS[k]) !== rec[ATTRS[k]]) el.setAttribute(ATTRS[k], rec[ATTRS[k]]);
     });
   }
-  function updateButtons(){
-    var tb = document.getElementById('tbLang');
-    if(tb) tb.textContent = lang === 'en' ? 'ENG' : 'IND';
-    document.querySelectorAll('.lk-lang-btn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
-  }
   function syncFrame(fr){
     try{
       var w = fr.contentWindow; if(!w) return;
@@ -3020,20 +3019,21 @@
   function setLang(next){
     if(next !== 'en' && next !== 'id') next = 'id';
     lang = next; window.__clLang = next;
-    try{ localStorage.setItem('cl_lang', next); }catch(e){}
     document.documentElement.lang = next === 'en' ? 'en' : 'id';
-    updateButtons();
     if(next === 'id') restoreAll(); else walk(document.body);
     syncLumera();
   }
   window.__setClLang = setLang;
-  document.addEventListener('click', function(e){
-    var t = e.target;
-    if(!t || !t.closest) return;
-    if(t.closest('#tbLang')){ setLang(lang === 'en' ? 'id' : 'en'); return; }
-    var lk = t.closest('.lk-lang-btn');
-    if(lk) setLang(lk.getAttribute('data-lang'));
-  });
+  function detectCountry(){
+    try{
+      fetch('/cdn-cgi/trace', { credentials: 'same-origin' }).then(function(r){ return r.text(); }).then(function(t){
+        var m = (t || '').match(/(?:^|\n)loc=([A-Z]{2})/);
+        if(!m) return;
+        var want = m[1] === 'ID' ? 'id' : 'en';
+        if(want !== lang) setLang(want);
+      }).catch(function(){});
+    }catch(e){}
+  }
   var mo = new MutationObserver(function(muts){
     if(lang !== 'en') return;
     for(var i=0;i<muts.length;i++){
@@ -3044,9 +3044,10 @@
     }
   });
   function init(){
-    updateButtons();
+    document.documentElement.lang = lang === 'en' ? 'en' : 'id';
     mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     if(lang === 'en') walk(document.body);
+    detectCountry();
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
