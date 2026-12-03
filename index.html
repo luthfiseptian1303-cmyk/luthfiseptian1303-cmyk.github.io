@@ -1503,7 +1503,21 @@
     var fw = body.querySelector('.yt-frame-wrap');
     if (fw && fw.clientWidth) { var w2 = Math.round(fw.clientWidth * 9 / 16); if (Math.abs(fw.clientHeight - w2) > Math.max(5, w2 * 0.18)) { fw.style.setProperty('padding-top', '0px', 'important'); fw.style.setProperty('height', w2 + 'px', 'important'); } }
   }
-  function healEdge(body) { ytFit(body); setTimeout(function () { ytFit(body); }, 350); setTimeout(function () { ytFit(body); }, 1200);
+  function frameFit(body) {
+    if (!body) return;
+    var wrap = body.querySelector('.edge-frame-wrap'); if (!wrap) return;
+    var fr = wrap.querySelector('.edge-frame'); if (!fr) return;
+    var W = wrap.clientWidth, H = wrap.clientHeight; if (!W || !H) return;
+    var VW = 1280, s = W / VW, VH = Math.round(H / s);
+    var key = VW + 'x' + VH;
+    if (fr.dataset.fit === key) return;
+    fr.dataset.fit = key;
+    fr.style.width = VW + 'px';
+    fr.style.height = VH + 'px';
+    fr.style.transform = 'scale(' + s + ')';
+  }
+  setInterval(function () { var eb = document.querySelector('#win-edge .win-body'); if (eb) frameFit(eb); }, 900);
+  function healEdge(body) { ytFit(body); frameFit(body); setTimeout(function () { ytFit(body); }, 350); setTimeout(function () { ytFit(body); }, 1200);
     function check() {
       var wrap = body.querySelector('.edge-wrap'); if (!wrap) return;
       var bh = body.clientHeight; if (!bh) return;
