@@ -1067,12 +1067,14 @@
   }
   var DOC_FILES = [
     { id: 'lumera', n: 'LUMÉRA.html', sub: 'Demo', u: 'https://carllab.web.id/lumera.html', c: '#b98a2f', t: 'L', ic: function () { return svgHtmlFile('website'); } },
-    { id: 'forge', n: 'FORGE.html', sub: 'Demo', u: 'https://carllab.web.id/forge.html', c: '#17150f', t: 'F', ic: function () { return svgHtmlFile('website'); } }
+    { id: 'forge', n: 'FORGE.html', sub: 'Demo', u: 'https://carllab.web.id/forge.html', c: '#17150f', t: 'F', ic: function () { return svgHtmlFile('website'); } },
+    { id: 'laras', n: 'LARAS.html', sub: 'Demo', u: 'https://carllab.web.id/laras.html', c: '#8a5a2b', t: 'L', ic: function () { return svgHtmlFile('website'); } },
+    { id: 'kala', n: 'KALA.html', sub: 'Demo', u: 'https://carllab.web.id/kala.html', c: '#1f2a33', t: 'K', ic: function () { return svgHtmlFile('website'); } }
   ];
   function rp(n) { return 'Rp' + ('' + n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   var DOC_FOLDERS = [
     { id: 'undangan', n: 'Undangan Digital', file: null },
-    { id: 'website', n: 'Website', files: ['lumera', 'forge'] }
+    { id: 'website', n: 'Website', files: ['lumera', 'forge', 'laras', 'kala'] }
   ];
   function openDocFile(id) {
     var f = DOC_FILES.filter(function (x) { return x.id === id; })[0]; if (!f) return;
