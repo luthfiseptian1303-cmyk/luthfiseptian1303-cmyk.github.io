@@ -769,7 +769,7 @@
 
     <div class="collection" id="collection">
       <h3 id="collection-heading">Koleksi &middot; Lima Belas Produk &middot; Masing-Masing Lima Warna</h3>
-      <div id="collection-list"></div>
+      <div id="collection-list"><noscript><p style="padding:18px 0;color:#6b6455">Katalog FORGE butuh JavaScript aktif. Aktifkan JavaScript di browser kamu untuk melihat 15 produknya.</p></noscript></div>
     </div>
 
     <section class="lookbook" aria-label="Lookbook FORGE">
@@ -902,7 +902,7 @@
       </div>
       <button class="add-btn" id="btn-add">
         <svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1.1 12.5H6.6L5.5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
-        <span id="add-label">Add to bag</span>
+        <span id="add-label">Masukkan ke tas</span>
       </button>
       <button class="share-btn" id="btn-share" type="button">
         <svg viewBox="0 0 24 24"><path d="M12 3v12M8 6.5L12 3l4 3.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg>
@@ -1087,7 +1087,7 @@ var SIZES = ["S","M","L","XL"];
    Jogger: Lingkar Pinggang (elastis, sebelum ditarik) × Panjang Celana. */
 var SIZE_GUIDES = {
   "Kaos":   { colA:"Lebar Dada", colB:"Panjang Badan",
-              rows:{ "S":[48,68], "M":[50,70.5], "L":[52,72], "XL":[54,74] },
+              rows:{ "S":[48,68], "M":[50,70], "L":[52,72], "XL":[54,74] },
               note:"Ukur dari baju yang sudah kamu punya untuk hasil paling pas." },
   "Hoodie": { colA:"Lebar Dada", colB:"Panjang Badan",
               rows:{ "S":[52,66], "M":[54,68], "L":[56,70], "XL":[58,72] },
@@ -2024,7 +2024,7 @@ function renderCart(){
   var wrap = $("#cart-items");
   wrap.innerHTML = "";
   if (!cart.length){
-    wrap.innerHTML = '<div class="cart-empty">Tasmu masih kosong.<br>Geser foto di beranda, pilih produk, lalu Add to bag.</div>';
+    wrap.innerHTML = '<div class="cart-empty">Tasmu masih kosong.<br>Geser foto di beranda, pilih produk, lalu masukkan ke tas.</div>';
   }
   cart.forEach(function(it, idx){
     var p = productById(it.pid);
@@ -2084,7 +2084,7 @@ $("#btn-add").addEventListener("click", function(){
   var btn = $("#btn-add"), label = $("#add-label"), p = PRODUCTS[curProduct], ci = curColor;
   btn.disabled = true;
   btn.classList.add("adding");
-  label.textContent = "Adding…";
+  label.textContent = "Menambahkan…";
   setTimeout(function(){
     var found = null;
     cart.forEach(function(it){ if (it.pid === p.id && it.ci === ci && it.size === curSize) found = it; });
@@ -2096,7 +2096,7 @@ $("#btn-add").addEventListener("click", function(){
     toast(p.name + " · " + COLORS[ci].name + " · Ukuran " + curSize + " masuk tas");
     setTimeout(function(){
       btn.classList.remove("added");
-      label.textContent = "Add to bag";
+      label.textContent = "Masukkan ke tas";
       btn.disabled = false;
       addBusy = false;
     }, 1100);
