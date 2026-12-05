@@ -81,11 +81,14 @@
   .win-bar .wb { width: 7.1cqw; height: min(3.9cqw, 8.3cqh); border: 0; background: transparent; border-radius: 1cqw; cursor: pointer; font-size: 2.46cqw; color: #333; display: flex; align-items: center; justify-content: center; }
   .win-bar .wb:hover { background: rgba(0,0,0,.09); }
   .win-bar .wb.close:hover { background: #e81123; color: #fff; }
-  .win-body { flex: 1; overflow: auto; position: relative; }
+  .win-body { flex: 1; min-height: 0; overflow: auto; position: relative; }
 
   /* Explorer */
   .ex-stage { position: relative; flex: 1; min-height: 0; }
-  .ex-side { position: absolute; left: 0; top: 0; bottom: 0; width: 24cqw; overflow-y: auto; background: #e9e9e9; padding: 2.2cqw 1.5cqw; display: flex; flex-direction: column; gap: .7cqw; }
+  .ex-side { position: absolute; left: 0; top: 0; bottom: 0; width: 24cqw; overflow-y: auto; background: #e9e9e9; padding: 2.2cqw 1.5cqw 3.5cqw; display: flex; flex-direction: column; gap: .7cqw; scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.35) rgba(0,0,0,.06); }
+  .ex-side::-webkit-scrollbar { width: 1.7cqw; }
+  .ex-side::-webkit-scrollbar-thumb { background: rgba(0,0,0,.32); border-radius: 1cqw; }
+  .ex-side::-webkit-scrollbar-track { background: rgba(0,0,0,.05); }
   .ex-side button { text-align: left; border: 0; background: transparent; padding: 1.6cqw 2.1cqw; border-radius: 1.1cqw; font-size: 1.96cqw; cursor: pointer; color: #222; }
   .ex-side button.on { background: #d5e8f8; font-weight: 600; }
   .ex-main { position: absolute; left: 29cqw; right: 0; top: 0; bottom: 0; padding: 2.8cqw; overflow: auto; }
@@ -112,6 +115,12 @@
   .foto-tag { flex: 0 0 auto; font-size: 1.6cqw; font-weight: 700; padding: .8cqw 1.8cqw; border-radius: 99px; background: #0f6cbd; color: #fff; }
   .foto-tag.demo { background: #6b6b6b; }
   .foto-nav { flex: 0 0 auto; width: 7.4cqw; height: 7.4cqw; border-radius: 50%; border: 1px solid #3a3a3a; background: #262626; color: #fff; font-size: 2.89cqw; cursor: pointer; }
+  .foto-nav.foto-gal { width: auto; border-radius: 99px; padding: 0 2.2cqw; font-size: 1.8cqw; }
+  .foto-gal-wrap { height: 100%; overflow-y: auto; padding: 2.4cqw; background: #141414; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) rgba(255,255,255,.06); }
+  .foto-gal-wrap::-webkit-scrollbar { width: 1.7cqw; }
+  .foto-gal-wrap::-webkit-scrollbar-thumb { background: rgba(255,255,255,.32); border-radius: 1cqw; }
+  .foto-gal-wrap .ex-item { color: #eee; }
+  .foto-gal-wrap .ex-item .ex-sub { color: #9a9a9a; }
   .vid-wrap { display: flex; flex-direction: column; height: 100%; background: #000; color: #eee; }
   .vid-stage { position: relative; flex: 1; min-height: 0; }
   .vid-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
@@ -275,7 +284,7 @@
   .edge-block a { display: inline-block; margin-top: 2.2cqw; background: #0f6cbd; color: #fff; text-decoration: none; padding: 1.9cqw 3.8cqw; border-radius: 1.1cqw; font-size: 2.04cqw; }
 
   /* Pengaturan & Copilot */
-  .set-wrap { display: flex; height: 100%; }
+  .set-wrap { display: flex; height: 100%; min-height: 0; }
   .set-side { width: 26cqw; flex: 0 0 auto; background: #e9e9e9; padding: 2.2cqw 1.5cqw; display: flex; flex-direction: column; gap: .7cqw; }
   .set-side button { text-align: left; border: 0; background: transparent; padding: 1.6cqw 2.1cqw; border-radius: 1.1cqw; font-size: 1.96cqw; cursor: pointer; color: #222; }
   .set-side button.on { background: #d5e8f8; font-weight: 600; }
@@ -285,7 +294,10 @@
   .wp-pick { width: 13.5cqw; height: 9cqw; border-radius: 1.5cqw; border: .55cqw solid transparent; cursor: pointer; padding: 0; }
   .wp-pick.on { border-color: #0f6cbd; }
   .set-note { font-size: 1.96cqw; color: #666; line-height: 1.55; }
-  .set-side { overflow-y: auto; }
+  .set-side { overflow-y: auto; min-height: 0; padding-bottom: 3.5cqw; scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.35) rgba(0,0,0,.06); }
+  .set-side::-webkit-scrollbar { width: 1.7cqw; }
+  .set-side::-webkit-scrollbar-thumb { background: rgba(0,0,0,.32); border-radius: 1cqw; }
+  .set-side::-webkit-scrollbar-track { background: rgba(0,0,0,.05); }
   .set-side button { display: flex; align-items: center; gap: 2cqw; }
   .set-profile { display: flex; gap: 2.2cqw; align-items: center; padding: 1cqw 1.6cqw 2cqw; }
   .set-profile .av { width: 8.4cqw; height: 8.4cqw; border-radius: 50%; background: #0f6cbd; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 3.06cqw; font-weight: 600; flex: 0 0 auto; }
@@ -530,7 +542,8 @@
   @container (max-width: 620px) {
     #tbTray .batt-tx { display: none; }
   }
-  #roomTap { position: absolute; inset: 0; background: transparent; border: 0; margin: 0; padding: 0; z-index: 3; pointer-events: none; }
+  #roomTap { position: absolute; left: 2.4%; top: 3.4%; z-index: 8; pointer-events: auto; display: inline-flex; align-items: center; gap: .45em; background: rgba(16,16,22,.55); color: #fff; border: 1px solid rgba(255,255,255,.38); border-radius: 999px; margin: 0; padding: .5em 1.05em; font: 500 clamp(11px, 1.3vw, 15px)/1.2 system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  #roomTap:hover { background: rgba(16,16,22,.82); }
   #stage.dived #roomTap { display: none; }
   #motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; opacity: 0; transition: opacity 1.4s ease; }
   #rainLayer { position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 1.2s ease; }
@@ -590,6 +603,8 @@
   #searchRes .sr-top button { display: inline-block; width: 19%; margin: 0 1.25% 1cqw 0; vertical-align: top; }
   #searchRes .sr-top button:nth-child(5n) { margin-right: 0; }
   #searchRes .sr-top svg { display: block; margin: 0 auto .8cqw; }
+  #searchRes .sr-top button { overflow: hidden; }
+  #searchRes .sr-top button span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .qs-grid { display: block; font-size: 0; }
   .qs-t { display: inline-block; width: 32%; margin: 0 2% 1.3cqw 0; vertical-align: top; text-align: center; }
   .qs-t:nth-child(3n) { margin-right: 0; }
@@ -696,7 +711,19 @@
     #stage.dived .ex-grid.list .ex-item svg { width: 2.2cqw; height: 2.2cqw; }
     #stage.dived #panelStart { width: 41cqw; bottom: calc(5.7cqh + 1cqw); padding: 1cqw 1.8cqw; }
     #stage.dived #panelSearch { width: 38cqw; bottom: calc(5.7cqh + 1cqw); }
-    #stage.dived #panelWidgets { width: 42cqw; bottom: 5.7cqh; }
+    #stage.dived #searchIn { font-size: 1.5cqw; padding: 1.4cqw 2.6cqw; }
+    #stage.dived #panelWidgets { width: 42cqw; bottom: 5.7cqh; overflow-y: auto; padding-bottom: 4.5cqw; }
+    #stage.dived .wg-photo { min-height: 24cqh; }
+    #stage.dived .wg-cal .big-date { font-size: 4.6cqw; }
+    #stage.dived .wg-wx .big { font-size: 4.6cqw; }
+    #stage.dived .wg-wx .temp { font-size: 3.6cqw; }
+    #stage.dived #tbClock { line-height: 1.12; padding: .5cqh 1cqw; }
+    #stage.dived #tbClock .ct { font-size: 2.1cqh; }
+    #stage.dived #tbClock .cd { font-size: 1.8cqh; }
+    #stage.dived #tbWx { padding: .5cqh 1cqw; }
+    #stage.dived #tbWx .wx-ic { font-size: 3.6cqh; }
+    #stage.dived #tbWx .wx-tx b { font-size: 2cqh; }
+    #stage.dived #tbWx .wx-tx i { font-size: 1.7cqh; }
     #stage.dived #panelQS { width: 27cqw; bottom: calc(5.7cqh + 1cqw); padding: 1.2cqw 1.4cqw; }
     #stage.dived .qs-grid { gap: .8cqw; }
     #stage.dived .qs-t { font-size: .98cqw; padding: .6cqw .3cqw; gap: .5cqw; }
@@ -793,7 +820,7 @@
     <div class="kbglow" id="kbGlow"></div>
     <div class="kbkeys" id="kbKeys"></div>
     <div id="rainLayer"><div id="rainFlash"></div></div>
-    <button id="roomTap" aria-label="Ganti suasana"></button>
+    <button id="roomTap" aria-label="Ganti suasana">◐ Ganti suasana</button>
     <button id="lampBtn" aria-label="Lampu meja"></button>
     <div id="diveShade"></div>
     <div class="glass" id="glass">
@@ -913,6 +940,13 @@
     renderWidgets();
   }
   $('lampBtn').addEventListener('click', function () { lampOn = !lampOn; applyRoom(); });
+  /* Tombol "Ganti suasana" (audit 6 Des 2026): pil terlihat di ruangan, mengkliknya
+     menggilir fase lewat override __setPhase yang sama (10 menit), lalu jam perangkat
+     mengambil alih lagi. Mengetuk gambar ruangan di luar tombol tetap tidak mengubah apa pun. */
+  $('roomTap').addEventListener('click', function () {
+    var order = ['subuh', 'siang', 'senja', 'malam'];
+    window.__setPhase(order[(order.indexOf(phase) + 1) % order.length]);
+  });
   var phaseOverrideUntil = 0;
   setInterval(function () {
     if (Date.now() < phaseOverrideUntil) return;
@@ -937,20 +971,44 @@
   }
   window.__setWx = function (cond) { WX.cond = cond; WX.temp = 27; WX.city = 'Lokasimu'; WX.isDay = (phase === 'siang' || phase === 'subuh') ? 1 : 0; applyWx(); };
   function fetchWx() {
-    function done(lat, lon, city) {
+    function applyResult(cond, temp, isDay, city) {
+      WX.cond = cond; WX.temp = temp; WX.isDay = isDay; WX.city = city || '';
+      applyWx();
+      if (!window.__wxToasted) { window.__wxToasted = true; toast('Cuaca di ' + (WX.city || 'lokasimu'), WX_LABEL[WX.cond] + ' \u2022 ' + Math.round(WX.temp) + '\u00b0C sekarang. Ruangan menyesuaikan cahayanya.'); }
+    }
+    function getWttr(city) {
+      fetch('https://wttr.in/' + encodeURIComponent(city || 'Jakarta') + '?format=j1')
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var cc = j && j.current_condition && j.current_condition[0];
+          if (!cc || typeof cc.weatherCode === 'undefined' || typeof cc.temp_C === 'undefined') throw new Error('wttr-bad');
+          var code = parseInt(cc.weatherCode, 10);
+          var cond = code === 113 ? 'clear'
+            : [116, 119, 122, 143, 248, 260].indexOf(code) >= 0 ? 'cloudy'
+            : [200, 386, 389, 392].indexOf(code) >= 0 ? 'storm'
+            : [227, 230, 320, 323, 326, 329, 332, 335, 338, 350, 362, 365, 368, 371, 374, 377].indexOf(code) >= 0 ? 'snow' : 'rain';
+          applyResult(cond, parseFloat(cc.temp_C), (phase === 'siang' || phase === 'subuh') ? 1 : 0, city);
+        })
+        .catch(function () { if (city !== 'Jakarta') getWx(-6.2088, 106.8456, 'Jakarta', true); });
+    }
+    function getWx(lat, lon, city, isFallback) {
       fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code,is_day')
         .then(function (r) { return r.json(); })
         .then(function (j) {
+          if (!j || !j.current || typeof j.current.weather_code !== 'number' || typeof j.current.temperature_2m !== 'number') throw new Error('wx-bad');
           var c = j.current.weather_code;
-          WX.cond = (c === 0) ? 'clear' : (c <= 3 || c === 45 || c === 48) ? 'cloudy' : (c >= 95) ? 'storm' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : 'rain';
-          WX.temp = j.current.temperature_2m; WX.isDay = j.current.is_day; WX.city = city || '';
-          applyWx();
-          if (!window.__wxToasted) { window.__wxToasted = true; toast('Cuaca di ' + (WX.city || 'lokasimu'), WX_LABEL[WX.cond] + ' \u2022 ' + Math.round(WX.temp) + '\u00b0C sekarang. Ruangan menyesuaikan cahayanya.'); }
-        }).catch(function () {});
+          var cond = (c === 0) ? 'clear' : (c <= 3 || c === 45 || c === 48) ? 'cloudy' : (c >= 95) ? 'storm' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : 'rain';
+          applyResult(cond, j.current.temperature_2m, j.current.is_day, city);
+        })
+        .catch(function () { getWttr(isFallback ? 'Jakarta' : (city || 'Jakarta')); });
     }
-    fetch('https://ipapi.co/json/').then(function (r) { return r.json(); })
-      .then(function (j) { done(j.latitude, j.longitude, j.city); })
-      .catch(function () { done(-6.2088, 106.8456, 'Jakarta'); });
+    fetch('https://ipapi.co/json/')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && typeof j.latitude === 'number' && typeof j.longitude === 'number' && isFinite(j.latitude) && isFinite(j.longitude)) getWx(j.latitude, j.longitude, j.city, false);
+        else getWx(-6.2088, 106.8456, 'Jakarta', true);
+      })
+      .catch(function () { getWx(-6.2088, 106.8456, 'Jakarta', true); });
   }
 
   /* ================= Ikon SVG ================= */
@@ -1061,7 +1119,7 @@
     if (glass.getBoundingClientRect().width < 600) { w.el.classList.remove('snap-l', 'snap-r'); w.el.classList.add('max'); }
     w.el.classList.add('opening'); setTimeout(function () { w.el.classList.remove('opening'); }, 210);
     ensureTbBtn(id);
-    if (id === 'copilot') { setTimeout(function () { var l = document.getElementById('copLog'); if (l) l.scrollTop = l.scrollHeight; }, 480); }
+    if (id === 'copilot') { setTimeout(function () { var l = document.getElementById('copLog'); if (l) l.scrollTop = 0; }, 480); }
     document.querySelectorAll('.tb-btn[data-app]').forEach(function (b) { if (b.dataset.app === id) b.classList.add('run'); });
   }
   function closeWin(id) {
@@ -1120,7 +1178,24 @@
   function svgFoto() { return '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="#7c5cd6"/><circle cx="9" cy="10" r="1.8" fill="#ffd76a"/><path d="M4.5 18l5-5 3.5 3.5L16 13l3.5 4.5v.5h-15z" fill="#fff" opacity=".92"/></svg>'; }
   function svgVid() { return '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="#c42b1c"/><path d="M10.2 9.3v5.4l4.8-2.7z" fill="#fff"/></svg>'; }
   var BM = 'https://carllab.web.id/brand-media/';
-  var IMG_FOLDERS = [];
+  var IMG_FOLDERS = [
+    { id: 'momirel', n: 'MomiRel', tag: 'Klien asli', items: [
+      { n: 'MomiRel Lockup.jpeg', u: BM + 'momirel-lockup.jpeg', th: BM + 'momirel-lockup.jpeg' },
+      { n: 'MomiRel Segel Burgundy.jpeg', u: BM + 'momirel-seal.jpeg', th: BM + 'momirel-seal.jpeg' },
+      { n: 'MomiRel Stiker.jpeg', u: BM + 'momirel-sticker.jpeg', th: BM + 'momirel-sticker.jpeg' }
+    ] },
+    { id: 'gigit', n: 'GIGIT!', tag: 'Demo', items: [
+      { n: 'GIGIT! Logo.jpeg', u: BM + 'thumb-gigit.jpeg', th: BM + 'thumb-gigit.jpeg' }
+    ] },
+    { id: 'vesper', n: 'VESPER', tag: 'Demo', items: [
+      { n: 'VESPER Logo Utama.jpg', u: BM + 'vesper-primary.jpg', th: BM + 'thumb-vesper.jpeg' },
+      { n: 'VESPER Segel.jpg', u: BM + 'vesper-seal.jpg', th: BM + 'vesper-seal.jpg' }
+    ] },
+    { id: 'halden', n: 'HALDEN', tag: 'Demo', items: [
+      { n: 'HALDEN Logo Utama.jpg', u: BM + 'halden-primary.jpg', th: BM + 'thumb-halden.jpeg' },
+      { n: 'HALDEN Segel.jpg', u: BM + 'halden-seal.jpg', th: BM + 'halden-seal.jpg' }
+    ] }
+  ];
   var VID_ITEMS = [
     { n: '212 Weekends.mp4', u: 'https://carllab.web.id/videos/212-weekends.mp4', th: BM + 'thumb-212-weekends.jpg' },
     { n: 'Brain Cells.mp4', u: 'https://carllab.web.id/videos/brain-cells.mp4', th: BM + 'thumb-brain-cells.jpg' },
@@ -1135,14 +1210,25 @@
     var it = fol.items[FOTO.i]; if (!it) return;
     fotoWin.querySelector('.wt').textContent = it.n;
     fotoWin.querySelector('.win-body').innerHTML = '<div class="foto-wrap"><div class="foto-stage"><img src="' + it.u + '" alt="' + it.n + '"></div>' +
-      '<div class="foto-bar"><button class="foto-nav" id="fotoPrev" aria-label="Sebelumnya">‹</button>' +
+      '<div class="foto-bar"><button class="foto-nav foto-gal" id="fotoGal" aria-label="Kembali ke galeri">‹ Galeri</button><button class="foto-nav" id="fotoPrev" aria-label="Sebelumnya">‹</button>' +
       '<div class="fb-t"><b>' + it.n + '</b><i>' + fol.n + ' · ' + (FOTO.i + 1) + ' dari ' + fol.items.length + '</i></div>' +
       '<span class="foto-tag' + (fol.tag === 'Demo' ? ' demo' : '') + '">' + fol.tag + '</span>' +
       '<button class="foto-nav" id="fotoNext" aria-label="Berikutnya">›</button></div></div>';
+    fotoWin.querySelector('#fotoGal').addEventListener('click', function () { renderFotoGallery(); });
     fotoWin.querySelector('#fotoPrev').addEventListener('click', function () { FOTO.i = (FOTO.i - 1 + fol.items.length) % fol.items.length; renderFoto(); });
     fotoWin.querySelector('#fotoNext').addEventListener('click', function () { FOTO.i = (FOTO.i + 1) % fol.items.length; renderFoto(); });
   }
   function openFoto(fid, i) { FOTO.fid = fid; FOTO.i = i || 0; renderFoto(); openWin('foto'); }
+  function renderFotoGallery() {
+    FOTO.fid = null;
+    fotoWin.querySelector('.wt').textContent = 'Foto';
+    var all = [];
+    IMG_FOLDERS.forEach(function (f) { f.items.forEach(function (it, ix) { all.push({ f: f, it: it, ix: ix }); }); });
+    fotoWin.querySelector('.win-body').innerHTML = '<div class="foto-gal-wrap"><div class="ex-grid">' + all.map(function (x) {
+      return '<button class="ex-item" data-gal="' + x.f.id + ':' + x.ix + '"><span class="ex-thumbw"><img class="ex-thumb" src="' + (x.it.th || x.it.u) + '" alt=""></span><span>' + x.it.n + '</span><span class="ex-sub">' + x.f.n + ' · ' + x.f.tag + '</span></button>';
+    }).join('') + '</div></div>';
+    fotoWin.querySelectorAll('[data-gal]').forEach(function (b) { b.addEventListener('click', function () { var pr = b.dataset.gal.split(':'); openFoto(pr[0], +pr[1]); }); });
+  }
   var vidWin = makeWin('video', 'Video');
   function openVideo(i) {
     var it = VID_ITEMS[i]; if (!it) return;
@@ -1280,7 +1366,7 @@
     } else if (imgFolder) {
       count = imgFolder.items.length;
       main = '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + imgFolder.items.map(function (it, ix) {
-        return '<button class="ex-item" data-img="' + imgFolder.id + ':' + ix + '">' + svgFoto() + '<span>' + it.n + '</span><span class="ex-sub">' + imgFolder.tag + '</span></button>';
+        return '<button class="ex-item" data-img="' + imgFolder.id + ':' + ix + '">' + (it.th ? '<span class="ex-thumbw"><img class="ex-thumb" src="' + it.th + '" alt=""></span>' : svgFoto()) + '<span>' + it.n + '</span><span class="ex-sub">' + imgFolder.tag + '</span></button>';
       }).join('') + '</div>';
     } else if (exCur === 'Video') {
       count = VID_ITEMS.length;
@@ -1666,11 +1752,7 @@
     box.querySelectorAll('.yt-card').forEach(function (c) { c.addEventListener('click', function () { ytPlay(body, site, ytHistory[+c.dataset.i]); }); });
   }
   var YT_SOURCES = [
-    { api: 'https://api.piped.private.coffee', kind: 'piped' },
-    { api: 'https://yewtu.be/api/v1', kind: 'inv' },
-    { api: 'https://invidious.materialio.us/api/v1', kind: 'inv' },
-    { api: 'https://pipedapi.kavin.rocks', kind: 'piped' },
-    { api: 'https://invidious.privacyredirect.com/api/v1', kind: 'inv' }
+    { api: 'https://api.piped.private.coffee', kind: 'piped' }
   ];
   function ytNormPiped(data, q) {
     var items = (q ? (data.items || []) : data) || [];
@@ -1759,7 +1841,7 @@
     var subbed = !!ytSubs[v.uploaderName];
     body.innerHTML = '<div class="edge-wrap">' + edgeTabsHtml() + edgeBarHtml(site.disp) +
       '<div class="yt-wrap"><div class="yt-play"><button class="yt-back" id="ytBack">← Kembali</button>' +
-      '<div class="yt-frame-wrap"><iframe class="yt-frame" id="ytFrame" src="https://inv.nadeko.net/embed/' + id + '" title="' + ytEsc(v.title || 'Video') + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' +
+      '<div class="yt-frame-wrap"><iframe class="yt-frame" id="ytFrame" src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + ytEsc(v.title || 'Video') + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' +
       '<div class="yt-pt">' + ytEsc(v.title || '') + '</div>' +
       '<div class="yt-chanrow"><span class="yt-av" style="background:' + ytAvColor(v.uploaderName) + '">' + ytEsc((v.uploaderName || '?').charAt(0).toUpperCase()) + '</span><span class="yt-txt"><span class="yt-t" style="font-size:2.08cqw">' + ytEsc(v.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(v)) + '</span></span><button class="yt-sub' + (subbed ? ' on' : '') + '" id="ytSub">' + (subbed ? 'Sudah disubscribe' : 'Subscribe') + '</button></div>' +
       '<div class="yt-acts"><button class="yt-act" id="ytLike">👍 Suka</button><button class="yt-act" id="ytDis">👎</button><button class="yt-act" id="ytShare">↗ Bagikan</button><button class="yt-act" id="ytSave">🔖 Simpan</button><button class="yt-act" id="ytDl">⬇ Unduh</button><button class="yt-act" id="ytAlt">Server cadangan</button><button class="yt-act" id="ytOpen">Buka di YouTube</button></div>' +
@@ -1770,7 +1852,7 @@
       '</div></div></div>';
     wireEdgeBar();
     body.querySelector('#ytBack').addEventListener('click', function () { renderYT(body, site); wireEdgeBar(); });
-    body.querySelector('#ytAlt').addEventListener('click', function () { body.querySelector('#ytFrame').src = 'https://piped.video/watch?v=' + id; });
+    body.querySelector('#ytAlt').addEventListener('click', function () { body.querySelector('#ytFrame').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0'; });
     body.querySelector('#ytOpen').addEventListener('click', function () { window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); });
     var sb = body.querySelector('#ytSub');
     sb.addEventListener('click', function () { ytSubs[v.uploaderName] = !ytSubs[v.uploaderName]; sb.classList.toggle('on', ytSubs[v.uploaderName]); sb.textContent = ytSubs[v.uploaderName] ? 'Sudah disubscribe' : 'Subscribe'; });
@@ -1965,7 +2047,7 @@
     function leadSay(txt) { HIST.push({ role: 'assistant', content: txt }); add(txt, false); }
     function leadStart() {
       LEAD = { step: 'service' };
-      leadSay('Siap, kucatatkan buat kamu. Kamu mau pesan jasa apa? Ketik salah satu: Website, Brand & Logo, Video Editing, Lead System, atau Browser Game. Ketik "batal" kapan pun buat berhenti.');
+      leadSay('Siap, kucatatkan buat kamu. Kamu mau pesan jasa apa? Ketik salah satu: Website, Brand & Logo, Video Editing, atau Lead System. Ketik "batal" kapan pun buat berhenti.');
     }
     function leadStartPreset(service, notes) {
       LEAD = { step: 'name', service: service, notes: notes || '' };
@@ -2017,7 +2099,6 @@
       if (/logo|brand|merek/.test(s)) return 'Brand & Logo';
       if (/video|edit|reels|konten/.test(s)) return 'Video Editing';
       if (/lead|pelanggan|crm|order/.test(s)) return 'Lead System';
-      if (/game|permainan/.test(s)) return 'Browser Game';
       return null;
     }
     function leadSummary() {
@@ -2064,7 +2145,7 @@
         if (/^(batal|batalkan|cancel|stop|gak jadi|nggak jadi)\b/.test(s)) { LEAD = null; leadSay('Siap, pencatatan dibatalkan. Mau dibantu yang lain?'); return true; }
         if (LEAD.step === 'service') {
           var svc = leadMapService(s);
-          if (!svc) { leadSay('Pilih salah satu ya: Website, Brand & Logo, Video Editing, Lead System, atau Browser Game.'); return true; }
+          if (!svc) { leadSay('Pilih salah satu ya: Website, Brand & Logo, Video Editing, atau Lead System.'); return true; }
           LEAD.service = svc; LEAD.step = 'name';
           leadSay('Pilihan bagus — ' + svc + '. Nama kamu siapa?'); return true;
         }
@@ -2239,6 +2320,7 @@
   function openApp(id) {
     closePanels();
     if (id === 'bin') { exCur = 'bin'; renderExplorer(); openWin('explorer'); return; }
+    if (id === 'foto') { renderFotoGallery(); openWin('foto'); return; }
     openWin(id);
   }
   var dicons = $('dicons');
@@ -2497,7 +2579,14 @@
   /* Pencarian */
   var SEARCH_ITEMS = APPS.map(function (a) { return { n: a.n, ic: a.ic, app: a.id }; })
     .concat(FOLDERS.map(function (f) { return { n: f, ic: svgFolder, f: f }; }))
-    .concat(DOC_FILES.map(function (f) { return { n: f.n, ic: f.ic, doc: f.id }; }));
+    .concat(DOC_FILES.map(function (f) { return { n: f.n, ic: f.ic, doc: f.id, kw: f.id === 'pagisore' ? 'undangan digital invitation pernikahan wedding' : '' }; }))
+    .concat(DOC_FOLDERS.map(function (f) { return { n: f.n, ic: svgFolder, docf: f.id, kw: f.id === 'website' ? 'website web situs toko online landing page company profile' : 'undangan digital invitation pernikahan wedding nikah' }; }))
+    .concat(IMG_FOLDERS.reduce(function (acc, f) {
+      acc.push({ n: f.n, ic: svgFoto, imgf: f.id, kw: 'logo brand merek desain identitas visual ' + f.n.toLowerCase() });
+      f.items.forEach(function (it, ix) { acc.push({ n: it.n, ic: svgFoto, img: f.id, imgIx: ix, kw: 'logo brand merek desain ' + f.n.toLowerCase() }); });
+      return acc;
+    }, []))
+    .concat(VID_ITEMS.map(function (v, ix) { return { n: v.n, ic: svgVid, vid: ix, kw: 'video editing edit reels mp4' }; }));
   function renderSearch(q) {
     q = (q || '').trim();
     if (!q) {
@@ -2510,12 +2599,19 @@
       $('searchRes').querySelectorAll('[data-f]').forEach(function (b) { b.addEventListener('click', function () { exCur = b.dataset.f; renderExplorer(); openApp('explorer'); }); });
       return;
     }
-    var res = SEARCH_ITEMS.filter(function (i) { return i.n.toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+    var ql = q.toLowerCase();
+    var res = SEARCH_ITEMS.filter(function (i) { return i.n.toLowerCase().indexOf(ql) >= 0 || (i.kw && i.kw.indexOf(ql) >= 0); });
     $('searchRes').innerHTML = res.length ? res.map(function (i) { return '<button data-ix="' + SEARCH_ITEMS.indexOf(i) + '">' + i.ic() + '<span>' + i.n + '</span></button>'; }).join('') : '<div style="padding:2cqw;font-size:2cqw;color:#777">Tidak ada hasil untuk "' + q + '"</div>';
     $('searchRes').querySelectorAll('[data-ix]').forEach(function (b) {
       b.addEventListener('click', function () {
         var i = SEARCH_ITEMS[+b.dataset.ix];
-        if (i.app) openApp(i.app); else if (i.doc) openDocFile(i.doc); else { exCur = i.f; renderExplorer(); openApp('explorer'); }
+        if (i.app) openApp(i.app);
+        else if (i.doc) openDocFile(i.doc);
+        else if (i.docf) { exCur = 'doc-' + i.docf; renderExplorer(); openApp('explorer'); }
+        else if (i.imgf) { exCur = 'img-' + i.imgf; renderExplorer(); openApp('explorer'); }
+        else if (i.img) openFoto(i.img, i.imgIx || 0);
+        else if (typeof i.vid === 'number') openVideo(i.vid);
+        else { exCur = i.f; renderExplorer(); openApp('explorer'); }
       });
     });
   }
