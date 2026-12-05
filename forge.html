@@ -580,6 +580,7 @@
   }
   .total-row span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .total-row b{font-family:var(--serif);font-weight:400;font-size:23px}
+  .total-row[hidden]{display:none}
   .total-row.mini-row{margin-bottom:7px}
   .total-row.mini-row span{font-size:11px;letter-spacing:.12em}
   .total-row.mini-row b{font-size:16px}
@@ -2062,11 +2063,11 @@ function renderCart(){
     var hasDisc = disc.amount > 0 && cart.length > 0;
     subRow.hidden = !hasDisc;
     discRow.hidden = !hasDisc;
+    $("#cart-subtotal").textContent = fmt(subtotal);
+    $("#cart-discount").textContent = "\u2212" + fmt(disc.amount);
     if (hasDisc){
-      $("#cart-subtotal").textContent = fmt(subtotal);
       var lbl = $("#discount-label");
-      if (lbl) lbl.textContent = disc.count > 1 ? ("Diskon Satu Set ×" + disc.count) : "Diskon Satu Set";
-      $("#cart-discount").textContent = "−" + fmt(disc.amount);
+      if (lbl) lbl.textContent = disc.count > 1 ? ("Diskon Satu Set \u00d7" + disc.count) : "Diskon Satu Set";
     }
   }
   $("#cart-total").textContent = fmt(payable);
