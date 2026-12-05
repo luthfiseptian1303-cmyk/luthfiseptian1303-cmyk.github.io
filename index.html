@@ -91,7 +91,7 @@
   .ex-side::-webkit-scrollbar-track { background: rgba(0,0,0,.05); }
   .ex-side button { text-align: left; border: 0; background: transparent; padding: 1.6cqw 2.1cqw; border-radius: 1.1cqw; font-size: 1.96cqw; cursor: pointer; color: #222; }
   .ex-side button.on { background: #d5e8f8; font-weight: 600; }
-  .ex-main { position: absolute; left: 29cqw; right: 0; top: 0; bottom: 0; padding: 2.8cqw; overflow: auto; }
+  .ex-main { position: absolute; left: 29cqw; right: 0; top: 0; bottom: 0; padding: 2.8cqw; overflow-y: auto; overflow-x: hidden; }
   .ex-crumb { font-size: 1.88cqw; color: #666; margin-bottom: 2.2cqw; }
   .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16.5cqw, 1fr)); gap: 2.2cqw; }
   .ex-item { display: flex; flex-direction: column; align-items: center; gap: 1.1cqw; padding: 1.8cqw 1cqw; border-radius: 1.3cqw; cursor: pointer; border: 0; background: transparent; }
@@ -100,7 +100,7 @@
   .ex-item span { font-size: 1.8cqw; color: #222; text-align: center; }
   .ex-empty { color: #777; font-size: 2.08cqw; padding: 5.5cqw 2cqw; text-align: center; }
   .ex-item .ex-sub { font-size: 1.5cqw; color: #8a8f98; margin-top: .15cqw; }
-  .ex-thumbw { position: relative; display: block; width: 11.5cqw; }
+  .ex-thumbw { position: relative; display: block; width: min(11.5cqw, 100%); margin: 0 auto; }
   .ex-thumb { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 1cqw; box-shadow: 0 .2cqw .8cqw rgba(0,0,0,.18); }
   .ex-play { position: absolute; right: .6cqw; bottom: .6cqw; width: 2.8cqw; height: 2.8cqw; border-radius: 50%; background: rgba(10,10,10,.55); display: flex; align-items: center; justify-content: center; }
   .ex-play svg { width: 1.7cqw; height: 1.7cqw; }
@@ -120,7 +120,10 @@
   .foto-gal-wrap::-webkit-scrollbar { width: 1.7cqw; }
   .foto-gal-wrap::-webkit-scrollbar-thumb { background: rgba(255,255,255,.32); border-radius: 1cqw; }
   .foto-gal-wrap .ex-item { color: #eee; }
-  .foto-gal-wrap .ex-item .ex-sub { color: #9a9a9a; }
+  .foto-gal-wrap .ex-item span { color: #f4f4f4; position: relative; z-index: 1; }
+  .foto-gal-wrap .ex-item .ex-sub { color: #d2d2d2; }
+  .foto-gal-wrap .ex-item:hover { background: rgba(255,255,255,.10); }
+  .foto-gal-wrap .ex-item .ex-thumbw { margin-bottom: 1cqw; }
   .vid-wrap { display: flex; flex-direction: column; height: 100%; background: #000; color: #eee; }
   .vid-stage { position: relative; flex: 1; min-height: 0; }
   .vid-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
@@ -409,7 +412,7 @@
   #pwMenu button:hover { background: rgba(0,0,0,.06); }
   #panelSearch { left: 50%; transform: translateX(-50%); bottom: calc(min(7.9cqw, 9cqh) + 1.4cqw); width: 78cqw; padding: 3cqw 3.4cqw; max-height: calc(100cqh - 11cqw); overflow-y: auto; }
   #searchIn { width: 100%; border: 1px solid #bbb; border-radius: 4cqw; padding: 2cqw 3.4cqw; font-size: 2.08cqw; outline: none; }
-  #searchRes { margin-top: 2.4cqw; display: flex; flex-direction: column; max-height: 52cqw; overflow: auto; }
+  #searchRes { margin-top: 2.4cqw; display: flex; flex-direction: column; }
   #searchRes button { display: flex; align-items: center; gap: 2.4cqw; border: 0; background: transparent; padding: 1.5cqw 2cqw; border-radius: 1.1cqw; cursor: pointer; font-size: 1.96cqw; color: #222; text-align: left; }
   #searchRes button:hover { background: rgba(0,0,0,.06); }
   #searchRes svg { width: 5.4cqw; height: 5.4cqw; }
@@ -423,7 +426,7 @@
   .wg-photo { min-height: 27cqw; background-size: cover; background-position: center; display: flex; align-items: flex-end; border: 0; }
   .wg-photo span { background: rgba(10,12,18,.68); color: #fff; padding: 1.3cqw 2.4cqw; border-radius: 1.2cqw; font-size: 1.88cqw; }
   .wg-cal .big-date { font-size: 6.12cqw; font-weight: 700; line-height: 1.05; }
-  .wg-cal .cal-sub { font-size: 1.92cqw; color: #555; }
+  .wg-cal .cal-sub { font-size: 1.92cqw; color: #555; line-height: 1.45; margin-top: .6cqw; }
   .wg-card { background: #fff; border: 1px solid #e3e3e3; border-radius: 1.8cqw; padding: 2.4cqw; margin-bottom: 2cqw; }
   .wg-card h4 { margin: 0 0 1.2cqw; font-size: 2.46cqw; }
   .wg-card p { margin: 0; font-size: 1.96cqw; color: #555; line-height: 1.5; }
@@ -542,7 +545,8 @@
   @container (max-width: 620px) {
     #tbTray .batt-tx { display: none; }
   }
-  #roomTap { position: absolute; left: 2.4%; top: 3.4%; z-index: 8; pointer-events: auto; display: inline-flex; align-items: center; gap: .45em; background: rgba(16,16,22,.55); color: #fff; border: 1px solid rgba(255,255,255,.38); border-radius: 999px; margin: 0; padding: .5em 1.05em; font: 500 clamp(11px, 1.3vw, 15px)/1.2 system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  /* roomTap kini anak langsung #stage (jangkar viewport), BUKAN anak #world: #world lebih tinggi dari viewport pada layar lebar (cover-fit, top negatif) sehingga tombol berbasis % dari #world jatuh di pita terpotong di atas layar (audit R2 6 Des 2026). */
+  #roomTap { position: absolute; left: 14px; top: 14px; z-index: 60; pointer-events: auto; display: inline-flex; align-items: center; gap: .45em; background: rgba(16,16,22,.55); color: #fff; border: 1px solid rgba(255,255,255,.38); border-radius: 999px; margin: 0; padding: .5em 1.05em; font: 500 clamp(11px, 1.3vw, 15px)/1.2 system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   #roomTap:hover { background: rgba(16,16,22,.82); }
   #stage.dived #roomTap { display: none; }
   #motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; opacity: 0; transition: opacity 1.4s ease; }
@@ -603,8 +607,8 @@
   #searchRes .sr-top button { display: inline-block; width: 19%; margin: 0 1.25% 1cqw 0; vertical-align: top; }
   #searchRes .sr-top button:nth-child(5n) { margin-right: 0; }
   #searchRes .sr-top svg { display: block; margin: 0 auto .8cqw; }
-  #searchRes .sr-top button { overflow: hidden; }
-  #searchRes .sr-top button span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #searchRes .sr-top button { overflow: visible; }
+  #searchRes .sr-top button span { display: block; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; min-height: 2.6em; }
   .qs-grid { display: block; font-size: 0; }
   .qs-t { display: inline-block; width: 32%; margin: 0 2% 1.3cqw 0; vertical-align: top; text-align: center; }
   .qs-t:nth-child(3n) { margin-right: 0; }
@@ -799,6 +803,15 @@
     #stage.dived .foto-nav { width: 2.6cqw; height: 2.6cqw; }
     #stage.dived .dl-panel { width: 26cqw; }
   }
+
+  /* === fix audit putaran 2 (6 Des 2026): Explorer + panel pencarian saat masuk monitor ===
+     Jendela dived hanya 62cqw: sidebar Explorer 29cqw menyisakan area utama terlalu sempit
+     sehingga thumbnail 11.5cqw meluber dari tile 31% (bertumpuk + scroll horizontal).
+     Sidebar dirampingkan khusus dived; panel pencarian dived dilebarkan agar label aplikasi muat. */
+  #stage.dived .ex-side { width: 16.5cqw; padding: 1.6cqw 1cqw 2.6cqw; }
+  #stage.dived .ex-side button { font-size: 1.5cqw; padding: 1.1cqw 1.2cqw; }
+  #stage.dived .ex-main { left: 19.5cqw; }
+  #stage.dived #panelSearch { width: 46cqw; }
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -820,7 +833,6 @@
     <div class="kbglow" id="kbGlow"></div>
     <div class="kbkeys" id="kbKeys"></div>
     <div id="rainLayer"><div id="rainFlash"></div></div>
-    <button id="roomTap" aria-label="Ganti suasana">◐ Ganti suasana</button>
     <button id="lampBtn" aria-label="Lampu meja"></button>
     <div id="diveShade"></div>
     <div class="glass" id="glass">
@@ -867,6 +879,7 @@
       <div id="bootBlack"></div>
     </div>
   </div>
+  <button id="roomTap" aria-label="Ganti suasana">◐ Ganti suasana</button>
 </div>
 <button id="backBtn">← Kembali ke ruangan</button>
 <script>
@@ -1039,7 +1052,7 @@
     winsEl.appendChild(w);
     wins[id] = { el: w, open: false };
     w.addEventListener('pointerdown', function () { focusWin(id); });
-    w.querySelector('[data-a="close"]').addEventListener('click', function (e) { e.stopPropagation(); closeWin(id); });
+    w.querySelector('[data-a="close"]').addEventListener('click', function (e) { e.stopPropagation(); if (w._onClose && w._onClose()) return; closeWin(id); });
     w.querySelector('[data-a="min"]').addEventListener('click', function (e) { e.stopPropagation(); w.classList.add('minning'); setTimeout(function () { w.classList.remove('minning'); w.classList.add('min'); }, 150); });
     w.querySelector('[data-a="max"]').addEventListener('click', function (e) {
       e.stopPropagation();
@@ -1229,6 +1242,8 @@
     }).join('') + '</div></div>';
     fotoWin.querySelectorAll('[data-gal]').forEach(function (b) { b.addEventListener('click', function () { var pr = b.dataset.gal.split(':'); openFoto(pr[0], +pr[1]); }); });
   }
+  /* Tombol tutup jendela Foto saat penampil terbuka = kembali ke galeri dulu (audit R2 6 Des 2026); aplikasi baru benar-benar tertutup bila tombol ditekan dari galeri. */
+  fotoWin._onClose = function () { if (FOTO.fid) { renderFotoGallery(); return true; } return false; };
   var vidWin = makeWin('video', 'Video');
   function openVideo(i) {
     var it = VID_ITEMS[i]; if (!it) return;
@@ -1361,7 +1376,8 @@
     } else if (exCur === 'Gambar') {
       count = IMG_FOLDERS.length;
       main = IMG_FOLDERS.length ? '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + IMG_FOLDERS.map(function (f) {
-        return '<button class="ex-item" data-fimg="' + f.id + '">' + svgFolder() + '<span>' + f.n + '</span></button>';
+        var fth = f.items && f.items.length ? (f.items[0].th || f.items[0].u) : '';
+        return '<button class="ex-item" data-fimg="' + f.id + '">' + (fth ? '<span class="ex-thumbw"><img class="ex-thumb" src="' + fth + '" alt=""></span>' : svgFolder()) + '<span>' + f.n + '</span>' + (f.tag ? '<span class="ex-sub">' + f.tag + '</span>' : '') + '</button>';
       }).join('') + '</div>' : '<div class="ex-empty">Folder ini kosong.</div>';
     } else if (imgFolder) {
       count = imgFolder.items.length;
@@ -1625,8 +1641,10 @@
   var ytHistory = [], ytSubs = {};
   var YT_CHIPS = [{ n: 'Semua', q: '' }, { n: 'Musik', q: 'musik indonesia' }, { n: 'Game', q: 'game' }, { n: 'Berita', q: 'berita hari ini' }, { n: 'Olahraga', q: 'olahraga' }, { n: 'Film', q: 'film' }, { n: 'Komedi', q: 'komedi lucu' }, { n: 'Teknologi', q: 'teknologi' }, { n: 'Masakan', q: 'resep masakan' }, { n: 'Langsung', q: 'siaran langsung' }];
   function ytAvColor(name) { var h = 0; name = name || '?'; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360; return 'hsl(' + h + ',52%,42%)'; }
+  /* Thumbnail SELALU diturunkan dari ID video ke i.ytimg.com (diizinkan CSP); URL thumbnail dari API Piped/Invidious menunjuk domain proksi yang terblokir CSP sehingga kartunya gelap kosong (audit R2 6 Des 2026). */
+  function ytThumb(v) { return v && v.id ? 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg' : ((v && v.thumbnail) || ''); }
   function ytCardHtml(v, i) {
-    return '<div class="yt-card" data-i="' + i + '"><span class="yt-thumb"><img loading="lazy" src="' + ytEsc(v.thumbnail || '') + '" alt="">' + ytBadge(v) + '</span><span class="yt-meta"><span class="yt-av" style="background:' + ytAvColor(v.uploaderName) + '">' + ytEsc((v.uploaderName || '?').charAt(0).toUpperCase()) + '</span><span class="yt-txt"><span class="yt-t">' + ytEsc(v.title || '') + '</span><span class="yt-c">' + ytEsc(v.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(v)) + '</span></span></span></div>';
+    return '<div class="yt-card" data-i="' + i + '"><span class="yt-thumb"><img loading="lazy" src="' + ytThumb(v) + '" alt="">' + ytBadge(v) + '</span><span class="yt-meta"><span class="yt-av" style="background:' + ytAvColor(v.uploaderName) + '">' + ytEsc((v.uploaderName || '?').charAt(0).toUpperCase()) + '</span><span class="yt-txt"><span class="yt-t">' + ytEsc(v.title || '') + '</span><span class="yt-c">' + ytEsc(v.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(v)) + '</span></span></span></div>';
   }
   function ytEsc(s) { return ('' + s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ytViews(n) { if (n == null || n < 0) return ''; if (n >= 1e9) return (n / 1e9).toFixed(1).replace('.', ',') + ' M'; if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.', ',') + ' jt'; if (n >= 1e3) return (n / 1e3).toFixed(1).replace('.', ',') + ' rb'; return '' + n; }
@@ -1757,15 +1775,14 @@
   function ytNormPiped(data, q) {
     var items = (q ? (data.items || []) : data) || [];
     return items.filter(function (v) { return v && v.url && v.url.indexOf('/watch?v=') === 0; }).map(function (v) {
-      return { id: v.url.split('v=')[1], title: v.title || '', thumbnail: v.thumbnail || '', uploaderName: v.uploaderName || '', duration: v.duration, live: !!v.isLive, views: v.views, uploadedDate: v.uploadedDate || '' };
+      var vid = v.url.split('v=')[1];
+      return { id: vid, title: v.title || '', thumbnail: 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg', uploaderName: v.uploaderName || '', duration: v.duration, live: !!v.isLive, views: v.views, uploadedDate: v.uploadedDate || '' };
     });
   }
   function ytNormInv(data) {
     var items = Array.isArray(data) ? data : (data.videos || []);
     return items.filter(function (v) { return v && v.videoId; }).map(function (v) {
-      var th = '';
-      if (v.videoThumbnails && v.videoThumbnails.length) { var m = v.videoThumbnails.filter(function (t) { return t.quality === 'medium'; })[0] || v.videoThumbnails[0]; th = m.url || ''; if (th.indexOf('//') === 0) th = 'https:' + th; }
-      return { id: v.videoId, title: v.title || '', thumbnail: th, uploaderName: v.author || '', duration: v.lengthSeconds, live: !!v.liveNow, views: v.viewCount, uploadedDate: v.publishedText || '' };
+      return { id: v.videoId, title: v.title || '', thumbnail: 'https://i.ytimg.com/vi/' + v.videoId + '/hqdefault.jpg', uploaderName: v.author || '', duration: v.lengthSeconds, live: !!v.liveNow, views: v.viewCount, uploadedDate: v.publishedText || '' };
     });
   }
   function ytFetch(body, site, q) {
@@ -1847,7 +1864,7 @@
       '<div class="yt-acts"><button class="yt-act" id="ytLike">👍 Suka</button><button class="yt-act" id="ytDis">👎</button><button class="yt-act" id="ytShare">↗ Bagikan</button><button class="yt-act" id="ytSave">🔖 Simpan</button><button class="yt-act" id="ytDl">⬇ Unduh</button><button class="yt-act" id="ytAlt">Server cadangan</button><button class="yt-act" id="ytOpen">Buka di YouTube</button></div>' +
       '<div class="yt-desc">' + ytEsc(ytMeta(v)) + '<br>Deskripsi lengkap & komentar ada di YouTube — ketuk "Buka di YouTube" buat melihatnya.</div>' +
       (others.length ? '<div class="yt-sec" style="margin-top:3.4cqw">Berikutnya</div><div>' + others.map(function (o) {
-        return '<button class="yt-next-it" data-id="' + o.id + '"><span class="yt-thumb nt-th"><img loading="lazy" src="' + ytEsc(o.thumbnail || '') + '" alt="">' + ytBadge(o) + '</span><span class="yt-txt"><span class="yt-t">' + ytEsc(o.title || '') + '</span><span class="yt-c">' + ytEsc(o.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(o)) + '</span></span></button>';
+        return '<button class="yt-next-it" data-id="' + o.id + '"><span class="yt-thumb nt-th"><img loading="lazy" src="' + ytThumb(o) + '" alt="">' + ytBadge(o) + '</span><span class="yt-txt"><span class="yt-t">' + ytEsc(o.title || '') + '</span><span class="yt-c">' + ytEsc(o.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(o)) + '</span></span></button>';
       }).join('') + '</div>' : '') +
       '</div></div></div>';
     wireEdgeBar();
@@ -2365,7 +2382,7 @@
   function togglePanel(id) {
     var el = $(id), was = el.classList.contains('open');
     closePanels();
-    if (!was) { el.classList.add('open'); if (id === 'panelStart') renderStart(); if (id === 'panelWidgets') renderWidgets(); if (id === 'panelNC') renderNotes(); if (id === 'panelTask') renderTaskView(); }
+    if (!was) { el.classList.add('open'); el.scrollTop = 0; if (id === 'panelStart') renderStart(); if (id === 'panelWidgets') { renderWidgets(); el.scrollTop = 0; } if (id === 'panelNC') renderNotes(); if (id === 'panelTask') renderTaskView(); }
   }
   function renderTaskView() {
     var p = $('panelTask');
@@ -2436,7 +2453,7 @@
     var roomCard = '<div class="wg-card"><h4>Ruangan: ' + phaseName + '</h4><p>Lampu meja ' + (lampOn ? 'menyala' : 'mati') + '. Cahaya ruangan mengikuti jam perangkatmu.</p></div>';
     var photoCard = curPhoto ? '<div class="wg-card wg-photo wg-span" style="background-image:url(' + curPhoto + ')"><span>Ruanganmu sekarang — ' + phaseName.toLowerCase() + ', lampu ' + (lampOn ? 'menyala' : 'mati') + '</span></div>' : '';
     var tipsCard = '<div class="wg-card wg-span"><h4>Coba di PC ini</h4><p>Ucapkan ke Copilot: "buka YouTube", "ganti wallpaper", atau "cuaca hari ini?". Klik lampu di ruangan buat menyalakan & mematikannya. Tekan lama tombol perbesar jendela buat pilihan tata letak.</p></div>';
-    p.innerHTML = '<div class="wg-head"><b>Widget</b><span class="wg-av">P</span></div><div class="wg-grid">' + wxCard + calCard + roomCard + photoCard + tipsCard + '</div>';
+    p.innerHTML = '<div class="wg-head"><b>Widget</b><span class="wg-av">P</span></div><div class="wg-grid">' + calCard + roomCard + wxCard + photoCard + tipsCard + '</div>';
   }
   var ncCleared = false;
   function buildNotifs() {
