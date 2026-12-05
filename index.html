@@ -2359,6 +2359,7 @@
       var lk = $('lockScr'); if (lk && lk.classList.contains('show')) return;
       if (wins['copilot'] && wins['copilot'].open) return;
       openApp('copilot');
+      setTimeout(function () { var l = document.getElementById('copLog'); if (l) l.scrollTop = 0; }, 700);
     }, 1500);
   }
   function enterDesktop() {
