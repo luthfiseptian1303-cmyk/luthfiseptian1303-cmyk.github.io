@@ -2427,7 +2427,6 @@
   function hideLock() { var lk = $('lockScr'); if (lk) lk.classList.remove('show'); }
   var copGreetTimer = null;
   function scheduleCopilotGreet() {
-    try { if (sessionStorage.getItem('clCopGreet')) return; sessionStorage.setItem('clCopGreet', '1'); } catch (e) {}
     if (copGreetTimer) clearTimeout(copGreetTimer);
     copGreetTimer = setTimeout(function () {
       copGreetTimer = null;
