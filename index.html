@@ -1076,16 +1076,16 @@
     return '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="#fff" stroke="#9aa3ad" stroke-width="1.1"/><path d="M14 3l4 4h-4z" fill="#d7dde3"/>' + sym + '</svg>';
   }
   var DOC_FILES = [
-    { id: 'lumera', n: 'LUMÉRA.html', sub: 'Demo', u: 'https://carllab.web.id/lumera.html', c: '#b98a2f', t: 'L', ic: function () { return svgHtmlFile('website'); } },
-    { id: 'forge', n: 'FORGE.html', sub: 'Demo', u: 'https://carllab.web.id/forge.html', c: '#17150f', t: 'F', ic: function () { return svgHtmlFile('website'); } },
-    { id: 'laras', n: 'LARAS.html', sub: 'Demo', u: 'https://carllab.web.id/laras.html', c: '#8a5a2b', t: 'L', ic: function () { return svgHtmlFile('website'); } },
-    { id: 'kala', n: 'KALA.html', sub: 'Demo', u: 'https://carllab.web.id/kala.html', c: '#1f2a33', t: 'K', ic: function () { return svgHtmlFile('website'); } },
-    { id: 'sekar', n: 'SEKAR.html', sub: 'Demo', u: 'https://carllab.web.id/sekar.html', c: '#a34a63', t: 'S', ic: function () { return svgHtmlFile('website'); } },
-    { id: 'pagisore', n: 'Pagi Sore.html', sub: 'Klien asli', u: 'https://carllab.web.id/pagi-sore.html', c: '#1C3C24', t: 'P', ic: function () { return svgHtmlFile('undangan'); } },
-    { id: 'senja', n: 'SENJA.html', sub: 'Demo', u: 'https://carllab.web.id/senja.html', c: '#B45A32', t: 'S', ic: function () { return svgHtmlFile('undangan'); } },
-    { id: 'vela', n: 'VELA.html', sub: 'Demo', u: 'https://carllab.web.id/vela.html', c: '#7A1F3D', t: 'V', ic: function () { return svgHtmlFile('undangan'); } },
-    { id: 'petal', n: 'PETAL.html', sub: 'Demo', u: 'https://carllab.web.id/petal.html', c: '#C98A9B', t: 'P', ic: function () { return svgHtmlFile('undangan'); } },
-    { id: 'laurel', n: 'LAUREL.html', sub: 'Demo', u: 'https://carllab.web.id/laurel.html', c: '#B3892E', t: 'L', ic: function () { return svgHtmlFile('undangan'); } }
+    { id: 'lumera', n: 'LUMÉRA.html', sub: 'Demo', u: 'https://carllab.web.id/lumera.html', c: '#b98a2f', t: 'L', ic: function () { return svgHtmlFile('website'); }, th: 'https://carllab.web.id/brand-media/thumb-web-lumera.jpg' },
+    { id: 'forge', n: 'FORGE.html', sub: 'Demo', u: 'https://carllab.web.id/forge.html', c: '#17150f', t: 'F', ic: function () { return svgHtmlFile('website'); }, th: 'https://carllab.web.id/brand-media/thumb-web-forge.jpg' },
+    { id: 'laras', n: 'LARAS.html', sub: 'Demo', u: 'https://carllab.web.id/laras.html', c: '#8a5a2b', t: 'L', ic: function () { return svgHtmlFile('website'); }, th: 'https://carllab.web.id/brand-media/thumb-web-laras.jpg' },
+    { id: 'kala', n: 'KALA.html', sub: 'Demo', u: 'https://carllab.web.id/kala.html', c: '#1f2a33', t: 'K', ic: function () { return svgHtmlFile('website'); }, th: 'https://carllab.web.id/brand-media/thumb-web-kala.jpg' },
+    { id: 'sekar', n: 'SEKAR.html', sub: 'Demo', u: 'https://carllab.web.id/sekar.html', c: '#a34a63', t: 'S', ic: function () { return svgHtmlFile('website'); }, th: 'https://carllab.web.id/brand-media/thumb-web-sekar.jpg' },
+    { id: 'pagisore', n: 'Pagi Sore.html', sub: 'Klien asli', u: 'https://carllab.web.id/pagi-sore.html', c: '#1C3C24', t: 'P', ic: function () { return svgHtmlFile('undangan'); }, th: 'https://carllab.web.id/brand-media/thumb-und-pagisore.jpg' },
+    { id: 'senja', n: 'SENJA.html', sub: 'Demo', u: 'https://carllab.web.id/senja.html', c: '#B45A32', t: 'S', ic: function () { return svgHtmlFile('undangan'); }, th: 'https://carllab.web.id/brand-media/thumb-und-senja.jpg' },
+    { id: 'vela', n: 'VELA.html', sub: 'Demo', u: 'https://carllab.web.id/vela.html', c: '#7A1F3D', t: 'V', ic: function () { return svgHtmlFile('undangan'); }, th: 'https://carllab.web.id/brand-media/thumb-und-vela.jpg' },
+    { id: 'petal', n: 'PETAL.html', sub: 'Demo', u: 'https://carllab.web.id/petal.html', c: '#C98A9B', t: 'P', ic: function () { return svgHtmlFile('undangan'); }, th: 'https://carllab.web.id/brand-media/thumb-und-petal.jpg' },
+    { id: 'laurel', n: 'LAUREL.html', sub: 'Demo', u: 'https://carllab.web.id/laurel.html', c: '#B3892E', t: 'L', ic: function () { return svgHtmlFile('undangan'); }, th: 'https://carllab.web.id/brand-media/thumb-und-laurel.jpg' }
   ];
   function rp(n) { return 'Rp' + ('' + n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   var DOC_FOLDERS = [
@@ -1252,7 +1252,7 @@
       var dfiles = (docFolder.files || (docFolder.file ? [docFolder.file] : [])).map(function (fid) { return DOC_FILES.filter(function (x) { return x.id === fid; })[0]; }).filter(Boolean);
       count = dfiles.length;
       main = dfiles.length ? '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + dfiles.map(function (dfile) {
-        return '<button class="ex-item" data-doc="' + dfile.id + '">' + dfile.ic() + '<span>' + dfile.n + '</span>' + (dfile.sub ? '<span class="ex-sub">' + dfile.sub + '</span>' : '') + '</button>';
+        return '<button class="ex-item" data-doc="' + dfile.id + '">' + (dfile.th ? '<span class="ex-thumbw"><img class="ex-thumb" src="' + dfile.th + '" alt=""></span>' : dfile.ic()) + '<span>' + dfile.n + '</span>' + (dfile.sub ? '<span class="ex-sub">' + dfile.sub + '</span>' : '') + '</button>';
       }).join('') + '</div>' : '<div class="ex-empty">Folder ini kosong.</div>';
     } else if (exCur === 'Gambar') {
       count = IMG_FOLDERS.length;
@@ -1267,7 +1267,7 @@
     } else if (exCur === 'Video') {
       count = VID_ITEMS.length;
       main = '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + VID_ITEMS.map(function (it, ix) {
-        return '<button class="ex-item" data-vid="' + ix + '">' + (it.th ? '<span class="ex-thumbw"><img class="ex-thumb" src="' + it.th + '" alt="" loading="lazy"><span class="ex-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span>' : svgVid()) + '<span>' + it.n + '</span></button>';
+        return '<button class="ex-item" data-vid="' + ix + '">' + (it.th ? '<span class="ex-thumbw"><img class="ex-thumb" src="' + it.th + '" alt=""><span class="ex-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span>' : svgVid()) + '<span>' + it.n + '</span></button>';
       }).join('') + '</div>';
     } else {
       main = '<div class="ex-empty">Folder ini kosong.</div>';
@@ -1522,7 +1522,7 @@
   var YT_CHIPS = [{ n: 'Semua', q: '' }, { n: 'Musik', q: 'musik indonesia' }, { n: 'Game', q: 'game' }, { n: 'Berita', q: 'berita hari ini' }, { n: 'Olahraga', q: 'olahraga' }, { n: 'Film', q: 'film' }, { n: 'Komedi', q: 'komedi lucu' }, { n: 'Teknologi', q: 'teknologi' }, { n: 'Masakan', q: 'resep masakan' }, { n: 'Langsung', q: 'siaran langsung' }];
   function ytAvColor(name) { var h = 0; name = name || '?'; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360; return 'hsl(' + h + ',52%,42%)'; }
   function ytCardHtml(v, i) {
-    return '<div class="yt-card" data-i="' + i + '"><span class="yt-thumb"><img src="' + ytEsc(v.thumbnail || '') + '" alt="" loading="lazy">' + ytBadge(v) + '</span><span class="yt-meta"><span class="yt-av" style="background:' + ytAvColor(v.uploaderName) + '">' + ytEsc((v.uploaderName || '?').charAt(0).toUpperCase()) + '</span><span class="yt-txt"><span class="yt-t">' + ytEsc(v.title || '') + '</span><span class="yt-c">' + ytEsc(v.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(v)) + '</span></span></span></div>';
+    return '<div class="yt-card" data-i="' + i + '"><span class="yt-thumb"><img loading="lazy" src="' + ytEsc(v.thumbnail || '') + '" alt="">' + ytBadge(v) + '</span><span class="yt-meta"><span class="yt-av" style="background:' + ytAvColor(v.uploaderName) + '">' + ytEsc((v.uploaderName || '?').charAt(0).toUpperCase()) + '</span><span class="yt-txt"><span class="yt-t">' + ytEsc(v.title || '') + '</span><span class="yt-c">' + ytEsc(v.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(v)) + '</span></span></span></div>';
   }
   function ytEsc(s) { return ('' + s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ytViews(n) { if (n == null || n < 0) return ''; if (n >= 1e9) return (n / 1e9).toFixed(1).replace('.', ',') + ' M'; if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.', ',') + ' jt'; if (n >= 1e3) return (n / 1e3).toFixed(1).replace('.', ',') + ' rb'; return '' + n; }
@@ -1747,7 +1747,7 @@
       '<div class="yt-acts"><button class="yt-act" id="ytLike">👍 Suka</button><button class="yt-act" id="ytDis">👎</button><button class="yt-act" id="ytShare">↗ Bagikan</button><button class="yt-act" id="ytSave">🔖 Simpan</button><button class="yt-act" id="ytDl">⬇ Unduh</button><button class="yt-act" id="ytAlt">Server cadangan</button><button class="yt-act" id="ytOpen">Buka di YouTube</button></div>' +
       '<div class="yt-desc">' + ytEsc(ytMeta(v)) + '<br>Deskripsi lengkap & komentar ada di YouTube — ketuk "Buka di YouTube" buat melihatnya.</div>' +
       (others.length ? '<div class="yt-sec" style="margin-top:3.4cqw">Berikutnya</div><div>' + others.map(function (o) {
-        return '<button class="yt-next-it" data-id="' + o.id + '"><span class="yt-thumb nt-th"><img src="' + ytEsc(o.thumbnail || '') + '" alt="" loading="lazy">' + ytBadge(o) + '</span><span class="yt-txt"><span class="yt-t">' + ytEsc(o.title || '') + '</span><span class="yt-c">' + ytEsc(o.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(o)) + '</span></span></button>';
+        return '<button class="yt-next-it" data-id="' + o.id + '"><span class="yt-thumb nt-th"><img loading="lazy" src="' + ytEsc(o.thumbnail || '') + '" alt="">' + ytBadge(o) + '</span><span class="yt-txt"><span class="yt-t">' + ytEsc(o.title || '') + '</span><span class="yt-c">' + ytEsc(o.uploaderName || '') + '</span><span class="yt-m">' + ytEsc(ytMeta(o)) + '</span></span></button>';
       }).join('') + '</div>' : '') +
       '</div></div></div>';
     wireEdgeBar();
