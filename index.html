@@ -102,6 +102,8 @@
   .ex-item .ex-sub { font-size: 1.5cqw; color: #8a8f98; margin-top: .15cqw; }
   .ex-thumbw { position: relative; display: block; width: min(11.5cqw, 100%); margin: 0 auto; }
   .ex-thumb { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 1cqw; box-shadow: 0 .2cqw .8cqw rgba(0,0,0,.18); }
+  .ex-thumbw.imgstage { background: #F6F4EE; border-radius: 1cqw; }
+  .ex-thumbw.imgstage .ex-thumb { object-fit: contain; box-shadow: none; padding: 5%; box-sizing: border-box; }
   .ex-play { position: absolute; right: .6cqw; bottom: .6cqw; width: 2.8cqw; height: 2.8cqw; border-radius: 50%; background: rgba(10,10,10,.55); display: flex; align-items: center; justify-content: center; }
   .ex-play svg { width: 1.7cqw; height: 1.7cqw; }
   .ex-grid.list .ex-thumbw { width: 6.4cqw; }
@@ -1193,7 +1195,24 @@
   function svgFoto() { return '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="#7c5cd6"/><circle cx="9" cy="10" r="1.8" fill="#ffd76a"/><path d="M4.5 18l5-5 3.5 3.5L16 13l3.5 4.5v.5h-15z" fill="#fff" opacity=".92"/></svg>'; }
   function svgVid() { return '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="#c42b1c"/><path d="M10.2 9.3v5.4l4.8-2.7z" fill="#fff"/></svg>'; }
   var BM = 'https://carllab.web.id/brand-media/';
-  var IMG_FOLDERS = [];
+  var IMG_FOLDERS = [
+    { id: 'momirel', n: 'MomiRel', tag: 'Klien asli', items: [
+      { n: 'MomiRel \u2014 Logo Utama', u: BM + 'momirel-lockup.jpeg', th: BM + 'momirel-lockup.jpeg' },
+      { n: 'MomiRel \u2014 Segel Burgundy', u: BM + 'momirel-seal.jpeg', th: BM + 'momirel-seal.jpeg' },
+      { n: 'MomiRel \u2014 Stiker', u: BM + 'momirel-sticker.jpeg', th: BM + 'momirel-sticker.jpeg' }
+    ] },
+    { id: 'gigit', n: 'GIGIT!', tag: 'Demo', items: [
+      { n: 'GIGIT! \u2014 Logo', u: BM + 'thumb-gigit.jpeg', th: BM + 'thumb-gigit.jpeg' }
+    ] },
+    { id: 'vesper', n: 'VESPER', tag: 'Demo', items: [
+      { n: 'VESPER \u2014 Logo Utama', u: BM + 'vesper-primary.jpg', th: BM + 'thumb-vesper.jpeg' },
+      { n: 'VESPER \u2014 Segel', u: BM + 'vesper-seal.jpg', th: BM + 'vesper-seal.jpg' }
+    ] },
+    { id: 'halden', n: 'HALDEN', tag: 'Demo', items: [
+      { n: 'HALDEN \u2014 Logo Utama', u: BM + 'halden-primary.jpg', th: BM + 'thumb-halden.jpeg' },
+      { n: 'HALDEN \u2014 Segel', u: BM + 'halden-seal.jpg', th: BM + 'halden-seal.jpg' }
+    ] }
+  ];
   var VID_ITEMS = [
     { n: '212 Weekends.mp4', u: 'https://carllab.web.id/videos/212-weekends.mp4', th: BM + 'thumb-212-weekends.jpg' },
     { n: 'Brain Cells.mp4', u: 'https://carllab.web.id/videos/brain-cells.mp4', th: BM + 'thumb-brain-cells.jpg' },
@@ -1362,12 +1381,12 @@
       count = IMG_FOLDERS.length;
       main = IMG_FOLDERS.length ? '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + IMG_FOLDERS.map(function (f) {
         var fth = f.items && f.items.length ? (f.items[0].th || f.items[0].u) : '';
-        return '<button class="ex-item" data-fimg="' + f.id + '">' + (fth ? '<span class="ex-thumbw"><img class="ex-thumb" src="' + fth + '" alt=""></span>' : svgFolder()) + '<span>' + f.n + '</span>' + (f.tag ? '<span class="ex-sub">' + f.tag + '</span>' : '') + '</button>';
+        return '<button class="ex-item" data-fimg="' + f.id + '">' + (fth ? '<span class="ex-thumbw imgstage"><img class="ex-thumb" src="' + fth + '" alt=""></span>' : svgFolder()) + '<span>' + f.n + '</span>' + (f.tag ? '<span class="ex-sub">' + f.tag + '</span>' : '') + '</button>';
       }).join('') + '</div>' : '<div class="ex-empty">Folder ini kosong.</div>';
     } else if (imgFolder) {
       count = imgFolder.items.length;
       main = '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + imgFolder.items.map(function (it, ix) {
-        return '<button class="ex-item" data-img="' + imgFolder.id + ':' + ix + '">' + (it.th ? '<span class="ex-thumbw"><img class="ex-thumb" src="' + it.th + '" alt=""></span>' : svgFoto()) + '<span>' + it.n + '</span><span class="ex-sub">' + imgFolder.tag + '</span></button>';
+        return '<button class="ex-item" data-img="' + imgFolder.id + ':' + ix + '">' + (it.th ? '<span class="ex-thumbw imgstage"><img class="ex-thumb" src="' + it.th + '" alt=""></span>' : svgFoto()) + '<span>' + it.n + '</span><span class="ex-sub">' + imgFolder.tag + '</span></button>';
       }).join('') + '</div>';
     } else if (exCur === 'Video') {
       count = VID_ITEMS.length;
