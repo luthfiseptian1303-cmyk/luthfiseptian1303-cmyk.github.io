@@ -885,7 +885,7 @@
       <div id="bootBlack"></div>
     </div>
   </div>
-  <button id="roomTap" aria-label="Ganti suasana">◐ Ganti suasana</button>
+  
 </div>
 <button id="backBtn">← Kembali ke ruangan</button>
 <script>
@@ -959,13 +959,6 @@
     renderWidgets();
   }
   $('lampBtn').addEventListener('click', function () { lampOn = !lampOn; applyRoom(); });
-  /* Tombol "Ganti suasana" (audit 6 Des 2026): pil terlihat di ruangan, mengkliknya
-     menggilir fase lewat override __setPhase yang sama (10 menit), lalu jam perangkat
-     mengambil alih lagi. Mengetuk gambar ruangan di luar tombol tetap tidak mengubah apa pun. */
-  $('roomTap').addEventListener('click', function () {
-    var order = ['subuh', 'siang', 'senja', 'malam'];
-    window.__setPhase(order[(order.indexOf(phase) + 1) % order.length]);
-  });
   var phaseOverrideUntil = 0;
   setInterval(function () {
     if (Date.now() < phaseOverrideUntil) return;
