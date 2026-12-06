@@ -342,9 +342,9 @@ footer .fine{font-size:12px;color:#9A8F74;line-height:1.7;margin-top:14px;max-wi
       <h3 data-t="giftsH3">The one tradition we keep</h3>
       <p data-t="giftsP">Instead of a card, bring a children&rsquo;s book — any book, new or loved — and write your name inside the cover. It becomes the first shelf of Baby Bennett&rsquo;s library, and Clara reads the inscriptions on the hard nights.</p>
       <div class="rowbtns">
-        <a class="sbtn" href="#" onclick="return false" data-t="reg1">Babylist registry</a>
-        <a class="sbtn" href="#" onclick="return false" data-t="reg2">Amazon registry</a>
-        <a class="sbtn" href="#" onclick="return false" data-t="reg3">Target registry</a>
+        <button type="button" class="sbtn reg-slot" data-t="reg1">Babylist registry</button>
+        <button type="button" class="sbtn reg-slot" data-t="reg2">Amazon registry</button>
+        <button type="button" class="sbtn reg-slot" data-t="reg3">Target registry</button>
       </div>
       <p class="note" data-t="giftsNote">Registry links are demonstration slots in this sample. And the diaper raffle: bring a pack of diapers, any size, and your guest pass becomes a raffle ticket for the garden hamper.</p>
     </div>
@@ -1001,6 +1001,24 @@ window.addEventListener('storage',function(e){ if(e.key===LANG_KEY){ var nl=e.ne
 applyLang(lang,false);
 
 window.PETAL={pop:pop,codeFor:codeFor,setLang:function(l){ applyLang(l,true); },state:function(){ return {popped:popped,attend:attend,rec:rec,guess:guess,lang:lang}; }};
+})();
+</script>
+
+<script>
+/* Registry slots: anchor mati (onclick diblokir CSP) -> <button> + addEventListener.
+   Klik menyorot catatan demo yang sudah ada di halaman (giftsNote). */
+(function(){
+  function flash(el){
+    if(!el)return;
+    el.scrollIntoView({block:'nearest',behavior:'smooth'});
+    var old=el.style.backgroundColor;
+    el.style.transition='background-color .35s ease';
+    el.style.backgroundColor='rgba(198,158,74,.22)';
+    setTimeout(function(){el.style.backgroundColor=old;},1500);
+  }
+  document.querySelectorAll('button.reg-slot').forEach(function(b){
+    b.addEventListener('click',function(){ flash(document.querySelector('[data-t="giftsNote"]')); });
+  });
 })();
 </script>
 </body>
