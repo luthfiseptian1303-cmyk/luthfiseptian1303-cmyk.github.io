@@ -1040,13 +1040,25 @@
         })
         .catch(function () { getWttr(isFallback ? 'Jakarta' : (city || 'Jakarta')); });
     }
-    fetch('https://ipapi.co/json/')
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j && typeof j.latitude === 'number' && typeof j.longitude === 'number' && isFinite(j.latitude) && isFinite(j.longitude)) getWx(j.latitude, j.longitude, j.city, false);
-        else getWx(-6.2088, 106.8456, 'Jakarta', true);
-      })
-      .catch(function () { getWx(-6.2088, 106.8456, 'Jakarta', true); });
+    function fromIp() {
+      fetch('https://ipapi.co/json/')
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && typeof j.latitude === 'number' && typeof j.longitude === 'number' && isFinite(j.latitude) && isFinite(j.longitude)) getWx(j.latitude, j.longitude, j.city, false);
+          else getWx(-6.2088, 106.8456, 'Jakarta', true);
+        })
+        .catch(function () { getWx(-6.2088, 106.8456, 'Jakarta', true); });
+    }
+    /* Lokasi utama: GPS perangkat pengunjung (browser minta izin sekali).
+       Ditolak / tidak tersedia / terlalu lama -> perkiraan IP seperti sebelumnya. */
+    var wxDone = false;
+    if (navigator.geolocation && navigator.geolocation.getCurrentPosition) {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        if (wxDone) return; wxDone = true;
+        getWx(pos.coords.latitude, pos.coords.longitude, '', false);
+      }, function () { if (!wxDone) { wxDone = true; fromIp(); } }, { timeout: 5000, maximumAge: 600000 });
+      setTimeout(function () { if (!wxDone) { wxDone = true; fromIp(); } }, 6500);
+    } else fromIp();
   }
 
   /* ================= Ikon SVG ================= */
