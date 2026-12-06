@@ -209,6 +209,8 @@ document.querySelectorAll('[data-i18n-html]').forEach(function(el){var k=el.getA
 document.title=d.__title;metaDesc.setAttribute('content',d.__desc);metaOgt.setAttribute('content',d.__ogt);metaOgd.setAttribute('content',d.__ogd);
 document.documentElement.setAttribute('lang',lang);
 document.querySelectorAll('[data-setlang]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-setlang')===lang);b.setAttribute('aria-pressed',b.getAttribute('data-setlang')===lang?'true':'false')});
+var waMsg=lang==='en'?'Hello CarlLab, I would like to ask a few questions first about your services.':'Halo CarlLab, saya mau tanya-tanya dulu soal jasa.';
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/([?&]text=)[^&]*/,'$1'+encodeURIComponent(waMsg)))});
 }
 capture();
 apply(window.__clLang==='en'?'en':'id');
