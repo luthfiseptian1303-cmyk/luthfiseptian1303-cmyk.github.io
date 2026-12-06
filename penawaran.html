@@ -8,6 +8,7 @@
 <meta property="og:description" content="Website, brand & logo, video, dan lead system. Semua contoh di halaman ini berfungsi sungguhan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://carllab.web.id/penawaran.html">
+<script>try{var __l=localStorage.getItem('clPenawaranLang');if(__l!=='id'&&__l!=='en'){__l=(navigator.language||'id').toLowerCase().indexOf('id')===0?'id':'en'}window.__clLang=__l;document.documentElement.setAttribute('lang',__l)}catch(e){window.__clLang='id'}</script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -28,6 +29,11 @@ header{position:sticky;top:0;background:var(--paper);border-bottom:2px solid var
 .btn{display:inline-block;text-decoration:none;font-weight:800;font-size:15px;padding:12px 20px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--ink);color:var(--paper)}
 .btn.light{background:var(--card);color:var(--ink)}
 .btn.small{padding:8px 14px;font-size:13.5px;box-shadow:3px 3px 0 var(--ink)}
+.hd-r{display:flex;align-items:center;gap:10px}
+.langsw{display:flex}
+.langsw button{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.08em;background:var(--card);color:var(--ink);border:2px solid var(--ink);padding:7px 10px;cursor:pointer}
+.langsw button+button{border-left:none}
+.langsw button.on{background:var(--ink);color:var(--paper)}
 .lab{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .hero{padding:44px 0 36px}
 h1{font-size:clamp(38px,10.5vw,58px);font-weight:900;line-height:1.0;letter-spacing:-.03em;text-transform:uppercase;margin:14px 0 16px}
@@ -64,65 +70,149 @@ details p{color:var(--ink2);font-size:14.5px;margin-top:7px}
 footer{padding:22px 0 30px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 </style></head>
 <body>
-<header><div class="hd"><div class="logo"><i></i>CarlLab</div><a class="btn small" href="https://wa.me/6281584543140?text=Halo%20CarlLab%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20jasa.">Ngobrol dulu</a></div></header>
+<header><div class="hd"><div class="logo"><i></i>CarlLab</div><div class="hd-r"><div class="langsw" role="group" aria-label="Language / Bahasa"><button type="button" data-setlang="id">ID</button><button type="button" data-setlang="en">EN</button></div><a class="btn small" href="https://wa.me/6281584543140?text=Halo%20CarlLab%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20jasa." data-i18n="chat_first">Ngobrol dulu</a></div></div></header>
 <div class="wrap">
 <div class="hero">
-<div class="lab">Studio jasa digital — Website • Logo • Video • Lead System</div>
-<h1>Coba dulu demonya. Baru ngobrol.</h1>
-<p>CarlLab membuat website, brand &amp; logo, video, dan sistem penangkap pelanggan untuk UMKM dan bisnis. Semua contoh di halaman ini <b>berfungsi sungguhan</b> — silakan diklik dan dicoba, bukan gambar pajangan.</p>
-<div class="cta"><a class="btn" href="https://wa.me/6281584543140?text=Halo%20CarlLab%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20jasa.">Chat WhatsApp</a><a class="btn light" href="#bukti">Lihat contoh hidup</a></div>
+<div class="lab" data-i18n="hero_lab">Studio jasa digital — Website • Logo • Video • Lead System</div>
+<h1 data-i18n="hero_h1">Coba dulu demonya. Baru ngobrol.</h1>
+<p data-i18n-html="hero_p">CarlLab membuat website, brand &amp; logo, video, dan sistem penangkap pelanggan untuk UMKM dan bisnis. Semua contoh di halaman ini <b>berfungsi sungguhan</b> — silakan diklik dan dicoba, bukan gambar pajangan.</p>
+<div class="cta"><a class="btn" href="https://wa.me/6281584543140?text=Halo%20CarlLab%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20jasa." data-i18n="chat_wa">Chat WhatsApp</a><a class="btn light" href="#bukti" data-i18n="cta_see">Lihat contoh hidup</a></div>
 </div>
 
 <section id="bukti">
-<div class="lab">Bukti hidup</div>
-<h2>Bukan janji. Ini bisa dicoba.</h2>
-<p class="sub">Tiga demo toko yang jalan penuh: masuk, pilih produk, masukkan ke tas, sampai checkout. Dibangun dari nol oleh CarlLab.</p>
-<div class="card"><img src="https://carllab.web.id/brand-media/thumb-web-lumera.jpg" alt="LUMÉRA"><div class="cb"><h3>LUMÉRA — Toko Parfum<span class="tag">Demo</span></h3><p>Lima wangi, halaman detail, tambah ke tas, dan checkout yang benar-benar terekam.</p><a class="btn small" href="https://carllab.web.id/lumera.html">Coba demonya</a></div></div>
-<div class="card"><img src="https://carllab.web.id/brand-media/thumb-web-forge.jpg" alt="FORGE"><div class="cb"><h3>FORGE — Toko Baju<span class="tag">Demo</span></h3><p>Lima belas produk, pencari ukuran, keranjang, dan diskon satu set yang menghitung sendiri.</p><a class="btn small" href="https://carllab.web.id/forge.html">Coba demonya</a></div></div>
-<div class="card"><img src="https://carllab.web.id/brand-media/thumb-web-sekar.jpg" alt="SEKAR"><div class="cb"><h3>SEKAR — Toko Bunga<span class="tag">Demo</span></h3><p>Katalog buket dengan harga asli, keranjang belanja, dan pemesanan yang tuntas.</p><a class="btn small" href="https://carllab.web.id/sekar.html">Coba demonya</a></div></div>
-<p class="sub" style="margin:0">Karya klien asli (logo MomiRel, undangan Pagi Sore) ada di dalam studio — masuk dari tombol di bawah.</p>
+<div class="lab" data-i18n="bukti_lab">Bukti hidup</div>
+<h2 data-i18n="bukti_h2">Bukan janji. Ini bisa dicoba.</h2>
+<p class="sub" data-i18n="bukti_sub">Tiga demo toko yang jalan penuh: masuk, pilih produk, masukkan ke tas, sampai checkout. Dibangun dari nol oleh CarlLab.</p>
+<div class="card"><img src="https://carllab.web.id/brand-media/thumb-web-lumera.jpg" alt="LUMÉRA"><div class="cb"><h3><span data-i18n="card1_t">LUMÉRA — Toko Parfum</span><span class="tag">Demo</span></h3><p data-i18n="card1_p">Lima wangi, halaman detail, tambah ke tas, dan checkout yang benar-benar terekam.</p><a class="btn small" href="https://carllab.web.id/lumera.html" data-i18n="try_demo">Coba demonya</a></div></div>
+<div class="card"><img src="https://carllab.web.id/brand-media/thumb-web-forge.jpg" alt="FORGE"><div class="cb"><h3><span data-i18n="card2_t">FORGE — Toko Baju</span><span class="tag">Demo</span></h3><p data-i18n="card2_p">Lima belas produk, pencari ukuran, keranjang, dan diskon satu set yang menghitung sendiri.</p><a class="btn small" href="https://carllab.web.id/forge.html" data-i18n="try_demo">Coba demonya</a></div></div>
+<div class="card"><img src="https://carllab.web.id/brand-media/thumb-web-sekar.jpg" alt="SEKAR"><div class="cb"><h3><span data-i18n="card3_t">SEKAR — Toko Bunga</span><span class="tag">Demo</span></h3><p data-i18n="card3_p">Katalog buket dengan harga asli, keranjang belanja, dan pemesanan yang tuntas.</p><a class="btn small" href="https://carllab.web.id/sekar.html" data-i18n="try_demo">Coba demonya</a></div></div>
+<p class="sub" style="margin:0" data-i18n="bukti_note">Karya klien asli (logo MomiRel, undangan Pagi Sore) ada di dalam studio — masuk dari tombol di bawah.</p>
 </section>
 
 <section>
-<div class="lab">Layanan</div>
-<h2>Empat jasa, satu studio</h2>
-<div class="row"><div><h3>Website</h3><p>Toko online, katalog, pemesanan, profil usaha. Dibangun khusus untuk bisnismu — cepat, aman, mudah dirawat, bukan template pasaran.</p><a href="https://carllab.web.id/lumera.html">Lihat contoh website</a></div></div>
-<div class="row"><div><h3>Brand &amp; Logo</h3><p>Logo dan identitas merek, lengkap dengan berkas siap pakai untuk cetak dan digital.</p><a href="https://carllab.web.id/">Lihat contoh logo di studio</a></div></div>
-<div class="row"><div><h3>Video Editing</h3><p>Video promosi dan konten produk untuk jualan dan media sosial.</p><a href="https://carllab.web.id/">Lihat contoh video di studio</a></div></div>
-<div class="row"><div><h3>Lead System</h3><p>Formulir dan pencatatan calon pelanggan yang rapi — setiap yang berminat langsung tercatat dan terhubung ke WhatsApp.</p><a href="#proses">Lihat cara kerjanya</a></div></div>
+<div class="lab" data-i18n="layanan_lab">Layanan</div>
+<h2 data-i18n="layanan_h2">Empat jasa, satu studio</h2>
+<div class="row"><div><h3>Website</h3><p data-i18n="svc_web_p">Toko online, katalog, pemesanan, profil usaha. Dibangun khusus untuk bisnismu — cepat, aman, mudah dirawat, bukan template pasaran.</p><a href="https://carllab.web.id/lumera.html" data-i18n="svc_web_a">Lihat contoh website</a></div></div>
+<div class="row"><div><h3>Brand &amp; Logo</h3><p data-i18n="svc_brand_p">Logo dan identitas merek, lengkap dengan berkas siap pakai untuk cetak dan digital.</p><a href="https://carllab.web.id/" data-i18n="svc_brand_a">Lihat contoh logo di studio</a></div></div>
+<div class="row"><div><h3>Video Editing</h3><p data-i18n="svc_video_p">Video promosi dan konten produk untuk jualan dan media sosial.</p><a href="https://carllab.web.id/" data-i18n="svc_video_a">Lihat contoh video di studio</a></div></div>
+<div class="row"><div><h3>Lead System</h3><p data-i18n="svc_lead_p">Formulir dan pencatatan calon pelanggan yang rapi — setiap yang berminat langsung tercatat dan terhubung ke WhatsApp.</p><a href="#proses" data-i18n="svc_lead_a">Lihat cara kerjanya</a></div></div>
 </section>
 
 <section id="proses">
-<div class="lab">Proses</div>
-<h2>Jelas dari awal</h2>
-<div class="step"><div class="n">1</div><div><h3>Ngobrol dulu</h3><p>30 menit, gratis, tanpa komitmen. Ceritakan kebutuhanmu, kami dengarkan dan kasih gambaran jujur.</p></div></div>
-<div class="step"><div class="n">2</div><div><h3>Penawaran tertulis</h3><p>Harga pasti dan ruang lingkup tertulis sebelum mulai. Tidak ada biaya siluman di tengah jalan.</p></div></div>
-<div class="step"><div class="n">3</div><div><h3>Bayar per tahap</h3><p>Pengerjaan berjalan per tahap yang disepakati, dan kamu bisa lihat hasilnya di tiap tahap.</p></div></div>
+<div class="lab" data-i18n="proses_lab">Proses</div>
+<h2 data-i18n="proses_h2">Jelas dari awal</h2>
+<div class="step"><div class="n">1</div><div><h3 data-i18n="chat_first">Ngobrol dulu</h3><p data-i18n="step1_p">30 menit, gratis, tanpa komitmen. Ceritakan kebutuhanmu, kami dengarkan dan kasih gambaran jujur.</p></div></div>
+<div class="step"><div class="n">2</div><div><h3 data-i18n="step2_t">Penawaran tertulis</h3><p data-i18n="step2_p">Harga pasti dan ruang lingkup tertulis sebelum mulai. Tidak ada biaya siluman di tengah jalan.</p></div></div>
+<div class="step"><div class="n">3</div><div><h3 data-i18n="step3_t">Bayar per tahap</h3><p data-i18n="step3_p">Pengerjaan berjalan per tahap yang disepakati, dan kamu bisa lihat hasilnya di tiap tahap.</p></div></div>
 </section>
 
 <section>
-<div class="lab">Kata klien</div>
-<h2>Testimoni</h2>
-<div class="testi">Tempat testimoni klien asli CarlLab (MomiRel — logo; Pagi Sore — undangan digital). Kutipan hanya dipasang dengan izin pemiliknya — kami tidak memasang testimoni tanpa nama atau tanpa izin.</div>
+<div class="lab" data-i18n="testi_lab">Kata klien</div>
+<h2 data-i18n="testi_h2">Testimoni</h2>
+<div class="testi" data-i18n="testi_body">Tempat testimoni klien asli CarlLab (MomiRel — logo; Pagi Sore — undangan digital). Kutipan hanya dipasang dengan izin pemiliknya — kami tidak memasang testimoni tanpa nama atau tanpa izin.</div>
 </section>
 
 <section>
-<div class="lab">Sering ditanyakan</div>
+<div class="lab" data-i18n="faq_lab">Sering ditanyakan</div>
 <h2>FAQ</h2>
-<details><summary>Berapa harga jasa CarlLab?</summary><p>Tergantung kebutuhan, jadi harga selalu diberikan lewat penawaran tertulis setelah ngobrol — pasti di depan, bukan perkiraan yang berubah di tengah. Ngobrol awalnya sendiri gratis.</p></details>
-<details><summary>Berapa lama pengerjaannya?</summary><p>Tergantung ruang lingkup. Estimasi waktu tertulis di penawaran sebelum kamu memutuskan, dan progresnya terlihat di tiap tahap.</p></details>
-<details><summary>Apakah bisa revisi?</summary><p>Bisa. Setiap tahap punya ruang revisi sesuai kesepakatan di penawaran.</p></details>
-<details><summary>Websitenya pakai template?</summary><p>Tidak. Setiap website dibangun khusus mengikuti kebutuhan dan merek bisnismu.</p></details>
-<details><summary>Setelah jadi, siapa yang merawat websitenya?</summary><p>Bisa kamu rawat sendiri — kami ajari caranya — atau dibantu CarlLab. Pilih yang paling nyaman.</p></details>
+<details><summary data-i18n="faq1_q">Berapa harga jasa CarlLab?</summary><p data-i18n="faq1_a">Tergantung kebutuhan, jadi harga selalu diberikan lewat penawaran tertulis setelah ngobrol — pasti di depan, bukan perkiraan yang berubah di tengah. Ngobrol awalnya sendiri gratis.</p></details>
+<details><summary data-i18n="faq2_q">Berapa lama pengerjaannya?</summary><p data-i18n="faq2_a">Tergantung ruang lingkup. Estimasi waktu tertulis di penawaran sebelum kamu memutuskan, dan progresnya terlihat di tiap tahap.</p></details>
+<details><summary data-i18n="faq3_q">Apakah bisa revisi?</summary><p data-i18n="faq3_a">Bisa. Setiap tahap punya ruang revisi sesuai kesepakatan di penawaran.</p></details>
+<details><summary data-i18n="faq4_q">Websitenya pakai template?</summary><p data-i18n="faq4_a">Tidak. Setiap website dibangun khusus mengikuti kebutuhan dan merek bisnismu.</p></details>
+<details><summary data-i18n="faq5_q">Setelah jadi, siapa yang merawat websitenya?</summary><p data-i18n="faq5_a">Bisa kamu rawat sendiri — kami ajari caranya — atau dibantu CarlLab. Pilih yang paling nyaman.</p></details>
 </section>
 </div>
 
 <div class="final"><div class="wrap">
-<div class="lab" style="color:#CFC9B4">Kontak</div>
-<h2>Mulai dari percakapan</h2>
-<p>Ceritakan dulu saja kebutuhanmu. Kalau cocok kita lanjut ke penawaran tertulis; kalau tidak, tidak ada kewajiban apa pun.</p>
-<div class="cta"><a class="btn" href="https://wa.me/6281584543140?text=Halo%20CarlLab%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20jasa.">Chat WhatsApp</a><a class="btn light" href="mailto:studiocarllab@gmail.com?subject=Tanya%20jasa%20CarlLab">Kirim Email</a></div>
-<p style="margin-top:22px">Atau lihat karya lengkapnya di <a class="studio" href="https://carllab.web.id/">studio CarlLab →</a></p>
+<div class="lab" style="color:#CFC9B4" data-i18n="final_lab">Kontak</div>
+<h2 data-i18n="final_h2">Mulai dari percakapan</h2>
+<p data-i18n="final_p">Ceritakan dulu saja kebutuhanmu. Kalau cocok kita lanjut ke penawaran tertulis; kalau tidak, tidak ada kewajiban apa pun.</p>
+<div class="cta"><a class="btn" href="https://wa.me/6281584543140?text=Halo%20CarlLab%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20jasa." data-i18n="chat_wa">Chat WhatsApp</a><a class="btn light" href="mailto:studiocarllab@gmail.com?subject=Tanya%20jasa%20CarlLab" data-i18n="cta_email">Kirim Email</a></div>
+<p style="margin-top:22px" data-i18n-html="final_note">Atau lihat karya lengkapnya di <a class="studio" href="https://carllab.web.id/">studio CarlLab →</a></p>
 </div></div>
-<footer><div class="wrap">CarlLab — Website • Brand &amp; Logo • Video Editing • Lead System<br>studiocarllab@gmail.com</div></footer>
+<footer><div class="wrap" data-i18n-html="footer_line">CarlLab — Website • Brand &amp; Logo • Video Editing • Lead System<br>studiocarllab@gmail.com</div></footer>
+<script>
+(function(){
+var EN={
+chat_first:"Chat first",
+hero_lab:"Digital services studio — Website • Logo • Video • Lead System",
+hero_h1:"Try the demos first. Then let\u2019s talk.",
+hero_p:"CarlLab builds websites, brand &amp; logos, videos, and lead-capture systems for SMEs and businesses. Every example on this page <b>actually works</b> — go ahead and click and try them; they are not display images.",
+chat_wa:"Chat on WhatsApp",
+cta_see:"See live examples",
+bukti_lab:"Live proof",
+bukti_h2:"Not promises. You can try these.",
+bukti_sub:"Three fully working store demos: come in, pick a product, add it to your bag, all the way to checkout. Built from scratch by CarlLab.",
+card1_t:"LUMÉRA — Perfume Store",
+card1_p:"Five fragrances, detail pages, add to bag, and a checkout that is genuinely recorded.",
+card2_t:"FORGE — Clothing Store",
+card2_p:"Fifteen products, a size finder, a cart, and a bundle discount that calculates itself.",
+card3_t:"SEKAR — Flower Shop",
+card3_p:"A bouquet catalog with real prices, a shopping cart, and ordering that goes all the way through.",
+try_demo:"Try the demo",
+bukti_note:"Real client work (the MomiRel logo, the Pagi Sore invitation) lives inside the studio — enter via the button below.",
+layanan_lab:"Services",
+layanan_h2:"Four services, one studio",
+svc_web_p:"Online stores, catalogs, ordering, business profiles. Built specifically for your business — fast, secure, easy to maintain, not an off-the-shelf template.",
+svc_web_a:"See a website example",
+svc_brand_p:"Logos and brand identity, complete with ready-to-use files for print and digital.",
+svc_brand_a:"See logo examples in the studio",
+svc_video_p:"Promotional videos and product content for selling and social media.",
+svc_video_a:"See video examples in the studio",
+svc_lead_p:"Tidy lead forms and recording — everyone who is interested is captured right away and connected to WhatsApp.",
+svc_lead_a:"See how it works",
+proses_lab:"Process",
+proses_h2:"Clear from the start",
+step1_p:"30 minutes, free, no commitment. Tell us what you need; we listen and give you an honest picture.",
+step2_t:"Written quote",
+step2_p:"A fixed price and written scope before we start. No hidden costs appearing halfway through.",
+step3_t:"Pay per stage",
+step3_p:"Work proceeds in agreed stages, and you can see the results at every stage.",
+testi_lab:"What clients say",
+testi_h2:"Testimonials",
+testi_body:"This is where real CarlLab client testimonials will appear (MomiRel — logo; Pagi Sore — digital invitation). Quotes are only published with the owner\u2019s permission — we never post unnamed or unapproved testimonials.",
+faq_lab:"Frequently asked",
+faq1_q:"How much do CarlLab\u2019s services cost?",
+faq1_a:"It depends on your needs, so pricing always comes through a written quote after we talk — fixed upfront, not an estimate that changes halfway. The first chat itself is free.",
+faq2_q:"How long does the work take?",
+faq2_a:"It depends on the scope. A time estimate is written into the quote before you decide, and you can see the progress at every stage.",
+faq3_q:"Can I request revisions?",
+faq3_a:"Yes. Every stage includes room for revisions as agreed in the quote.",
+faq4_q:"Do the websites use templates?",
+faq4_a:"No. Every website is built specifically around your business\u2019s needs and brand.",
+faq5_q:"Once it\u2019s done, who maintains the website?",
+faq5_a:"You can maintain it yourself — we\u2019ll teach you how — or CarlLab can help. Pick whichever is most comfortable.",
+final_lab:"Contact",
+final_h2:"It starts with a conversation",
+final_p:"Just tell us what you need first. If it\u2019s a fit, we move on to a written quote; if not, there is no obligation at all.",
+cta_email:"Send an Email",
+final_note:"Or see the full body of work at the <a class=\"studio\" href=\"https://carllab.web.id/\">CarlLab studio →</a>",
+footer_line:"CarlLab — Website • Brand &amp; Logo • Video Editing • Lead System<br>studiocarllab@gmail.com",
+__title:"CarlLab — Website, Brand & Logo, Video, Lead System",
+__desc:"CarlLab — website, brand & logo, video editing, and lead system services for SMEs and businesses. Try the demos first, then let\u2019s talk.",
+__ogt:"CarlLab — Try the demos first. Then let\u2019s talk.",
+__ogd:"Websites, brand & logo, video, and lead systems. Every example on this page actually works."
+};
+var ID={};
+var metaDesc=document.querySelector('meta[name="description"]');
+var metaOgt=document.querySelector('meta[property="og:title"]');
+var metaOgd=document.querySelector('meta[property="og:description"]');
+function capture(){
+document.querySelectorAll('[data-i18n]').forEach(function(el){ID[el.getAttribute('data-i18n')]=el.textContent});
+document.querySelectorAll('[data-i18n-html]').forEach(function(el){ID[el.getAttribute('data-i18n-html')]=el.innerHTML});
+ID.__title=document.title;ID.__desc=metaDesc.getAttribute('content');ID.__ogt=metaOgt.getAttribute('content');ID.__ogd=metaOgd.getAttribute('content');
+}
+function apply(lang){
+var d=lang==='en'?EN:ID;
+document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k]});
+document.querySelectorAll('[data-i18n-html]').forEach(function(el){var k=el.getAttribute('data-i18n-html');if(d[k]!=null)el.innerHTML=d[k]});
+document.title=d.__title;metaDesc.setAttribute('content',d.__desc);metaOgt.setAttribute('content',d.__ogt);metaOgd.setAttribute('content',d.__ogd);
+document.documentElement.setAttribute('lang',lang);
+document.querySelectorAll('[data-setlang]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-setlang')===lang);b.setAttribute('aria-pressed',b.getAttribute('data-setlang')===lang?'true':'false')});
+}
+capture();
+apply(window.__clLang==='en'?'en':'id');
+document.querySelectorAll('[data-setlang]').forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-setlang');try{localStorage.setItem('clPenawaranLang',l)}catch(e){}apply(l)})});
+})();
+</script>
 </body></html>
