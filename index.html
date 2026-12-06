@@ -100,6 +100,12 @@
   .ex-item span { font-size: 1.8cqw; color: #222; text-align: center; }
   .ex-empty { color: #777; font-size: 2.08cqw; padding: 5.5cqw 2cqw; text-align: center; }
   .ex-item .ex-sub { font-size: 1.5cqw; color: #8a8f98; margin-top: .15cqw; }
+  .ex-shelf { font-size: 1.65cqw; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a8f98; margin: 2.2cqw 0 1.2cqw; }
+  .ex-shelf:first-child { margin-top: .4cqw; }
+  .ex-item.ex-hero { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 2.2cqw; background: #F6F4EE; border: 1px solid #e3ddcb; padding: 2cqw 2.4cqw; text-align: left; }
+  .ex-item.ex-hero .ex-thumbw { width: 26cqw; margin: 0; flex: none; }
+  .ex-item.ex-hero > span:not(.ex-thumbw):not(.ex-sub) { font-size: 2.6cqw; font-weight: 700; }
+  .ex-item.ex-hero .ex-sub { font-size: 1.6cqw; color: #0f6cbd; font-weight: 700; margin-top: 0; }
   .ex-thumbw { position: relative; display: block; width: min(11.5cqw, 100%); margin: 0 auto; }
   .ex-thumb { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 1cqw; box-shadow: 0 .2cqw .8cqw rgba(0,0,0,.18); }
   .ex-thumbw.imgstage { background: #F6F4EE; border-radius: 1cqw; }
@@ -762,6 +768,7 @@
     #stage.dived .cop-sub { font-size: 1.4cqw; margin-top: .5cqw; }
     #stage.dived .cop-sugs { gap: .9cqw; margin-top: 1.6cqw; }
     #stage.dived .cop-sug { font-size: 1.3cqw; padding: .95cqw 1.8cqw; }
+    #stage.dived .cop-clink { font-size: 1.3cqw; padding: .95cqw 1.8cqw; }
     #stage.dived .cop-in { padding: 1.2cqw; gap: 1cqw; }
     #stage.dived .cop-box { padding: .5cqw .7cqw .5cqw 1.6cqw; }
     #stage.dived .cop-box input { font-size: 1.32cqw; padding: .8cqw 0; }
@@ -1206,6 +1213,36 @@
     { id: 'halden', n: 'HALDEN', tag: 'Demo', items: [
       { n: 'HALDEN \u2014 Logo Utama', u: BM + 'halden-primary.jpg', th: BM + 'thumb-halden.jpeg' },
       { n: 'HALDEN \u2014 Segel', u: BM + 'halden-seal.jpg', th: BM + 'halden-seal.jpg' }
+    ] },
+    { id: 'ember', n: 'EMBER', tag: 'Demo', items: [
+      { n: 'EMBER \u2014 Logo Utama', u: BM + 'ember-lockup.jpg', th: BM + 'ember-lockup.jpg' },
+      { n: 'EMBER \u2014 Lilin', u: BM + 'ember-lilin.jpg', th: BM + 'ember-lilin.jpg' },
+      { n: 'EMBER \u2014 Kemasan', u: BM + 'ember-kemasan.jpg', th: BM + 'ember-kemasan.jpg' }
+    ] },
+    { id: 'volta', n: 'VOLTA', tag: 'Demo', items: [
+      { n: 'VOLTA \u2014 Logo Utama', u: BM + 'volta-lockup.jpg', th: BM + 'volta-lockup.jpg' },
+      { n: 'VOLTA \u2014 Sepeda', u: BM + 'volta-sepeda.jpg', th: BM + 'volta-sepeda.jpg' },
+      { n: 'VOLTA \u2014 Toko', u: BM + 'volta-toko.jpg', th: BM + 'volta-toko.jpg' }
+    ] },
+    { id: 'kiln', n: 'KILN', tag: 'Demo', items: [
+      { n: 'KILN \u2014 Logo Utama', u: BM + 'kiln-lockup.jpg', th: BM + 'kiln-lockup.jpg' },
+      { n: 'KILN \u2014 Tembikar', u: BM + 'kiln-tembikar.jpg', th: BM + 'kiln-tembikar.jpg' },
+      { n: 'KILN \u2014 Kemasan', u: BM + 'kiln-kemasan.jpg', th: BM + 'kiln-kemasan.jpg' }
+    ] },
+    { id: 'selene', n: 'SELENE', tag: 'Demo', items: [
+      { n: 'SELENE \u2014 Logo Utama', u: BM + 'selene-lockup.jpg', th: BM + 'selene-lockup.jpg' },
+      { n: 'SELENE \u2014 Kalung', u: BM + 'selene-kalung.jpg', th: BM + 'selene-kalung.jpg' },
+      { n: 'SELENE \u2014 Kemasan', u: BM + 'selene-kemasan.jpg', th: BM + 'selene-kemasan.jpg' }
+    ] },
+    { id: 'ombak', n: 'OMBAK', tag: 'Demo', items: [
+      { n: 'OMBAK \u2014 Logo Utama', u: BM + 'ombak-lockup.jpg', th: BM + 'ombak-lockup.jpg' },
+      { n: 'OMBAK \u2014 Papan Selancar', u: BM + 'ombak-papan.jpg', th: BM + 'ombak-papan.jpg' },
+      { n: 'OMBAK \u2014 Toko', u: BM + 'ombak-toko.jpg', th: BM + 'ombak-toko.jpg' }
+    ] },
+    { id: 'pangkas', n: 'PANGKAS', tag: 'Demo', items: [
+      { n: 'PANGKAS \u2014 Logo Utama', u: BM + 'pangkas-lockup.jpg', th: BM + 'pangkas-lockup.jpg' },
+      { n: 'PANGKAS \u2014 Alat', u: BM + 'pangkas-alat.jpg', th: BM + 'pangkas-alat.jpg' },
+      { n: 'PANGKAS \u2014 Interior', u: BM + 'pangkas-interior.jpg', th: BM + 'pangkas-interior.jpg' }
     ] }
   ];
   var VID_ITEMS = [
@@ -1374,10 +1411,15 @@
       }).join('') + '</div>' : '<div class="ex-empty">Folder ini kosong.</div>';
     } else if (exCur === 'Gambar') {
       count = IMG_FOLDERS.length;
-      main = IMG_FOLDERS.length ? '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + IMG_FOLDERS.map(function (f) {
-        var fth = f.items && f.items.length ? (f.items[0].th || f.items[0].u) : '';
-        return '<button class="ex-item" data-fimg="' + f.id + '">' + (fth ? '<span class="ex-thumbw imgstage"><img class="ex-thumb" src="' + fth + '" alt=""></span>' : svgFolder()) + '<span>' + f.n + '</span>' + (f.tag ? '<span class="ex-sub">' + f.tag + '</span>' : '') + '</button>';
-      }).join('') + '</div>' : '<div class="ex-empty">Folder ini kosong.</div>';
+      main = IMG_FOLDERS.length ? (function () {
+        function wtile(f, hero) {
+          var fth = f.items && f.items.length ? (f.items[0].th || f.items[0].u) : '';
+          return '<button class="ex-item' + (hero ? ' ex-hero' : '') + '" data-fimg="' + f.id + '">' + (fth ? '<span class="ex-thumbw imgstage"><img class="ex-thumb" src="' + fth + '" alt=""></span>' : svgFolder()) + '<span>' + f.n + '</span>' + (f.tag ? '<span class="ex-sub">' + f.tag + '</span>' : '') + '</button>';
+        }
+        var realF = IMG_FOLDERS.filter(function (f) { return f.tag === 'Klien asli'; });
+        var demoF = IMG_FOLDERS.filter(function (f) { return f.tag !== 'Klien asli'; });
+        return '<div class="ex-shelf">Klien asli</div><div class="ex-grid">' + realF.map(function (f) { return wtile(f, true); }).join('') + '</div><div class="ex-shelf">Demo</div><div class="ex-grid">' + demoF.map(function (f) { return wtile(f, false); }).join('') + '</div>';
+      })() : '<div class="ex-empty">Folder ini kosong.</div>';
     } else if (imgFolder) {
       count = imgFolder.items.length;
       main = '<div class="ex-grid' + (exView === 'list' ? ' list' : '') + '">' + imgFolder.items.map(function (it, ix) {
@@ -2044,7 +2086,7 @@
   (function () {
     var body = copWin.querySelector('.win-body');
     var GREET = '<div class="cop-hello"><div class="cop-hi">Selamat datang di CarlLab</div><div class="cop-sub">Aku Copilot, yang jaga PC ini. Mau dibantu apa? Ketuk pilihan di bawah, atau ketik perintahmu.</div><div class="cop-sugs">' +
-      ['Mau order jasa', 'Lihat contoh kerjaan', 'Cek proses manual bisnisku', 'Ngobrol dulu'].map(function (x) { return '<button class="cop-sug">' + x + '</button>'; }).join('') + '</div><div class="cop-contact"><a class="cop-clink" target="_blank" rel="noopener" href="https://wa.me/6281584543140?text=' + encodeURIComponent('Halo CarlLab, saya mau tanya-tanya dulu soal jasa.') + '">Chat WhatsApp</a><a class="cop-clink" href="mailto:studiocarllab@gmail.com?subject=' + encodeURIComponent('Tanya jasa CarlLab') + '&body=' + encodeURIComponent('Halo CarlLab, saya mau tanya-tanya dulu soal jasa.') + '">Kirim Email</a></div></div>';
+      ['Mau order jasa', 'Lihat contoh kerjaan', 'Cek proses manual bisnisku', 'Ngobrol dulu'].map(function (x) { return '<button class="cop-sug">' + x + '</button>'; }).join('') + '<a class="cop-clink" target="_blank" rel="noopener" href="https://wa.me/6281584543140?text=' + encodeURIComponent('Halo CarlLab, saya mau tanya-tanya dulu soal jasa.') + '">Chat WhatsApp</a><a class="cop-clink" href="mailto:studiocarllab@gmail.com?subject=' + encodeURIComponent('Tanya jasa CarlLab') + '&body=' + encodeURIComponent('Halo CarlLab, saya mau tanya-tanya dulu soal jasa.') + '">Kirim Email</a></div></div>';
     body.innerHTML = '<div class="cop-wrap"><div class="cop-log clarity-mask" id="copLog"></div><div class="cop-in"><div class="cop-box"><button class="cop-ghost" id="copPlus" aria-label="Percakapan baru">＋</button><input id="copIn" type="text" placeholder="Tanya Copilot" autocomplete="off"><button class="cop-ghost" id="copMic" aria-label="Masukan suara">🎤</button><button id="copSend" aria-label="Kirim">➤</button></div></div></div>';
     var log = body.querySelector('#copLog'), inp = body.querySelector('#copIn');
     function add(txt, me) {
