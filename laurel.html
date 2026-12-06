@@ -375,8 +375,8 @@ footer .fine{font-size:12px;color:#8A8268;line-height:1.7;margin-top:14px;max-wi
       <p data-t="giftsP">In June, Maya moves to Lisbon for her first architecture job. Instead of things, the family keeps a Next Chapter Fund — it buys the plane ticket, the deposit on a small flat, and a desk under a window. Every contribution is written into the yearbook&rsquo;s last page.</p>
       <div class="rowbtns">
         <button class="sbtn gold" id="copyFund" type="button" data-t="btnCopyFund">Copy the fund link</button>
-        <a class="sbtn" href="#" onclick="return false">Amazon registry</a>
-        <a class="sbtn" href="#" onclick="return false">Crate &amp; Barrel registry</a>
+        <button type="button" class="sbtn reg-slot">Amazon registry</button>
+        <button type="button" class="sbtn reg-slot">Crate &amp; Barrel registry</button>
       </div>
       <p class="note" id="fundNote" data-t="fundNote">Registry links are demonstration slots in this sample. Your presence is the present the family actually asked for.</p>
     </div>
@@ -886,6 +886,24 @@ applyLang(lang,false);
 document.querySelectorAll('.langpill button').forEach(function(b){ b.addEventListener('click',function(){ applyLang(b.getAttribute('data-lang'),true); }); });
 window.addEventListener('storage',function(e){ if(e.key===LANG_KEY){ var nl=e.newValue==='id'?'id':'en'; if(nl!==lang) applyLang(nl,false); } });
 window.LAUREL={move:move,codeFor:codeFor,setLang:function(l){ applyLang(l,true); },state:function(){ return {moved:moved,attend:attend,rec:rec,lang:lang}; }};
+})();
+</script>
+
+<script>
+/* Registry slots: anchor mati (onclick diblokir CSP) -> <button> + addEventListener.
+   Klik menyorot catatan demo yang sudah ada di halaman (#fundNote). */
+(function(){
+  function flash(el){
+    if(!el)return;
+    el.scrollIntoView({block:'nearest',behavior:'smooth'});
+    var old=el.style.backgroundColor;
+    el.style.transition='background-color .35s ease';
+    el.style.backgroundColor='rgba(198,158,74,.22)';
+    setTimeout(function(){el.style.backgroundColor=old;},1500);
+  }
+  document.querySelectorAll('button.reg-slot').forEach(function(b){
+    b.addEventListener('click',function(){ flash(document.getElementById('fundNote')); });
+  });
 })();
 </script>
 </body>
