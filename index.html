@@ -1237,7 +1237,7 @@
     var all = [];
     IMG_FOLDERS.forEach(function (f) { f.items.forEach(function (it, ix) { all.push({ f: f, it: it, ix: ix }); }); });
     fotoWin.querySelector('.win-body').innerHTML = '<div class="foto-gal-wrap"><div class="ex-grid">' + all.map(function (x) {
-      return '<button class="ex-item" data-gal="' + x.f.id + ':' + x.ix + '"><span class="ex-thumbw"><img class="ex-thumb" src="' + (x.it.th || x.it.u) + '" alt=""></span><span>' + x.it.n + '</span><span class="ex-sub">' + x.f.n + ' · ' + x.f.tag + '</span></button>';
+      return '<button class="ex-item" data-gal="' + x.f.id + ':' + x.ix + '"><span class="ex-thumbw imgstage"><img class="ex-thumb" src="' + (x.it.th || x.it.u) + '" alt=""></span><span>' + x.it.n + '</span><span class="ex-sub">' + x.f.n + ' · ' + x.f.tag + '</span></button>';
     }).join('') + '</div></div>';
     fotoWin.querySelectorAll('[data-gal]').forEach(function (b) { b.addEventListener('click', function () { var pr = b.dataset.gal.split(':'); openFoto(pr[0], +pr[1]); }); });
   }
