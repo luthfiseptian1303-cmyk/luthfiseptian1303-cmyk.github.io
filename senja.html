@@ -358,9 +358,9 @@ footer p{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:9px}
     <h2 class="sec-t" data-rv data-t="regTitle">Gifts, <em>only if you wish</em></h2>
     <p class="sec-sub" data-rv data-t="regIntro">Your flight to Bali is the gift. If you would still like to give, the couple is registered at:</p>
     <div class="reg" data-rv>
-      <a href="#" onclick="return false"><b>Zola</b><span data-t="regLabel">Registry</span></a>
-      <a href="#" onclick="return false"><b>Amazon</b><span data-t="regLabel">Registry</span></a>
-      <a href="#" onclick="return false"><b>Crate&amp;Barrel</b><span data-t="regLabel">Registry</span></a>
+      <a href="#registry" class="reg-slot"><b>Zola</b><span data-t="regLabel">Registry</span></a>
+      <a href="#registry" class="reg-slot"><b>Amazon</b><span data-t="regLabel">Registry</span></a>
+      <a href="#registry" class="reg-slot"><b>Crate&amp;Barrel</b><span data-t="regLabel">Registry</span></a>
     </div>
     <p class="sec-sub" data-rv data-t="regDemo">Registry links are demonstration slots in this sample — they do not open a live registry.</p>
     <div class="fund" data-rv>
@@ -998,6 +998,27 @@ $("#wishForm").addEventListener("submit",function(e){
 if(myRsvp){ $("#rsvpForm").style.display="none"; renderOutcome(); }
 applyLang(lang,false);
 window.SENJA={open:openEnv,codeFor:codeFor,setLang:function(l){ applyLang(l,true); },state:function(){return {opened:opened,rsvp:myRsvp?myRsvp.code:null,wishes:wishes.length,lang:lang}}};
+</script>
+
+<script>
+/* Registry slots: handler inline diblokir CSP -> addEventListener.
+   Klik tidak lagi melempar scroll; sorot catatan demo yang sudah ada di halaman. */
+(function(){
+  function flash(el){
+    if(!el)return;
+    el.scrollIntoView({block:'nearest',behavior:'smooth'});
+    var old=el.style.backgroundColor;
+    el.style.transition='background-color .35s ease';
+    el.style.backgroundColor='rgba(198,158,74,.22)';
+    setTimeout(function(){el.style.backgroundColor=old;},1500);
+  }
+  document.querySelectorAll('.reg a.reg-slot').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      flash(document.querySelector('[data-t="regDemo"]'));
+    });
+  });
+})();
 </script>
 </body>
 </html>
